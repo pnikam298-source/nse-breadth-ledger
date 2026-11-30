@@ -1644,7 +1644,7 @@
       "h3": false,
       "h6": false,
       "h52": false,
-      "l1": true,
+      "l1": false,
       "l6": false,
       "l52": false
     },
@@ -4423,9 +4423,9 @@
     "h52": 1017.5,
     "l52": 669.2,
     "f": {
-      "h1": false,
-      "h3": false,
-      "h6": false,
+      "h1": true,
+      "h3": true,
+      "h6": true,
       "h52": false,
       "l1": false,
       "l6": false,
