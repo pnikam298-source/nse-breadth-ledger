@@ -100,6 +100,20 @@ export interface VolumeSurgeItem {
   industry: string;
 }
 
+export interface IndexPerformanceItem {
+  name: string;
+  category: 'Broad Market' | 'Sectoral' | 'Thematic' | 'Strategy';
+  close: number;
+  chg_1d: number;
+  chg_1w: number | null;
+  chg_1m: number | null;
+  chg_1y: number | null;
+  chg_5y: number | null;
+  from_52w_high: number;
+  pe: number | null;
+  pb: number | null;
+}
+
 export interface RootData {
   asOf: string;
   final: boolean;
@@ -118,4 +132,5 @@ export interface RootData {
   rs?: RsData;
   rotation?: RotationSector[];
   volume_surge?: VolumeSurgeItem[];
+  indices?: IndexPerformanceItem[];
 }

@@ -541,6 +541,14 @@ def build_data_json():
     # Compute official index metrics (Nifty 50, Midcap, Smallcap, India VIX)
     idx_payload = compute_official_indices_payload(latest_date)
 
+    # Compute multi-timeframe performance across all 150+ official NSE indices
+    try:
+        from pipeline.indices import build_indices_payload
+        indices_list = build_indices_payload(latest_date)
+    except Exception as e:
+        print(f"Warning: Error building indices payload: {e}")
+        indices_list = []
+
     utc_now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     final_payload = {
         "asOf": utc_now_iso,
@@ -563,7 +571,8 @@ def build_data_json():
         "clusters": clusters,
         "rs": rs_payload,
         "rotation": rotation_sectors,
-        "volume_surge": volume_surge_list
+        "volume_surge": volume_surge_list,
+        "indices": indices_list
     }
 
     out_file = PUBLIC_DATA_DIR / "data.json"

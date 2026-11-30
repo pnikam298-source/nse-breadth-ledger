@@ -129,6 +129,11 @@ class PipelineRunner:
         idx_path = self.ingest_manager.ingest_index_closes(target)
         if idx_path:
             logger.info(f"Successfully obtained index closes: {idx_path}")
+            try:
+                from pipeline.indices import update_indices_history
+                update_indices_history(d_str, idx_path)
+            except Exception as e:
+                logger.warning(f"Could not append to indices_history.parquet: {e}")
 
         logger.info(f"Successfully obtained bhavcopy: {bhav_path}")
         report = self._process_and_publish()
