@@ -27,9 +27,6 @@ jobs:
   run-pipeline:
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout repository
@@ -98,10 +95,6 @@ jobs:
         with:
           path: 'public'
 
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
-
       - name: Commit and Push Updated Data
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
@@ -119,3 +112,17 @@ jobs:
               -d '{"text": "🚨 NSE Breadth Ledger: Daily Pipeline Failed on '"$(date)"'"}' \
               "${{ secrets.ALERT_WEBHOOK_URL }}"
           fi
+
+  deploy:
+    needs: run-pipeline
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for artifact index propagation
+        run: sleep 10
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
