@@ -434,44 +434,133 @@ def build_data_json():
 
     volume_surge_list.sort(key=lambda x: -x["rvol_1d"])
 
-    # 7. Build Sector Rotation Model (Where Institutional Money is Moving)
+    # Compute official index metrics (Nifty 50, Midcap, Smallcap, India VIX)
+    idx_payload = compute_official_indices_payload(latest_date)
+
+    # Compute multi-timeframe performance across all 150+ official NSE indices
+    try:
+        from pipeline.indices import build_indices_payload
+        indices_list = build_indices_payload(latest_date)
+    except Exception as e:
+        print(f"Warning: Error building indices payload: {e}")
+        indices_list = []
+
+    indices_by_name = {i["name"].strip().lower(): i for i in indices_list}
+
+    SUB_INDUSTRY_TO_NIFTY = {
+        "hotels": "Nifty India Tourism",
+        "pharmaceuticals": "Nifty Pharma",
+        "medical-diversified": "Nifty Healthcare Index",
+        "healthcare": "Nifty Healthcare Index",
+        "hospitals": "Nifty Hospitals",
+        "chemicals-plastics": "Nifty Chemicals",
+        "chemicals specialty": "Nifty Chemicals",
+        "chemicals": "Nifty Chemicals",
+        "agro chemicals": "Nifty Chemicals",
+        "fertilizers": "Nifty Chemicals",
+        "aerospace & defense": "Nifty India Defence",
+        "services": "Nifty Services Sector",
+        "diversified commercial services": "Nifty Services Sector",
+        "financial services-specialty": "Nifty Financial Services",
+        "financial services": "Nifty Financial Services",
+        "psu banks": "Nifty PSU Bank",
+        "private banks": "Nifty Private Bank",
+        "auto ancilaries": "Nifty Auto",
+        "automobile and auto components": "Nifty Auto",
+        "auto manufacturers": "Nifty Auto",
+        "tyres & rubber products": "Nifty Auto",
+        "real estate": "Nifty Realty",
+        "realty": "Nifty Realty",
+        "media entertainment & publication": "Nifty Media",
+        "investment banking & broking": "Nifty Capital Markets",
+        "asset management": "Nifty Capital Markets",
+        "industrial products & manufacturing": "Nifty Capital Goods",
+        "capital goods": "Nifty Capital Goods",
+        "electrical - power equipment": "Nifty Capital Goods",
+        "cables - electricals": "Nifty Capital Goods",
+        "iron & steel": "Nifty Metal",
+        "metals & mining": "Nifty Metal",
+        "mining_minerals": "Nifty Metal",
+        "e- commerce": "Nifty India Internet",
+        "oil gas & consumable fuels": "Nifty Oil & Gas",
+        "software products": "Nifty IT",
+        "software services": "Nifty IT",
+        "information technology": "Nifty IT",
+        "consumer services": "Nifty Consumer Services",
+        "telecommunication": "Nifty Telecommunications",
+        "nbfc": "Nifty NBFC",
+        "finance & investment": "Nifty NBFC",
+        "housing finance": "Nifty Housing Finance",
+        "diversified retail": "Nifty Retail",
+        "cement": "Nifty Cement",
+        "power generation & distribution": "Nifty Power",
+        "utilities": "Nifty Power",
+        "fast moving consumer goods": "Nifty FMCG",
+        "food products": "Nifty FMCG",
+        "personal care": "Nifty FMCG",
+        "breweries & distilleries": "Nifty FMCG",
+        "consumer durables": "Nifty Consumer Durables",
+        "household appliances": "Nifty Consumer Durables",
+        "civil construction": "Nifty Construction",
+        "construction": "Nifty Construction",
+        "construction products miscallaneous": "Nifty Construction",
+        "logistics": "Nifty Transportation & Logistics",
+    }
+
+    # 7. Build Sector Rotation Model (Median Returns + Breadth + Official Nifty Sector Index)
     rotation_sectors = []
     for ind, members in ind_groups.items():
         if len(members) < 3:
             continue
         mem_rs = [rs_dict.get(sym, 50) for sym, _ in members]
         mem_g5 = [float(r["gain_5"]) for sym, r in members if pd.notna(r["gain_5"])]
-        mem_g20 = [float(r["gain_20"]) * 100.0 for sym, r in members if pd.notna(r["gain_20"])]
+        mem_g20 = [float(r["gain_20"]) for sym, r in members if pd.notna(r["gain_20"])]
         mem_g60 = [float(r["gain_60"]) for sym, r in members if pd.notna(r["gain_60"])]
         c_h3 = sum(1 for _, r in members if r["is_h3"])
+        c_above50 = sum(1 for _, r in members if bool(r["above_50"]))
 
         avg_rs = round(float(np.mean(mem_rs)), 1) if mem_rs else 50.0
-        avg_g5 = round(float(np.mean(mem_g5)), 1) if mem_g5 else 0.0
-        avg_g20 = round(float(np.mean(mem_g20)), 1) if mem_g20 else 0.0
-        avg_g60 = round(float(np.mean(mem_g60)), 1) if mem_g60 else 0.0
+        med_g5 = round(float(np.median(mem_g5)), 1) if mem_g5 else 0.0
+        med_g20 = round(float(np.median(mem_g20)), 1) if mem_g20 else 0.0
+        med_g60 = round(float(np.median(mem_g60)), 1) if mem_g60 else 0.0
         h3_share = round(float((c_h3 / len(members)) * 100.0), 1)
+        above_50_pct = round(float((c_above50 / len(members)) * 100.0), 1)
 
         # Quadrant classification
-        if avg_rs >= 50.0 and avg_g20 >= 0.0:
+        if avg_rs >= 50.0 and med_g20 >= 0.0:
             quadrant = "Leading"
-        elif avg_rs >= 50.0 and avg_g20 < 0.0:
+        elif avg_rs >= 50.0 and med_g20 < 0.0:
             quadrant = "Weakening"
-        elif avg_rs < 50.0 and avg_g20 < 0.0:
+        elif avg_rs < 50.0 and med_g20 < 0.0:
             quadrant = "Lagging"
         else:
             quadrant = "Improving"
 
         leaders = sorted(members, key=lambda x: -rs_dict.get(x[0], 0))[:4]
 
+        mapped_name = SUB_INDUSTRY_TO_NIFTY.get(ind.strip().lower())
+        nifty_idx_obj = None
+        if mapped_name:
+            idx_data = indices_by_name.get(mapped_name.lower())
+            if idx_data:
+                nifty_idx_obj = {
+                    "name": idx_data["name"],
+                    "chg_1d": idx_data["chg_1d"],
+                    "chg_1w": idx_data["chg_1w"],
+                    "chg_1m": idx_data["chg_1m"],
+                }
+
         rotation_sectors.append({
             "industry": ind,
             "n": len(members),
             "avg_rs": avg_rs,
             "quadrant": quadrant,
-            "g5": avg_g5,
-            "g20": avg_g20,
-            "g60": avg_g60,
+            "g5": med_g5,
+            "g20": med_g20,
+            "g60": med_g60,
             "h3_share": h3_share,
+            "above_50_pct": above_50_pct,
+            "nifty_index": nifty_idx_obj,
             "leaders": [s[0] for s in leaders]
         })
 
@@ -538,17 +627,7 @@ def build_data_json():
     live_day["date"] = "live"
     recent_days_final = [live_day] + list(reversed(recent_days_objs[:-1]))
 
-    # Compute official index metrics (Nifty 50, Midcap, Smallcap, India VIX)
-    idx_payload = compute_official_indices_payload(latest_date)
-
-    # Compute multi-timeframe performance across all 150+ official NSE indices
-    try:
-        from pipeline.indices import build_indices_payload
-        indices_list = build_indices_payload(latest_date)
-    except Exception as e:
-        print(f"Warning: Error building indices payload: {e}")
-        indices_list = []
-
+    # 10. Build final payload matching exact JSON spec
     utc_now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     final_payload = {
         "asOf": utc_now_iso,

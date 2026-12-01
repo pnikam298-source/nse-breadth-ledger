@@ -84,6 +84,13 @@ export interface RotationSector {
   g20: number;
   g60: number;
   h3_share: number;
+  above_50_pct?: number;
+  nifty_index?: {
+    name: string;
+    chg_1d: number;
+    chg_1w: number | null;
+    chg_1m: number | null;
+  } | null;
   leaders: string[];
 }
 

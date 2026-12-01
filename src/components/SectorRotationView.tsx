@@ -74,7 +74,7 @@ export const SectorRotationView: React.FC<SectorRotationViewProps> = ({ sectors 
               </span>
             </div>
             <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-4xl">
-              Institutions rotate billions across sectors in cycles (e.g. Defence &rarr; Capital Goods &rarr; Pharma &rarr; IT). This matrix classifies all 66 NSE sub-industries into four momentum phases to help you ride the fastest-moving institutional themes.
+              Institutions rotate billions across sectors in cycles (e.g. Defence &rarr; Capital Goods &rarr; Pharma &rarr; IT). This matrix classifies all 66 NSE sub-industries using <strong>median stock returns</strong> (outlier-proof), <strong>% above 50 DMA</strong> participation, and their paired <strong>official Nifty Sector Index</strong>.
             </p>
           </div>
         </div>
@@ -234,25 +234,57 @@ export const SectorRotationView: React.FC<SectorRotationViewProps> = ({ sectors 
                   <h3 className="font-bold text-base text-zinc-900 dark:text-white tracking-tight">
                     {sector.industry}
                   </h3>
-                  <p className="text-xs text-zinc-500 font-mono mt-0.5">{sector.n} tracked equities</p>
+                  <div className="flex flex-wrap items-center gap-2 mt-1">
+                    <span className="text-xs text-zinc-500 font-mono">{sector.n} equities</span>
+                    {sector.above_50_pct !== undefined && (
+                      <span
+                        className={`text-[11px] font-mono px-1.5 py-0.5 rounded font-semibold ${
+                          sector.above_50_pct >= 60
+                            ? 'bg-teal-500/15 text-teal-600 dark:text-teal-400'
+                            : sector.above_50_pct <= 35
+                            ? 'bg-clay-500/15 text-clay-500'
+                            : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
+                        }`}
+                      >
+                        {sector.above_50_pct.toFixed(0)}% &gt; 50 DMA
+                      </span>
+                    )}
+                  </div>
+                  {sector.nifty_index && (
+                    <div className="mt-2 px-2.5 py-1.5 rounded-lg bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200/70 dark:border-zinc-800 flex items-center justify-between gap-2 text-[11px] font-mono">
+                      <span className="text-zinc-500 dark:text-zinc-400 truncate font-sans font-medium">
+                        {sector.nifty_index.name}
+                      </span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className={sector.nifty_index.chg_1d >= 0 ? 'text-teal-600 dark:text-teal-400 font-bold' : 'text-clay-500 font-bold'}>
+                          1D {sector.nifty_index.chg_1d >= 0 ? '+' : ''}{sector.nifty_index.chg_1d.toFixed(2)}%
+                        </span>
+                        {sector.nifty_index.chg_1m !== null && (
+                          <span className={sector.nifty_index.chg_1m >= 0 ? 'text-teal-600/80 dark:text-teal-400/80' : 'text-clay-500/80'}>
+                            1M {sector.nifty_index.chg_1m >= 0 ? '+' : ''}{sector.nifty_index.chg_1m.toFixed(1)}%
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
-                {/* Returns Matrix */}
+                {/* Returns Matrix (Median) */}
                 <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-zinc-100 dark:border-zinc-800/80 text-center font-mono">
                   <div className="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-950/50">
-                    <div className="text-[10px] text-zinc-400">5D GAIN</div>
+                    <div className="text-[10px] text-zinc-400">5D MEDIAN</div>
                     <div className={`text-xs font-bold ${sector.g5 >= 0 ? 'text-teal-600 dark:text-teal-400' : 'text-clay-500'}`}>
                       {sector.g5 >= 0 ? '+' : ''}{sector.g5.toFixed(1)}%
                     </div>
                   </div>
                   <div className="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-950/50">
-                    <div className="text-[10px] text-zinc-400">20D GAIN</div>
+                    <div className="text-[10px] text-zinc-400">20D MEDIAN</div>
                     <div className={`text-xs font-bold ${sector.g20 >= 0 ? 'text-teal-600 dark:text-teal-400' : 'text-clay-500'}`}>
                       {sector.g20 >= 0 ? '+' : ''}{sector.g20.toFixed(1)}%
                     </div>
                   </div>
                   <div className="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-950/50">
-                    <div className="text-[10px] text-zinc-400">60D GAIN</div>
+                    <div className="text-[10px] text-zinc-400">60D MEDIAN</div>
                     <div className={`text-xs font-bold ${sector.g60 >= 0 ? 'text-teal-600 dark:text-teal-400' : 'text-clay-500'}`}>
                       {sector.g60 >= 0 ? '+' : ''}{sector.g60.toFixed(1)}%
                     </div>
