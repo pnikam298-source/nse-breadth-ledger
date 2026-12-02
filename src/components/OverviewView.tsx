@@ -128,7 +128,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ data }) => {
       </div>
 
       {/* Nifty Indices & Sectoral Multi-Timeframe Performance */}
-      <IndicesSectorsSection indices={data.indices} />
+      <IndicesSectorsSection indices={data.indices} sectorStocks={data.sector_stocks} />
     </div>
   );
 };

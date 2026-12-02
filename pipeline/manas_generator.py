@@ -566,6 +566,36 @@ def build_data_json():
 
     rotation_sectors.sort(key=lambda x: -x["avg_rs"])
 
+    # 7b. Build per-Nifty-Index stock performance drill-down (1D, 1W, 1M, 1Y, vs 52W High, RS)
+    sector_stocks_map: Dict[str, List[Dict[str, Any]]] = {}
+    for sym, row in latest_df.iterrows():
+        ind = sub_ind_map.get(sym, "Diversified")
+        mapped_idx = SUB_INDUSTRY_TO_NIFTY.get(ind.strip().lower())
+        if not mapped_idx:
+            continue
+        close_p = round(float(row["close"]), 2)
+        prev_p = float(row["prev_close"]) if row["prev_close"] > 0 else close_p
+        chg_1d = round(((close_p - prev_p) / prev_p) * 100.0, 2) if prev_p > 0 else 0.0
+        chg_1w = round(float(row["gain_5"]), 2) if pd.notna(row.get("gain_5")) else None
+        chg_1m = round(float(row["gain_20"]), 2) if pd.notna(row.get("gain_20")) else None
+        chg_1y = round(float(row["gain_250"]), 2) if pd.notna(row.get("gain_250")) else None
+        from_52w = round(float(row["pct_from_52w"]), 2) if pd.notna(row.get("pct_from_52w")) else 0.0
+
+        sector_stocks_map.setdefault(mapped_idx, []).append({
+            "symbol": sym,
+            "close": close_p,
+            "chg_1d": chg_1d,
+            "chg_1w": chg_1w,
+            "chg_1m": chg_1m,
+            "chg_1y": chg_1y,
+            "from_52w_high": from_52w,
+            "rs": rs_dict.get(sym, 50),
+            "industry": ind,
+        })
+
+    for idx_name, lst in sector_stocks_map.items():
+        lst.sort(key=lambda x: -x["chg_1d"])
+
     # 8. Build series (last 420 sessions)
     series_list = []
     for d in dates:
@@ -651,7 +681,8 @@ def build_data_json():
         "rs": rs_payload,
         "rotation": rotation_sectors,
         "volume_surge": volume_surge_list,
-        "indices": indices_list
+        "indices": indices_list,
+        "sector_stocks": sector_stocks_map
     }
 
     out_file = PUBLIC_DATA_DIR / "data.json"

@@ -121,6 +121,18 @@ export interface IndexPerformanceItem {
   pb: number | null;
 }
 
+export interface StockPerfItem {
+  symbol: string;
+  close: number;
+  chg_1d: number;
+  chg_1w: number | null;
+  chg_1m: number | null;
+  chg_1y: number | null;
+  from_52w_high: number;
+  rs: number;
+  industry: string;
+}
+
 export interface RootData {
   asOf: string;
   final: boolean;
@@ -140,4 +152,5 @@ export interface RootData {
   rotation?: RotationSector[];
   volume_surge?: VolumeSurgeItem[];
   indices?: IndexPerformanceItem[];
+  sector_stocks?: Record<string, StockPerfItem[]>;
 }
