@@ -268,11 +268,11 @@ export const IndicesSectorsSection: React.FC<IndicesSectorsSectionProps> = ({
         ))}
       </div>
 
-      {/* Multi-timeframe Table */}
-      <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
+      {/* Multi-timeframe Table (Sticky Header on Scroll) */}
+      <div className="overflow-auto max-h-[72vh] rounded-xl border border-zinc-200 dark:border-zinc-800 relative">
         <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="bg-zinc-50 dark:bg-zinc-900/80 border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+          <thead className="sticky top-0 z-20 shadow-sm">
+            <tr className="bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               <th
                 onClick={() => handleSort('name')}
                 className="py-3 px-4 cursor-pointer hover:text-zinc-900 dark:hover:text-white select-none"
@@ -400,10 +400,10 @@ export const IndicesSectorsSection: React.FC<IndicesSectorsSectionProps> = ({
                             </button>
                           </div>
 
-                          <div className="overflow-x-auto rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/60">
+                          <div className="overflow-auto max-h-[420px] rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 relative">
                             <table className="w-full text-left border-collapse">
-                              <thead>
-                                <tr className="bg-zinc-100/70 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                              <thead className="sticky top-0 z-10 shadow-xs">
+                                <tr className="bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                                   <th
                                     onClick={() => handleStockSort('symbol')}
                                     className="py-2 px-3 cursor-pointer hover:text-zinc-900 dark:hover:text-white select-none"
