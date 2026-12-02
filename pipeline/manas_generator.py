@@ -223,8 +223,9 @@ def build_data_json():
         g["sma_5"] = g["adj_close"].rolling(5, min_periods=3).mean()
         g["above_5"] = g["adj_close"] > g["sma_5"]
 
-        # 30-Day Average Volume
+        # 30-Day & 5-Day Average Volume
         g["vol_30d"] = g["volume"].rolling(30, min_periods=5).mean().fillna(0.0)
+        g["vol_5d"] = g["volume"].rolling(5, min_periods=3).mean().fillna(0.0)
 
         # Returns for thrust
         g["gain_20"] = (g["adj_close"] / g["adj_close"].shift(20) - 1.0).fillna(0.0)
@@ -596,6 +597,47 @@ def build_data_json():
     for idx_name, lst in sector_stocks_map.items():
         lst.sort(key=lambda x: -x["chg_1d"])
 
+    # 7c. Build Standalone Basing Leaders Pool (Prior Uptrend + Forming a Tight Base)
+    basing_leaders_list = []
+    for sym, row in latest_df.iterrows():
+        close_p = round(float(row["close"]), 2)
+        vol_30d = int(round(float(row["vol_30d"]))) if pd.notna(row.get("vol_30d")) else 0
+        vol_5d = float(row["vol_5d"]) if pd.notna(row.get("vol_5d")) else 0.0
+        rs_val = rs_dict.get(sym, 50)
+        from_52w = round(float(row["pct_from_52w"]), 2) if pd.notna(row.get("pct_from_52w")) else -99.9
+        tightness = round(float(row["tightness_15d"]), 1) if pd.notna(row.get("tightness_15d")) else 99.9
+        pct_ema50 = round(float(row["pct_ema50"]), 1) if pd.notna(row.get("pct_ema50")) else -99.9
+
+        if (
+            close_p >= 30.0
+            and vol_30d >= 100000
+            and rs_val >= 65
+            and -30.0 <= from_52w <= 0.0
+            and tightness <= 20.0
+            and pct_ema50 >= -5.0
+        ):
+            prev_p = float(row["prev_close"]) if row["prev_close"] > 0 else close_p
+            pct_chg_1d = round(((close_p - prev_p) / prev_p) * 100.0, 2) if prev_p > 0 else 0.0
+            vol_dryup = round(vol_5d / vol_30d, 2) if vol_30d > 0 else 1.0
+            basing_leaders_list.append({
+                "symbol": sym,
+                "close": close_p,
+                "pct_chg_1d": pct_chg_1d,
+                "chg_1w": round(float(row["gain_5"]), 2) if pd.notna(row.get("gain_5")) else None,
+                "chg_1m": round(float(row["gain_20"]), 2) if pd.notna(row.get("gain_20")) else None,
+                "chg_3m": round(float(row["gain_60"]), 2) if pd.notna(row.get("gain_60")) else None,
+                "chg_1y": round(float(row["gain_250"]), 2) if pd.notna(row.get("gain_250")) else None,
+                "rs": rs_val,
+                "from_52w_high": from_52w,
+                "tightness_15d": tightness,
+                "pct_ema50": pct_ema50,
+                "vol_30d": vol_30d,
+                "vol_dryup": vol_dryup,
+                "industry": sub_ind_map.get(sym, "Diversified"),
+            })
+
+    basing_leaders_list.sort(key=lambda x: (-x["rs"], x["tightness_15d"]))
+
     # 8. Build series (last 420 sessions)
     series_list = []
     for d in dates:
@@ -682,7 +724,8 @@ def build_data_json():
         "rotation": rotation_sectors,
         "volume_surge": volume_surge_list,
         "indices": indices_list,
-        "sector_stocks": sector_stocks_map
+        "sector_stocks": sector_stocks_map,
+        "basing_leaders": basing_leaders_list
     }
 
     out_file = PUBLIC_DATA_DIR / "data.json"

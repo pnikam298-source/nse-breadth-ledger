@@ -133,6 +133,23 @@ export interface StockPerfItem {
   industry: string;
 }
 
+export interface BasingLeaderItem {
+  symbol: string;
+  close: number;
+  pct_chg_1d: number;
+  chg_1w: number | null;
+  chg_1m: number | null;
+  chg_3m: number | null;
+  chg_1y: number | null;
+  rs: number;
+  from_52w_high: number;
+  tightness_15d: number;
+  pct_ema50: number;
+  vol_30d: number;
+  vol_dryup: number;
+  industry: string;
+}
+
 export interface RootData {
   asOf: string;
   final: boolean;
@@ -153,4 +170,5 @@ export interface RootData {
   volume_surge?: VolumeSurgeItem[];
   indices?: IndexPerformanceItem[];
   sector_stocks?: Record<string, StockPerfItem[]>;
+  basing_leaders?: BasingLeaderItem[];
 }

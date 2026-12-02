@@ -4,6 +4,7 @@ import { Header } from '@/components/Header';
 import { OverviewView } from '@/components/OverviewView';
 import { RsRatingView } from '@/components/RsRatingView';
 import { VolumeSurgeView } from '@/components/VolumeSurgeView';
+import { BasingLeadersView } from '@/components/BasingLeadersView';
 import { SectorRotationView } from '@/components/SectorRotationView';
 import { HighsView } from '@/components/HighsView';
 import { MomentumView } from '@/components/MomentumView';
@@ -15,6 +16,7 @@ import {
   LayoutDashboard,
   TrendingUp,
   Flame,
+  Crosshair,
   Compass,
   Target,
   Zap,
@@ -122,6 +124,7 @@ export default function App() {
     { title: 'Overview', icon: LayoutDashboard },
     { title: 'RS Rating', icon: TrendingUp },
     { title: 'Volume Surge', icon: Flame },
+    { title: 'Basing Leaders', icon: Crosshair },
     { title: 'Sector Rotation', icon: Compass },
     { title: '52W Highs', icon: Target },
     { title: 'Momentum', icon: Zap },
@@ -219,12 +222,13 @@ export default function App() {
               {activeTab === 0 && <OverviewView data={data} />}
               {activeTab === 1 && <RsRatingView rsData={data.rs} />}
               {activeTab === 2 && <VolumeSurgeView items={data.volume_surge} />}
-              {activeTab === 3 && <SectorRotationView sectors={data.rotation} />}
-              {activeTab === 4 && <HighsView data={data} />}
-              {activeTab === 5 && <MomentumView data={data} />}
-              {activeTab === 6 && <ClustersView data={data} />}
-              {activeTab === 8 && <LogView data={data} />}
-              {activeTab === 9 && <PositionSizerView />}
+              {activeTab === 3 && <BasingLeadersView items={data.basing_leaders} />}
+              {activeTab === 4 && <SectorRotationView sectors={data.rotation} />}
+              {activeTab === 5 && <HighsView data={data} />}
+              {activeTab === 6 && <MomentumView data={data} />}
+              {activeTab === 7 && <ClustersView data={data} />}
+              {activeTab === 9 && <LogView data={data} />}
+              {activeTab === 10 && <PositionSizerView />}
             </motion.div>
           </AnimatePresence>
         ) : null}
