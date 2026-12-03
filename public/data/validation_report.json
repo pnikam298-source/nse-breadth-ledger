@@ -72,6 +72,13 @@
           "secondary_close": 1151.8,
           "deviation_pct": 0.0,
           "passed": true
+        },
+        {
+          "symbol": "ICICIBANK",
+          "bhav_close": 1643.0,
+          "secondary_close": 1643.0,
+          "deviation_pct": 0.0,
+          "passed": true
         }
       ],
       "max_deviation_pct": 0.0,
