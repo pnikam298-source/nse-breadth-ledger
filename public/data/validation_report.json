@@ -1,22 +1,22 @@
 {
-  "as_of_date": "2026-12-03",
+  "as_of_date": "2026-12-04",
   "overall_status": "PASSED",
   "passed": true,
   "gates": {
     "gate_1_trading_date": {
       "passed": true,
-      "message": "Date 2026-12-03 is a valid trading weekday"
+      "message": "Date 2026-12-04 is a valid trading weekday"
     },
     "gate_2_coverage": {
       "passed": true,
       "message": "Coverage 100.0% meets > 98.0% tolerance",
       "details": {
-        "total_universe_stocks": 481,
-        "present_in_bhavcopy": 481,
+        "total_universe_stocks": 482,
+        "present_in_bhavcopy": 482,
         "coverage_pct": 100.0,
         "missing_symbols": [],
-        "prior_day_row_count": 481,
-        "current_day_row_count": 481,
+        "prior_day_row_count": 482,
+        "current_day_row_count": 482,
         "row_count_diff_pct": 0.0
       }
     },
@@ -31,52 +31,52 @@
     },
     "gate_5_history_continuity": {
       "passed": true,
-      "message": "History continuity verified across 431 trading sessions with no missing dates",
+      "message": "History continuity verified across 432 trading sessions with no missing dates",
       "details": {
-        "sessions": 431
+        "sessions": 432
       }
     },
     "gate_6_breadth_accounting": {
       "passed": true,
-      "message": "Accounting exact: 246 Adv + 235 Dec + 0 Unch = 481 Universe Size"
+      "message": "Accounting exact: 183 Adv + 298 Dec + 1 Unch = 482 Universe Size"
     },
     "gate_7_secondary_spot_check": {
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "tolerance_pct": 1.5,
       "passed": true,
       "symbols_checked": [
         {
           "symbol": "RELIANCE",
-          "bhav_close": 1335.7,
-          "secondary_close": 1335.7,
+          "bhav_close": 1341.6,
+          "secondary_close": 1341.6,
           "deviation_pct": 0.0,
           "passed": true
         },
         {
           "symbol": "TCS",
-          "bhav_close": 2500.0,
-          "secondary_close": 2500.0,
+          "bhav_close": 2546.0,
+          "secondary_close": 2546.0,
           "deviation_pct": 0.0,
           "passed": true
         },
         {
           "symbol": "HDFCBANK",
-          "bhav_close": 862.0,
-          "secondary_close": 862.0,
+          "bhav_close": 862.1,
+          "secondary_close": 862.1,
           "deviation_pct": 0.0,
           "passed": true
         },
         {
           "symbol": "INFY",
-          "bhav_close": 1151.8,
-          "secondary_close": 1151.8,
+          "bhav_close": 1171.3,
+          "secondary_close": 1171.3,
           "deviation_pct": 0.0,
           "passed": true
         },
         {
           "symbol": "ICICIBANK",
-          "bhav_close": 1643.0,
-          "secondary_close": 1643.0,
+          "bhav_close": 1663.0,
+          "secondary_close": 1663.0,
           "deviation_pct": 0.0,
           "passed": true
         }

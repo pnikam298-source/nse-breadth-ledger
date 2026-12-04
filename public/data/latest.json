@@ -1,16 +1,16 @@
 {
-  "asof": "2026-12-03",
-  "as_of_date": "2026-12-03",
-  "as_of_timestamp": "2026-12-03T15:58:57.406280",
-  "universe": 481,
-  "universe_size": 481,
+  "asof": "2026-12-04",
+  "as_of_date": "2026-12-04",
+  "as_of_timestamp": "2026-12-04T13:16:36.634533",
+  "universe": 482,
+  "universe_size": 482,
   "quarantined": 4,
   "quarantined_count": 4,
   "status": "ok",
   "data_status": "ok",
   "message": "All validation gates passed",
   "index_name": "NIFTY_500",
-  "total_universe_capacity": 481,
+  "total_universe_capacity": 482,
   "validation_passed": true,
   "disclaimer": "Market-wide counts only, built from official NSE data. Final after close. Market information, not investment advice."
 }
