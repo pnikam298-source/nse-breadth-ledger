@@ -1,483 +1,483 @@
 symbol,name,industry,close,high_52w,low_52w,pct_from_52w_high,is_new_52w_high,is_new_6m_high,is_new_1m_high,gain_20d
-AUROPHARMA,Aurobindo Pharma Ltd.,Healthcare,1915.0,1915.0,1083.3,0.0,True,True,True,7.28
-COFORGE,Coforge Ltd.,Information Technology,2252.0,2252.0,1008.1,0.0,True,True,True,8.32
-NAVINFLUOR,Navin Fluorine International Ltd.,Chemicals,11049.0,11049.0,5307.1,0.0,True,True,True,24.92
-PRIVISCL,Privi Speciality Chemicals Ltd.,Chemicals,3894.5,3902.0,2636.5,0.19,True,True,True,15.88
-MARICO,Marico Ltd.,Fast Moving Consumer Goods,941.75,944.5,698.38,0.29,True,True,True,6.08
-CYIENT,Cyient Ltd.,Information Technology,1384.8,1389.0,766.34,0.3,True,True,True,20.1
-SANSERA,Sansera Engineering Ltd.,Automobile and Auto Components,5132.6,5147.9,1597.61,0.3,False,False,False,13.41
-DRREDDY,Dr. Reddy's Laboratories Ltd.,Healthcare,1437.0,1441.8,1101.0,0.33,True,True,True,5.2
-DIVISLAB,Divi's Laboratories Ltd.,Healthcare,12875.0,12926.0,6072.41,0.39,False,False,False,18.08
-LAURUSLABS,Laurus Labs Ltd.,Healthcare,2752.0,2765.0,929.24,0.47,True,True,True,15.82
-ACUTAAS,Acutaas Chemicals Ltd.,Healthcare,4337.0,4359.0,1553.94,0.5,True,True,True,10.91
-AXISBANK,Axis Bank Ltd.,Financial Services,1454.0,1462.7,1150.3,0.59,False,False,False,13.59
-BEML,BEML Ltd.,Capital Goods,2435.4,2449.9,1377.41,0.59,True,True,True,20.34
-SAILIFE,Sai Life Sciences Ltd.,Healthcare,1982.3,1995.0,765.8,0.64,True,True,True,27.25
-ANTHEM,Anthem Biosciences Ltd.,Healthcare,1101.6,1109.0,586.23,0.67,True,True,True,17.16
-APOLLOHOSP,Apollo Hospitals Enterprise Ltd.,Healthcare,9348.0,9412.5,6696.5,0.69,False,False,False,11.67
-PPLPHARMA,Piramal Pharma Ltd.,Healthcare,255.08,256.9,136.1,0.71,False,False,False,3.91
-BOSCHLTD,Bosch Ltd.,Automobile and Auto Components,56300.0,56740.0,28610.0,0.78,True,True,True,7.29
-ETERNAL,Eternal Ltd.,Consumer Services,379.0,382.0,212.6,0.79,False,False,False,5.78
-MANKIND,Mankind Pharma Ltd.,Healthcare,2750.0,2776.7,1941.95,0.96,True,True,True,7.4
-GAIL,GAIL (India) Ltd.,Oil Gas & Consumable Fuels,196.41,198.5,134.36,1.05,True,True,True,5.6
-JYOTICNC,Jyoti CNC Automation Ltd.,Capital Goods,1183.5,1196.0,591.82,1.05,True,True,True,13.49
-RKFORGE,Ramkrishna Forgings Ltd.,Automobile and Auto Components,820.25,830.0,479.61,1.17,True,True,True,8.6
-CRAFTSMAN,Craftsman Automation Ltd.,Automobile and Auto Components,12397.0,12559.0,6519.31,1.29,False,False,False,14.69
-HAL,Hindustan Aeronautics Ltd.,Capital Goods,5445.0,5520.0,3479.1,1.36,True,True,True,7.97
-SONACOMS,Sona BLW Precision Forgings Ltd.,Automobile and Auto Components,979.0,994.0,432.4,1.51,True,True,True,6.97
-VIJAYA,Vijaya Diagnostic Centre Ltd.,Healthcare,1634.7,1659.7,848.0,1.51,True,True,True,13.7
-NYKAA,FSN E-Commerce Ventures Ltd.,Consumer Services,363.0,368.85,232.05,1.59,False,False,False,3.63
-JSWSTEEL,JSW Steel Ltd.,Metals & Mining,1346.9,1370.0,1052.96,1.69,False,False,False,-0.64
-BANKINDIA,Bank of India,Financial Services,175.29,178.36,123.64,1.72,False,True,True,26.11
-360ONE,360 ONE WAM Ltd.,Financial Services,1228.0,1250.0,906.05,1.76,False,False,False,7.63
-ACE,Action Construction Equipment Ltd.,Capital Goods,1343.3,1368.0,745.1,1.81,False,False,False,19.12
-UNOMINDA,UNO Minda Ltd.,Automobile and Auto Components,1419.9,1446.3,994.0,1.83,False,False,False,6.36
-FLUOROCHEM,Gujarat Fluorochemicals Ltd.,Chemicals,5397.4,5499.9,2783.82,1.86,True,True,True,16.79
-ASAHIINDIA,Asahi India Glass Ltd.,Automobile and Auto Components,1185.4,1208.9,775.1,1.94,False,False,False,16.12
-ICICIBANK,ICICI Bank Ltd.,Financial Services,1652.2,1685.1,1187.6,1.95,False,False,False,10.15
-INDHOTEL,Indian Hotels Co. Ltd.,Consumer Services,906.9,925.75,565.0,2.04,False,False,False,3.65
-GLENMARK,Glenmark Pharmaceuticals Ltd.,Healthcare,2977.0,3041.5,1821.44,2.12,True,True,True,19.95
-LICHSGFIN,LIC Housing Finance Ltd.,Financial Services,612.55,625.8,458.9,2.12,False,False,False,15.79
-GLAND,Gland Pharma Ltd.,Healthcare,3452.3,3533.9,1555.48,2.31,False,False,False,11.04
-PETRONET,Petronet LNG Ltd.,Oil Gas & Consumable Fuels,336.9,345.0,235.35,2.35,False,False,False,6.28
-MEDANTA,Global Health Ltd.,Healthcare,1507.2,1544.0,956.0,2.38,False,False,False,8.46
-MAHABANK,Bank of Maharashtra,Financial Services,98.9,101.42,51.39,2.48,False,False,False,16.22
-GROWW,Billionbrains Garage Ventures Ltd.,Financial Services,236.34,242.88,136.7,2.69,True,True,True,4.2
-ADANIPORTS,Adani Ports and Special Economic Zone Ltd.,Services,1922.5,1979.0,1223.84,2.85,False,False,False,2.01
-PVRINOX,PVR INOX Ltd.,Media Entertainment & Publication,1695.6,1747.0,921.19,2.94,False,False,False,5.14
-RBLBANK,RBL Bank Ltd.,Financial Services,416.8,429.6,280.71,2.98,False,False,True,11.92
-EICHERMOT,Eicher Motors Ltd.,Automobile and Auto Components,8110.0,8360.0,6442.0,2.99,False,False,False,5.15
-PERSISTENT,Persistent Systems Ltd.,Information Technology,6401.0,6599.0,4244.5,3.0,False,True,True,4.77
-PNB,Punjab National Bank,Financial Services,151.8,156.49,98.5,3.0,False,False,False,20.38
-NH,Narayana Hrudayalaya Ltd.,Healthcare,2029.8,2092.9,1589.0,3.01,False,False,False,5.97
-RUBICON,Rubicon Research Ltd.,Healthcare,1970.0,2031.3,635.5,3.02,True,True,True,8.5
-WELSPUNLIV,Welspun Living Ltd.,Textiles,284.95,293.9,112.06,3.05,False,False,False,7.5
-ANURAS,Anupam Rasayan India Ltd.,Chemicals,1394.9,1440.02,1086.68,3.13,False,True,True,19.0
-STARHEALTH,Star Health and Allied Insurance Company Ltd.,Financial Services,604.7,624.9,416.55,3.23,False,False,True,11.5
-RADICO,Radico Khaitan Ltd,Fast Moving Consumer Goods,4652.0,4808.6,2500.0,3.26,False,False,False,2.81
-HONASA,Honasa Consumer Ltd.,Fast Moving Consumer Goods,542.4,561.0,248.4,3.32,False,False,False,12.59
-CIPLA,Cipla Ltd.,Healthcare,1488.0,1539.7,1165.7,3.36,False,True,True,5.98
-AETHER,Aether Industries Ltd.,Chemicals,1878.9,1945.5,821.82,3.42,False,False,False,17.89
-UNIONBANK,Union Bank of India,Financial Services,212.2,219.72,136.68,3.42,False,False,False,12.87
-MOTHERSON,Samvardhana Motherson International Ltd.,Automobile and Auto Components,167.0,173.27,102.82,3.62,False,False,False,-0.6
-WOCKPHARMA,Wockhardt Ltd.,Healthcare,2502.1,2596.0,1119.8,3.62,True,True,True,22.04
-DLF,DLF Ltd.,Realty,786.0,816.0,489.4,3.68,False,False,False,5.48
-INOXINDIA,INOX India Ltd.,Capital Goods,2319.1,2411.05,1085.18,3.81,False,False,False,12.72
-ABCAPITAL,Aditya Birla Capital Ltd.,Financial Services,414.0,430.7,287.7,3.88,False,False,False,4.52
-COHANCE,Cohance Lifesciences Ltd.,Healthcare,549.35,572.39,271.9,4.03,False,True,True,20.01
-IGIL,International Gemological Institute Ltd.,Services,486.15,507.35,302.39,4.18,True,True,True,13.38
-ATHERENERG,Ather Energy Ltd.,Automobile and Auto Components,1936.7,2021.5,589.0,4.19,False,False,False,8.89
-MOTILALOFS,Motilal Oswal Financial Services Ltd.,Financial Services,1223.9,1277.8,638.34,4.22,False,False,False,7.67
-GLAXO,Glaxosmithkline Pharmaceuticals Ltd.,Healthcare,2985.1,3120.7,2088.1,4.35,False,False,False,19.39
-PTCIL,PTC Industries Ltd.,Capital Goods,26610.0,27890.0,14499.0,4.59,True,True,True,9.39
-OBEROIRLTY,Oberoi Realty Ltd.,Realty,1910.0,2002.3,1387.83,4.61,False,False,False,9.69
-TORNTPHARM,Torrent Pharmaceuticals Ltd.,Healthcare,5001.5,5250.0,3688.8,4.73,False,False,False,6.19
-POONAWALLA,Poonawalla Fincorp Ltd.,Financial Services,507.0,532.3,361.2,4.75,False,False,False,6.75
-ZYDUSLIFE,Zydus Lifesciences Ltd.,Healthcare,1205.0,1266.6,835.5,4.86,False,False,False,1.01
-SHYAMMETL,Shyam Metalics and Energy Ltd.,Capital Goods,1353.9,1427.0,771.12,5.12,False,False,False,3.13
-FEDERALBNK,Federal Bank Ltd.,Financial Services,358.5,378.05,242.3,5.17,False,False,False,5.91
-INDIGO,InterGlobe Aviation Ltd.,Services,5580.0,5895.12,3853.45,5.35,False,False,False,4.07
-BHARTIARTL,Bharti Airtel Ltd.,Telecommunication,2055.0,2172.9,1708.52,5.43,False,False,False,0.95
-KALYANKJIL,Kalyan Jewellers India Ltd.,Consumer Durables,689.0,729.35,327.05,5.53,False,False,False,23.04
-UNITDSPR,United Spirits Ltd.,Fast Moving Consumer Goods,1477.0,1563.4,1210.8,5.53,False,False,False,5.92
-ZENTEC,Zen Technologies Ltd.,Capital Goods,1929.1,2043.7,1154.49,5.61,False,False,False,11.86
-LTTS,L&T Technology Services Ltd.,Information Technology,4503.9,4783.89,3010.0,5.85,False,True,True,6.59
-TVSMOTOR,TVS Motor Company Ltd.,Automobile and Auto Components,4365.0,4636.1,3228.0,5.85,False,False,False,-1.91
-URBANCO,Urban Company Ltd.,Consumer Services,189.25,201.09,102.64,5.89,False,False,False,17.13
-CASTROLIND,Castrol India Ltd.,Oil Gas & Consumable Fuels,191.38,203.4,170.1,5.91,False,False,False,-1.46
-ABDL,Allied Blenders and Distillers Ltd.,Fast Moving Consumer Goods,859.5,916.75,382.1,6.24,False,False,False,22.95
-IDFCFIRSTB,IDFC First Bank Ltd.,Financial Services,83.98,89.61,58.08,6.28,False,False,False,7.94
-PNBHOUSING,PNB Housing Finance Ltd.,Financial Services,1148.9,1226.3,729.6,6.31,False,False,False,4.45
-GRAPHITE,Graphite India Ltd.,Capital Goods,818.95,874.35,497.84,6.34,False,False,False,10.68
-BHEL,Bharat Heavy Electricals Ltd.,Capital Goods,433.95,464.0,230.8,6.48,False,False,False,3.79
-LT,Larsen & Toubro Ltd.,Construction,4150.0,4440.0,3288.1,6.53,False,False,False,2.47
-LGEINDIA,LG Electronics India Ltd.,Consumer Durables,1733.2,1854.95,1284.61,6.56,False,False,False,-3.54
-LENSKART,Lenskart Solutions Ltd.,Consumer Services,719.6,770.7,388.14,6.63,False,False,False,-0.86
-ENGINERSIN,Engineers India Ltd.,Construction,302.1,323.65,159.97,6.66,False,False,False,1.21
-GESHIP,Great Eastern Shipping Co. Ltd.,Services,1722.7,1848.72,1086.92,6.82,False,True,True,14.76
-EMCURE,Emcure Pharmaceuticals Ltd.,Healthcare,2231.2,2403.8,1417.7,7.18,False,False,False,-3.54
-CDSL,Central Depository Services (India) Ltd.,Financial Services,1416.0,1527.3,1116.3,7.29,False,False,False,6.15
-ABB,ABB India Ltd.,Capital Goods,7435.0,8024.52,4576.92,7.35,False,False,False,10.78
-INDIANB,Indian Bank,Financial Services,927.3,1000.9,706.6,7.35,False,False,False,3.94
-PRESTIGE,Prestige Estates Projects Ltd.,Realty,1752.8,1891.9,1073.87,7.35,False,False,False,8.29
-BAJFINANCE,Bajaj Finance Ltd.,Financial Services,1087.9,1176.4,787.9,7.52,False,False,False,1.67
-ITCHOTELS,ITC Hotels Ltd.,Consumer Services,196.99,213.06,139.56,7.54,False,False,False,9.79
-SUNTV,Sun TV Network Ltd.,Media Entertainment & Publication,658.2,713.85,447.2,7.8,False,False,False,10.24
-NHPC,NHPC Ltd.,Power,78.99,85.73,67.92,7.86,False,False,False,-0.74
-ULTRACEMCO,UltraTech Cement Ltd.,Construction Materials,12070.0,13110.0,10325.0,7.93,False,False,False,-1.47
-JSWINFRA,JSW Infrastructure Ltd.,Services,345.05,375.5,233.42,8.11,False,False,False,-0.36
-BSE,BSE Ltd.,Financial Services,4078.9,4446.8,2369.05,8.27,False,False,False,7.62
-NEULANDLAB,Neuland Laboratories Ltd.,Healthcare,22220.0,24225.0,11500.0,8.28,False,False,True,12.32
-KAJARIACER,Kajaria Ceramics Ltd.,Consumer Durables,1203.0,1311.72,879.0,8.29,False,False,False,-3.02
-BBOX,Black Box Ltd.,Information Technology,1046.65,1143.53,460.63,8.47,False,False,True,17.82
-SBIN,State Bank of India,Financial Services,1129.8,1234.7,892.76,8.5,False,False,False,12.26
-MAXHEALTH,Max Healthcare Institute Ltd.,Healthcare,1088.7,1196.07,797.0,8.98,False,False,False,16.81
-PIDILITIND,Pidilite Industries Ltd.,Chemicals,1552.9,1707.5,1259.0,9.05,False,False,False,-0.05
-MINDACORP,Minda Corporation Ltd.,Automobile and Auto Components,699.35,769.0,468.5,9.06,False,False,False,0.79
-ABBOTINDIA,Abbott India Ltd.,Healthcare,27575.0,30339.76,24968.12,9.11,False,False,False,2.33
-KPRMILL,K.P.R. Mill Ltd.,Textiles,1212.2,1334.0,796.1,9.13,False,False,True,3.85
-SUNPHARMA,Sun Pharmaceutical Industries Ltd.,Healthcare,1915.0,2107.43,1630.53,9.13,False,False,False,1.7
-GRANULES,Granules India Ltd.,Healthcare,838.2,923.65,514.84,9.25,False,False,False,5.51
-HDFCAMC,HDFC Asset Management Company Ltd.,Financial Services,2630.0,2901.5,2205.6,9.36,False,False,False,-0.38
-CHOICEIN,Choice International Ltd.,Financial Services,770.65,854.3,568.7,9.79,False,False,False,2.91
-EIHOTEL,EIH Ltd.,Consumer Services,353.45,391.9,271.15,9.81,False,False,False,14.85
-GRASIM,Grasim Industries Ltd.,Construction Materials,3075.0,3411.1,2502.5,9.85,False,False,False,-4.73
-TITAN,Titan Company Ltd.,Consumer Durables,4668.4,5186.7,3751.0,9.99,False,False,False,-3.44
-BAJAJHLDNG,Bajaj Holdings & Investment Ltd.,Financial Services,11603.0,12899.0,8588.0,10.05,False,False,False,6.95
-DEEPAKFERT,Deepak Fertilisers & Petrochemicals Corp. Ltd.,Chemicals,1512.0,1681.0,866.4,10.05,False,False,False,29.98
-DIXON,Dixon Technologies (India) Ltd.,Consumer Durables,13477.0,15000.0,9599.62,10.15,False,False,False,6.82
-BANKBARODA,Bank of Baroda,Financial Services,292.35,325.5,223.82,10.18,False,True,True,17.09
-KFINTECH,Kfin Technologies Ltd.,Financial Services,972.0,1082.35,784.0,10.2,False,False,False,4.92
-CPPLUS,Aditya Infotech Ltd.,Capital Goods,4225.6,4710.8,1374.8,10.3,False,False,False,-0.63
-AEGISLOG,Aegis Logistics Ltd.,Oil Gas & Consumable Fuels,1408.6,1571.84,592.36,10.39,False,False,True,15.53
-HINDUNILVR,Hindustan Unilever Ltd.,Fast Moving Consumer Goods,2227.9,2488.0,1758.2,10.45,False,False,True,12.41
-DATAPATTNS,Data Patterns (India) Ltd.,Capital Goods,4390.0,4915.47,1937.44,10.69,False,False,False,12.77
-LODHA,Lodha Developers Ltd.,Realty,1200.2,1344.95,650.8,10.76,False,False,False,2.08
-KPIL,Kalpataru Projects International Ltd.,Construction,1327.5,1490.0,1007.1,10.91,False,False,False,-3.19
-AEGISVOPAK,Aegis Vopak Terminals Ltd.,Oil Gas & Consumable Fuels,307.05,344.71,169.7,10.93,False,False,True,20.81
-M&M,Mahindra & Mahindra Ltd.,Automobile and Auto Components,3370.0,3787.0,2744.3,11.01,False,False,False,7.75
-BEL,Bharat Electronics Ltd.,Capital Goods,420.9,473.45,354.55,11.1,False,False,False,6.53
-TATACONSUM,Tata Consumer Products Ltd.,Fast Moving Consumer Goods,1137.4,1282.7,916.0,11.33,False,False,False,5.54
-DELHIVERY,Delhivery Ltd.,Services,463.9,524.0,364.65,11.47,False,False,False,7.87
-PAYTM,One 97 Communications Ltd.,Financial Services,1735.0,1960.0,930.6,11.48,False,False,False,-2.62
-SAGILITY,Sagility Ltd.,Information Technology,47.1,53.21,36.19,11.48,False,False,True,6.46
-BALRAMCHIN,Balrampur Chini Mills Ltd.,Fast Moving Consumer Goods,690.55,780.95,393.55,11.58,False,False,False,1.78
-SYRMA,Syrma SGS Technology Ltd.,Capital Goods,1660.0,1879.68,654.37,11.69,False,False,True,6.24
-IPCALAB,Ipca Laboratories Ltd.,Healthcare,1798.8,2038.0,1299.86,11.74,False,False,False,-7.73
-ASIANPAINT,Asian Paints Ltd.,Consumer Durables,2553.0,2898.03,2115.0,11.91,False,False,False,1.16
-JSWCEMENT,JSW Cement Ltd.,Construction Materials,126.29,143.4,106.65,11.93,False,False,False,3.08
-CHOLAFIN,Cholamandalam Investment and Finance Company Ltd.,Financial Services,1716.8,1952.5,1299.4,12.07,False,False,False,-2.45
-NAUKRI,Info Edge (India) Ltd.,Consumer Services,1232.0,1402.8,908.3,12.18,False,False,False,1.19
-NUVOCO,Nuvoco Vistas Corporation Ltd.,Construction Materials,348.95,398.0,276.25,12.32,False,False,False,0.9
-PGEL,PG Electroplast Ltd.,Consumer Durables,563.7,643.95,436.55,12.46,False,False,False,2.65
-SOLARINDS,Solar Industries India Ltd.,Chemicals,19865.0,22700.0,11402.37,12.49,False,False,False,7.26
-KIMS,Krishna Institute of Medical Sciences Ltd.,Healthcare,762.9,871.88,575.23,12.5,False,False,False,2.69
-KARURVYSYA,Karur Vysya Bank Ltd.,Financial Services,348.0,397.85,224.58,12.53,False,False,False,-3.47
-TATACAP,Tata Capital Ltd.,Financial Services,334.8,383.28,290.75,12.65,False,False,False,-2.01
-SHREECEM,Shree Cement Ltd.,Construction Materials,24000.0,27550.0,21355.0,12.89,False,False,False,-3.6
-SBILIFE,SBI Life Insurance Company Ltd.,Financial Services,1832.0,2108.34,1589.86,13.11,False,False,False,6.78
-PWL,Physicswallah Ltd.,Consumer Services,138.29,159.43,77.72,13.26,False,False,False,4.61
-BLUESTARCO,Blue Star Ltd.,Consumer Durables,1759.2,2029.6,1432.3,13.32,False,False,False,11.91
-AJANTPHARM,Ajanta Pharmaceuticals Ltd.,Healthcare,3289.8,3796.0,2505.0,13.34,False,False,False,0.23
-INDUSINDBK,IndusInd Bank Ltd.,Financial Services,932.0,1077.85,750.5,13.53,False,False,False,2.25
-AFFLE,Affle 3i Ltd.,Information Technology,1628.7,1886.08,1251.3,13.65,False,False,False,1.35
-FORTIS,Fortis Healthcare Ltd.,Healthcare,871.0,1010.1,704.95,13.77,False,False,False,6.25
-RELIANCE,Reliance Industries Ltd.,Oil Gas & Consumable Fuels,1339.0,1555.89,1152.2,13.94,False,False,False,1.95
-ELGIEQUIP,Elgi Equipments Ltd.,Capital Goods,562.0,653.4,415.4,13.99,False,False,False,2.72
-ALKEM,Alkem Laboratories Ltd.,Healthcare,5082.5,5915.0,4811.0,14.07,False,False,False,-2.07
-CEATLTD,Ceat Ltd.,Automobile and Auto Components,3506.6,4081.96,2978.78,14.1,False,False,False,2.16
-FORCEMOT,Force Motors Ltd.,Automobile and Auto Components,22720.0,26450.0,16064.02,14.1,False,False,False,23.6
-SIEMENS,Siemens Ltd.,Capital Goods,3672.0,4276.45,2800.3,14.13,False,False,False,3.81
-PHOENIXLTD,Phoenix Mills Ltd.,Realty,2200.0,2564.7,1449.0,14.22,False,False,False,4.67
-TBOTEK,TBO Tek Ltd.,Consumer Services,1519.0,1772.5,1004.2,14.3,False,False,False,-3.65
-FSL,Firstsource Solutions Ltd.,Services,297.15,347.76,202.0,14.55,False,False,False,2.77
-GABRIEL,Gabriel India Ltd.,Automobile and Auto Components,1443.5,1690.0,807.68,14.59,False,False,False,1.14
-HDFCBANK,HDFC Bank Ltd.,Financial Services,869.0,1017.5,669.2,14.59,False,False,False,14.34
-MGL,Mahanagar Gas Ltd.,Oil Gas & Consumable Fuels,1069.1,1252.0,900.0,14.61,False,False,False,-3.34
-BELRISE,Belrise Industries Ltd.,Automobile and Auto Components,239.58,280.7,155.93,14.65,False,False,False,4.92
-GMRAIRPORT,GMR Airports Ltd.,Services,98.64,115.64,84.11,14.7,False,False,False,-0.66
-SRF,SRF Ltd.,Chemicals,2622.6,3081.7,2178.3,14.9,False,False,False,5.54
-BIOCON,Biocon Ltd.,Healthcare,380.1,447.15,318.4,14.99,False,False,True,5.0
-JINDALSTEL,Jindal Steel Ltd.,Metals & Mining,1110.0,1306.2,951.21,15.02,False,False,False,-3.47
-AUBANK,AU Small Finance Bank Ltd.,Financial Services,971.8,1144.1,831.65,15.06,False,False,False,3.27
-HCLTECH,HCL Technologies Ltd.,Information Technology,1512.0,1780.1,1030.0,15.06,False,True,True,5.7
-BAJAJFINSV,Bajaj Finserv Ltd.,Financial Services,1799.2,2118.5,1597.0,15.07,False,False,False,-1.95
-HEROMOTOCO,Hero MotoCorp Ltd.,Automobile and Auto Components,5415.0,6388.5,4671.5,15.24,False,False,False,-1.8
-MTARTECH,MTAR Technologies Ltd.,Capital Goods,7012.0,8299.06,1394.17,15.51,False,False,False,16.45
-GILLETTE,Gillette India Ltd.,Fast Moving Consumer Goods,7651.0,9065.0,6860.0,15.6,False,False,True,3.13
-NESTLEIND,Nestle India Ltd.,Fast Moving Consumer Goods,1310.0,1553.0,1147.4,15.65,False,False,False,4.11
-SHRIPISTON,SPR Auto Technologies Ltd.,Automobile and Auto Components,4193.8,4972.53,2566.03,15.66,False,False,False,-5.06
-IREDA,Indian Renewable Energy Development Agency Ltd.,Financial Services,122.27,145.13,98.78,15.75,False,False,False,11.0
-DEEPAKNTR,Deepak Nitrite Ltd.,Chemicals,1613.6,1920.3,1295.11,15.97,False,False,False,3.29
-CUPID,Cupid Ltd.,Fast Moving Consumer Goods,453.75,540.1,75.44,15.99,False,True,True,31.49
-JKCEMENT,J.K. Cement Ltd.,Construction Materials,5115.0,6105.0,4671.5,16.22,False,False,False,-2.57
-DOMS,DOMS Industries Ltd.,Fast Moving Consumer Goods,2349.5,2805.57,1807.58,16.26,False,False,True,12.55
-JSL,Jindal Stainless Ltd.,Metals & Mining,708.85,846.76,652.25,16.29,False,False,False,3.35
-BALKRISIND,Balkrishna Industries Ltd.,Automobile and Auto Components,2321.6,2775.0,1964.7,16.34,False,False,False,-3.34
-ICICIGI,ICICI Lombard General Insurance Company Ltd.,Financial Services,1695.0,2028.7,1423.1,16.45,False,False,False,4.63
-TMCV,Tata Motors Ltd.,Capital Goods,424.8,509.0,309.92,16.54,False,False,False,-0.99
-TATACOMM,Tata Communications Ltd.,Telecommunication,1760.5,2110.0,1322.5,16.56,False,False,False,2.73
-MPHASIS,MphasiS Ltd.,Information Technology,2480.0,2975.0,2013.0,16.64,False,False,False,-1.2
-LTFOODS,LT Foods Ltd.,Fast Moving Consumer Goods,408.7,490.7,322.61,16.71,False,False,False,-1.67
-PARADEEP,Paradeep Phosphates Ltd.,Chemicals,139.91,168.0,99.7,16.72,False,False,False,0.78
-POLYMED,Poly Medicure Ltd.,Healthcare,1640.2,1973.65,1182.0,16.9,False,False,False,2.37
-LUPIN,Lupin Ltd.,Healthcare,2100.1,2529.5,1892.9,16.98,False,False,False,5.64
-LINDEINDIA,Linde India Ltd.,Chemicals,6573.5,7932.24,5463.58,17.13,False,False,False,5.74
-SOBHA,Sobha Ltd.,Realty,1303.2,1577.0,1112.1,17.36,False,False,False,0.87
-ACMESOLAR,ACME Solar Holdings Ltd.,Power,402.15,487.34,196.52,17.48,False,False,False,-3.52
-CANBK,Canara Bank,Financial Services,134.0,162.89,114.63,17.74,False,False,False,9.03
-GODREJPROP,Godrej Properties Ltd.,Realty,1791.0,2180.0,1420.03,17.84,False,False,False,-1.32
-ASTERDM,Aster DM Quality Care Ltd.,Healthcare,767.0,936.54,545.45,18.1,False,False,False,1.45
-MRF,MRF Ltd.,Automobile and Auto Components,128815.0,157440.89,116481.69,18.18,False,False,False,1.16
-USHAMART,Usha Martin Ltd.,Capital Goods,449.35,549.48,384.82,18.22,False,False,False,-9.01
-COROMANDEL,Coromandel International Ltd.,Chemicals,1985.2,2428.28,1651.1,18.25,False,False,False,4.48
-OIL,Oil India Ltd.,Oil Gas & Consumable Fuels,433.65,531.0,389.2,18.33,False,False,False,-1.39
-POWERGRID,Power Grid Corporation of India Ltd.,Power,265.3,324.95,242.3,18.36,False,False,False,1.59
-CGPOWER,CG Power and Industrial Solutions Ltd.,Capital Goods,810.0,993.21,543.8,18.45,False,False,False,-1.09
-HINDZINC,Hindustan Zinc Ltd.,Metals & Mining,552.8,678.25,428.73,18.5,False,False,False,-3.14
-TATAINVEST,Tata Investment Corporation Ltd.,Financial Services,627.75,770.31,544.55,18.51,False,False,False,8.63
-ENRIN,Siemens Energy India Ltd.,Capital Goods,3285.0,4032.27,2149.26,18.53,False,False,False,13.07
-BAJAJ-AUTO,Bajaj Auto Ltd.,Automobile and Auto Components,10150.0,12470.0,8624.0,18.6,False,False,False,-5.65
-CENTRALBK,Central Bank of India,Financial Services,33.28,40.92,28.26,18.67,False,False,False,8.76
-AARTIIND,Aarti Industries Ltd.,Chemicals,447.85,551.75,338.05,18.83,False,False,False,1.03
-TATACHEM,Tata Chemicals Ltd.,Chemicals,693.85,854.85,570.05,18.83,False,False,False,12.67
-RAINBOW,Rainbow Childrens Medicare Ltd.,Healthcare,1331.2,1643.64,1106.65,19.01,False,False,False,3.32
-WELCORP,Welspun Corp Ltd.,Capital Goods,2391.4,2953.79,723.17,19.04,False,False,False,-1.58
-ITI,ITI Ltd.,Telecommunication,263.15,325.85,210.76,19.24,False,False,False,5.14
-ENDURANCE,Endurance Technologies Ltd.,Automobile and Auto Components,2505.4,3105.03,2165.84,19.31,False,False,False,-1.62
-CANFINHOME,Can Fin Homes Ltd.,Financial Services,784.7,973.93,706.0,19.43,False,False,False,3.58
-POWERINDIA,Hitachi Energy India Ltd.,Capital Goods,31250.0,38785.0,15466.12,19.43,False,False,False,10.82
-ADANIENT,Adani Enterprises Ltd.,Metals & Mining,2613.9,3245.0,1753.0,19.45,False,False,False,-4.37
-AZAD,Azad Engineering Ltd.,Capital Goods,2601.2,3229.38,1397.35,19.45,False,False,False,-2.46
-HBLENGINE,HBL Engineering Ltd.,Capital Goods,735.55,913.12,585.28,19.45,False,False,False,-9.92
-MARUTI,Maruti Suzuki India Ltd.,Automobile and Auto Components,13591.0,16894.08,10985.0,19.55,False,False,False,7.42
-DEVYANI,Devyani International Ltd.,Consumer Services,126.93,157.87,90.53,19.6,False,False,False,-0.65
-SCHAEFFLER,Schaeffler India Ltd.,Automobile and Auto Components,3683.2,4582.7,3508.03,19.63,False,False,False,0.82
-BERGEPAINT,Berger Paints India Ltd.,Consumer Durables,465.0,579.35,391.1,19.74,False,False,False,-7.92
-BHARATFORG,Bharat Forge Ltd.,Automobile and Auto Components,1842.0,2295.0,1287.86,19.74,False,False,False,5.08
-HYUNDAI,Hyundai Motor India Ltd.,Automobile and Auto Components,1930.0,2420.0,1658.0,20.25,False,False,False,-9.01
-BRITANNIA,Britannia Industries Ltd.,Fast Moving Consumer Goods,4944.0,6208.5,4499.9,20.37,False,False,False,-0.73
-CANHLIFE,Canara HSBC Life Insurance Company Ltd.,Financial Services,131.02,164.57,116.22,20.39,False,False,False,6.78
-INDUSTOWER,Indus Towers Ltd.,Telecommunication,382.85,481.5,355.55,20.49,False,False,False,-0.09
-COALINDIA,Coal India Ltd.,Oil Gas & Consumable Fuels,390.5,491.25,354.3,20.51,False,False,False,-0.96
-JSWENERGY,JSW Energy Ltd.,Power,490.0,617.35,410.07,20.63,False,False,False,-6.37
-NTPC,NTPC Ltd.,Power,328.75,414.4,292.05,20.67,False,False,False,3.8
-CRISIL,CRISIL Ltd.,Financial Services,3940.4,4971.81,3760.97,20.75,False,False,False,-12.8
-GICRE,General Insurance Corporation of India,Financial Services,331.2,417.95,308.0,20.76,False,False,False,-2.37
-IKS,Inventurus Knowledge Solutions Ltd.,Information Technology,1589.8,2006.62,1285.46,20.77,False,False,False,-11.18
-VOLTAS,Voltas Ltd.,Consumer Durables,1204.8,1521.3,894.52,20.8,False,False,False,12.36
-LTF,L&T Finance Ltd.,Financial Services,262.85,332.22,224.88,20.88,False,False,False,-3.84
-CCL,CCL Products (I) Ltd.,Fast Moving Consumer Goods,994.55,1261.66,899.57,21.17,False,False,False,1.45
-HINDALCO,Hindalco Industries Ltd.,Metals & Mining,925.9,1176.0,755.21,21.27,False,False,False,-1.27
-BHARTIHEXA,Bharti Hexacom Ltd.,Telecommunication,1545.8,1965.39,1395.7,21.35,False,False,False,-11.38
-PIRAMALFIN,Piramal Finance Ltd.,Financial Services,1825.7,2326.4,1416.5,21.52,False,False,False,-13.87
-TCS,Tata Consultancy Services Ltd.,Information Technology,2664.6,3395.73,1976.8,21.53,False,True,True,6.77
-UCOBANK,UCO Bank,Financial Services,24.05,30.66,21.34,21.56,False,False,False,0.8
-TATATECH,Tata Technologies Ltd.,Information Technology,706.25,900.84,513.0,21.6,False,False,False,3.91
-VBL,Varun Beverages Ltd.,Fast Moving Consumer Goods,435.4,555.8,381.0,21.66,False,False,False,0.48
-SHRIRAMFIN,Shriram Finance Ltd.,Financial Services,899.95,1153.7,799.84,21.99,False,False,False,-6.64
-TRIDENT,Trident Ltd.,Textiles,24.09,30.94,20.15,22.14,False,False,True,0.96
-TARIL,Transformers And Rectifiers (India) Ltd.,Capital Goods,295.2,379.4,228.51,22.19,False,False,False,-8.29
-ADANIPOWER,Adani Power Ltd.,Power,197.76,254.2,125.71,22.2,False,False,False,-3.06
-OFSS,Oracle Financial Services Software Ltd.,Information Technology,9744.0,12540.0,6234.5,22.3,False,False,False,-4.0
-APARINDS,Apar Industries Ltd.,Capital Goods,15424.0,19902.8,7026.16,22.5,False,False,False,-4.38
-GRAVITA,Gravita India Ltd.,Metals & Mining,1449.2,1870.0,1266.9,22.5,False,False,False,-3.06
-SAIL,Steel Authority of India Ltd.,Metals & Mining,162.5,209.7,121.95,22.51,False,False,False,-5.69
-ITC,ITC Ltd.,Fast Moving Consumer Goods,304.5,393.36,252.8,22.59,False,False,False,9.2
-IOB,Indian Overseas Bank,Financial Services,29.94,38.74,28.64,22.72,False,False,False,-3.73
-MRPL,Mangalore Refinery & Petrochemicals Ltd.,Oil Gas & Consumable Fuels,163.86,212.31,125.41,22.82,False,False,False,-5.68
-MSUMI,Motherson Sumi Wiring India Ltd.,Automobile and Auto Components,40.51,52.51,32.7,22.85,False,False,False,2.74
-APOLLOTYRE,Apollo Tyres Ltd.,Automobile and Auto Components,415.65,539.2,365.3,22.91,False,False,False,-0.76
-NAM-INDIA,Nippon Life India Asset Management Ltd.,Financial Services,977.55,1269.5,795.8,23.0,False,False,False,-8.57
-CARTRADE,Cartrade Tech Ltd.,Consumer Services,2543.7,3304.14,1624.65,23.01,False,False,False,-3.72
-EMAMILTD,Emami Ltd.,Fast Moving Consumer Goods,420.0,546.66,360.78,23.17,False,False,False,7.1
-IOC,Indian Oil Corporation Ltd.,Oil Gas & Consumable Fuels,145.0,188.96,124.92,23.26,False,False,False,0.35
-IIFL,IIFL Finance Ltd.,Financial Services,540.75,705.0,409.1,23.3,False,False,False,-10.55
-DABUR,Dabur India Ltd.,Fast Moving Consumer Goods,408.0,534.0,354.3,23.6,False,False,False,5.97
-RECLTD,REC Ltd.,Financial Services,296.0,387.45,281.9,23.6,False,False,False,0.08
-BDL,Bharat Dynamics Ltd.,Capital Goods,1130.0,1481.2,974.0,23.71,False,False,False,5.12
-IDEA,Vodafone Idea Ltd.,Telecommunication,12.03,15.79,8.13,23.81,False,False,False,-6.67
-AMBER,Amber Enterprises India Ltd.,Consumer Durables,6834.0,8974.0,5662.21,23.85,False,False,False,3.78
-HDFCLIFE,HDFC Life Insurance Company Ltd.,Financial Services,586.15,770.88,508.05,23.96,False,False,False,7.79
-SUPREMEIND,Supreme Industries Ltd.,Capital Goods,3160.2,4156.25,3126.0,23.97,False,False,False,-5.86
-TIMKEN,Timken India Ltd.,Capital Goods,2981.7,3925.0,2687.9,24.03,False,False,False,-4.57
-DMART,Avenue Supermarts Ltd.,Consumer Services,3512.0,4644.0,3102.3,24.38,False,False,False,2.69
-CONCOR,Container Corporation of India Ltd.,Services,411.0,543.7,403.55,24.41,False,False,False,-6.77
-REDINGTON,Redington Ltd.,Services,324.8,431.41,196.74,24.71,False,False,False,-11.38
-COLPAL,Colgate Palmolive (India) Ltd.,Fast Moving Consumer Goods,1730.0,2301.6,1563.9,24.83,False,False,False,2.49
-CEMPRO,Cemindia Projects Ltd.,Construction,1239.4,1649.2,503.3,24.85,False,False,False,-3.73
-VTL,Vardhman Textiles Ltd.,Textiles,528.5,704.23,418.6,24.95,False,False,False,-3.48
-BPCL,Bharat Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,293.6,391.65,266.6,25.04,False,False,False,-7.41
-HOMEFIRST,Home First Finance Company India Ltd.,Financial Services,949.4,1269.27,879.61,25.2,False,False,False,-12.58
-ADANIENSOL,Adani Energy Solutions Ltd.,Power,1335.0,1789.0,759.08,25.38,False,False,False,-7.72
-WHIRLPOOL,Whirlpool of India Ltd.,Consumer Durables,820.25,1099.19,713.26,25.38,False,False,False,-1.36
-SIGNATURE,Signatureglobal (India) Ltd.,Realty,859.8,1153.9,695.0,25.49,False,False,False,17.35
-LEMONTREE,Lemon Tree Hotels Ltd.,Consumer Services,125.07,167.87,99.61,25.5,False,False,False,6.42
-CARBORUNIV,Carborundum Universal Ltd.,Capital Goods,1016.8,1368.9,735.2,25.72,False,False,False,-6.25
-HINDPETRO,Hindustan Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,381.5,513.75,316.2,25.74,False,False,False,0.38
-ADANIGREEN,Adani Green Energy Ltd.,Power,1205.0,1631.5,724.16,26.14,False,False,False,-14.83
-TRENT,Trent Ltd.,Consumer Services,3321.1,4498.0,2545.8,26.16,False,False,False,8.71
-CGCL,Capri Global Capital Ltd.,Financial Services,215.41,292.19,153.59,26.28,False,False,False,-13.07
-JIOFIN,Jio Financial Services Ltd.,Financial Services,217.4,294.95,202.51,26.29,False,False,False,-5.32
-RITES,RITES Ltd.,Construction,183.01,249.07,177.14,26.52,False,False,False,-8.01
-PCBL,PCBL Chemical Ltd.,Chemicals,274.65,374.0,226.5,26.56,False,False,False,-3.09
-ONESOURCE,Onesource Specialty Pharma Ltd.,Healthcare,1436.7,1957.12,1092.31,26.59,False,False,False,-11.0
-BAJAJHFL,Bajaj Housing Finance Ltd.,Financial Services,79.33,108.11,74.2,26.62,False,False,False,-6.6
-JUBLINGREA,Jubilant Ingrevia Ltd.,Chemicals,600.65,818.54,549.4,26.62,False,False,False,0.25
-GVT&D,GE Vernova T&D India Ltd.,Capital Goods,4145.0,5650.0,2523.2,26.64,False,False,False,0.0
-MFSL,Max Financial Services Ltd.,Financial Services,1387.0,1892.5,1172.6,26.71,False,False,False,8.91
-HAVELLS,Havells India Ltd.,Consumer Durables,1109.8,1514.7,999.2,26.73,False,False,False,3.9
-CHENNPETRO,Chennai Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,1240.8,1694.72,743.58,26.78,False,False,False,-13.42
-ZENSARTECH,Zensar Technolgies Ltd.,Information Technology,570.0,778.51,416.15,26.78,False,False,False,0.75
-FACT,Fertilisers and Chemicals Travancore Ltd.,Chemicals,774.7,1058.6,652.1,26.82,False,False,False,1.98
-ELECON,Elecon Engineering Co. Ltd.,Capital Goods,436.35,596.55,360.18,26.85,False,False,False,-3.28
-AADHARHFC,Aadhar Housing Finance Ltd.,Financial Services,417.65,571.39,409.0,26.91,False,False,False,-6.1
-SUNDARMFIN,Sundaram Finance Ltd.,Financial Services,4123.8,5642.0,3816.0,26.91,False,False,False,-2.34
-TITAGARH,Titagarh Rail Systems Ltd.,Capital Goods,730.55,1001.94,586.82,27.09,False,False,False,3.24
-PAGEIND,Page Industries Ltd.,Textiles,31895.0,43855.0,29805.0,27.27,False,False,False,-10.21
-CLEAN,Clean Science and Technology Ltd.,Chemicals,668.05,919.6,659.47,27.35,False,False,False,-3.72
-JINDALSAW,Jindal Saw Ltd.,Capital Goods,235.89,324.82,152.35,27.38,False,False,False,-10.3
-GODREJCP,Godrej Consumer Products Ltd.,Fast Moving Consumer Goods,925.0,1273.9,777.2,27.39,False,False,False,7.22
-EXIDEIND,Exide Industries Ltd.,Automobile and Auto Components,369.25,508.9,294.23,27.44,False,False,False,-0.64
-IGL,Indraprastha Gas Ltd.,Oil Gas & Consumable Fuels,146.11,201.37,125.63,27.44,False,False,False,3.8
-ONGC,Oil & Natural Gas Corporation Ltd.,Oil Gas & Consumable Fuels,225.98,311.53,218.98,27.46,False,False,False,-3.02
-PREMIERENE,Premier Energies Ltd.,Capital Goods,820.1,1134.0,648.52,27.68,False,False,False,-7.07
-CIEINDIA,CIE Automotive India Ltd.,Automobile and Auto Components,388.55,537.66,348.56,27.73,False,False,False,5.05
-ZYDUSWELL,Zydus Wellness Ltd.,Fast Moving Consumer Goods,449.95,622.62,374.02,27.73,False,False,False,-6.85
-POLYCAB,Polycab India Ltd.,Capital Goods,7309.0,10126.0,6478.22,27.82,False,False,False,-6.88
-SARDAEN,Sarda Energy and Minerals Ltd.,Metals & Mining,459.75,637.59,433.29,27.89,False,False,False,0.21
-WIPRO,Wipro Ltd.,Information Technology,200.9,278.75,156.79,27.93,False,False,False,1.26
-UPL,UPL Ltd.,Chemicals,556.1,771.9,476.45,27.96,False,False,False,5.62
-BANDHANBNK,Bandhan Bank Ltd.,Financial Services,158.9,220.76,128.96,28.02,False,False,False,-1.76
-NETWEB,Netweb Technologies India Ltd.,Information Technology,4355.2,6050.52,3138.19,28.02,False,False,False,3.99
-ABSLAMC,Aditya Birla Sun Life AMC Ltd.,Financial Services,897.9,1250.96,725.41,28.22,False,False,False,-1.65
-JMFINANCIL,JM Financial Ltd.,Financial Services,108.06,150.66,103.0,28.28,False,False,False,-0.67
-KIRLOSBROS,Kirloskar Brothers Ltd.,Capital Goods,1589.2,2215.79,1351.22,28.28,False,False,False,-6.57
-NAVA,Nava Ltd.,Power,535.7,747.99,461.3,28.38,False,False,False,-0.92
-RHIM,RHI MAGNESITA INDIA LTD.,Capital Goods,352.3,495.21,326.2,28.86,False,False,False,-3.34
-UBL,United Breweries Ltd.,Fast Moving Consumer Goods,1278.5,1798.09,1140.65,28.9,False,False,False,5.69
-TATASTEEL,Tata Steel Ltd.,Metals & Mining,162.5,229.1,156.7,29.07,False,False,False,-12.55
-TATAPOWER,Tata Power Co. Ltd.,Power,329.0,464.9,319.1,29.23,False,False,False,-9.75
-INFY,Infosys Ltd.,Information Technology,1221.9,1728.0,980.4,29.29,False,False,True,4.67
-GODREJIND,Godrej Industries Ltd.,Diversified,1034.7,1464.59,755.33,29.35,False,False,False,4.09
-LLOYDSME,Lloyds Metals And Energy Ltd.,Metals & Mining,1512.8,2146.42,1053.41,29.52,False,False,False,-17.28
-MANAPPURAM,Manappuram Finance Ltd.,Financial Services,268.85,381.55,245.15,29.54,False,False,False,-17.53
-TEGA,Tega Industries Ltd.,Capital Goods,1567.3,2224.41,1490.7,29.54,False,False,False,-10.44
-J&KBANK,Jammu & Kashmir Bank Ltd.,Financial Services,145.84,207.01,97.19,29.55,False,False,False,14.5
-UTIAMC,UTI Asset Management Company Ltd.,Financial Services,843.75,1208.56,796.91,30.19,False,False,False,-0.82
-CUMMINSIND,Cummins India Ltd.,Capital Goods,4320.0,6199.74,3858.69,30.32,False,False,False,4.72
-CHAMBLFERT,Chambal Fertilizers & Chemicals Ltd.,Chemicals,353.2,507.83,351.4,30.45,False,False,False,-10.82
-NMDC,NMDC Ltd.,Metals & Mining,67.8,97.49,65.15,30.45,False,False,False,-3.71
-ASTRAL,Astral Ltd.,Capital Goods,1227.2,1768.7,1215.5,30.62,False,False,False,-11.59
-SCHNEIDER,Schneider Electric Infrastructure Ltd.,Capital Goods,1123.9,1622.24,606.54,30.72,False,False,False,-5.58
-ABREL,Aditya Birla Real Estate Ltd.,Realty,1258.4,1820.82,1011.11,30.89,False,False,False,13.6
-ATUL,Atul Ltd.,Chemicals,5020.5,7265.76,4960.0,30.9,False,False,False,-5.68
-ARE&M,Amara Raja Energy & Mobility Ltd.,Automobile and Auto Components,715.0,1035.6,682.05,30.96,False,False,False,-4.63
-PINELABS,Pine Labs Ltd.,Financial Services,173.52,251.9,134.73,31.12,False,False,False,7.36
-HONAUT,Honeywell Automation India Ltd.,Capital Goods,29190.0,42439.95,26817.1,31.22,False,False,False,-5.87
-NATIONALUM,National Aluminium Co. Ltd.,Metals & Mining,305.85,445.15,238.28,31.29,False,False,False,-7.6
-NSLNISP,NMDC Steel Ltd.,Metals & Mining,37.29,54.36,33.39,31.4,False,False,False,-7.56
-IEX,Indian Energy Exchange Ltd.,Financial Services,109.33,159.75,100.7,31.56,False,False,False,-3.72
-MAZDOCK,Mazagoan Dock Shipbuilders Ltd.,Capital Goods,1940.0,2839.02,1704.93,31.67,False,False,False,4.41
-ANANTRAJ,Anant Raj Ltd.,Realty,454.6,665.68,413.36,31.71,False,False,False,-4.89
-NCC,NCC Ltd.,Construction,123.86,182.21,115.87,32.02,False,False,False,-0.9
-JUBLFOOD,Jubilant Foodworks Ltd.,Consumer Services,410.8,604.59,392.41,32.05,False,False,False,-8.77
-PATANJALI,Patanjali Foods Ltd.,Fast Moving Consumer Goods,400.8,590.13,332.59,32.08,False,False,False,-3.7
-YESBANK,Yes Bank Ltd.,Financial Services,17.51,25.78,15.1,32.08,False,False,False,7.82
-HSCL,Himadri Speciality Chemical Ltd.,Chemicals,564.0,831.47,423.9,32.17,False,False,False,-2.23
-CUB,City Union Bank Ltd.,Financial Services,219.0,324.1,194.55,32.43,False,False,False,0.18
-CHOLAHLDNG,Cholamandalam Financial Holdings Ltd.,Financial Services,1401.6,2077.02,1255.15,32.52,False,False,False,-2.24
-APLAPOLLO,APL Apollo Tubes Ltd.,Capital Goods,1560.0,2312.3,1342.2,32.53,False,False,False,-28.9
-TIINDIA,Tube Investments of India Ltd.,Automobile and Auto Components,2249.7,3335.2,2005.2,32.55,False,False,False,-2.19
-ASHOKLEY,Ashok Leyland Ltd.,Capital Goods,150.2,222.82,142.77,32.59,False,False,False,-14.69
-TATAELXSI,Tata Elxsi Ltd.,Information Technology,4071.0,6058.97,2996.0,32.81,False,False,True,3.85
-SYNGENE,Syngene International Ltd.,Healthcare,467.0,695.16,358.81,32.82,False,False,True,8.26
-TECHNOE,Techno Electric & Engineering Company Ltd.,Construction,964.6,1437.41,833.01,32.89,False,False,False,-1.49
-CAPLIPOINT,Caplin Point Laboratories Ltd.,Healthcare,2064.5,3083.75,1547.34,33.05,False,False,False,-17.33
-EMMVEE,Emmvee Photovoltaic Power Ltd.,Capital Goods,264.75,395.53,182.58,33.06,False,False,False,-1.32
-BLS,BLS International Services Ltd.,Consumer Services,231.89,347.14,203.15,33.2,False,False,False,2.21
-PFC,Power Finance Corporation Ltd.,Financial Services,324.9,486.5,310.3,33.22,False,False,False,-1.37
-NTPCGREEN,NTPC Green Energy Ltd.,Power,81.35,121.94,80.31,33.29,False,False,False,-4.38
-AAVAS,Aavas Financiers Ltd.,Financial Services,1067.3,1604.5,1055.3,33.48,False,False,False,-5.9
-SCI,Shipping Corporation of India Ltd.,Services,248.48,374.23,188.08,33.6,False,False,False,-7.07
-BRIGADE,Brigade Enterprises Ltd.,Realty,605.35,912.64,493.05,33.67,False,False,False,7.49
-GPIL,Godawari Power & Ispat Ltd.,Capital Goods,216.09,325.93,192.65,33.7,False,False,False,2.44
-NATCOPHARM,NATCO Pharma Ltd.,Healthcare,813.35,1226.8,773.6,33.7,False,False,False,2.1
-TENNIND,Tenneco Clean Air India Ltd.,Automobile and Auto Components,450.05,679.9,420.1,33.81,False,False,False,-6.98
-GRSE,Garden Reach Shipbuilders & Engineers Ltd.,Capital Goods,2205.4,3339.0,1842.0,33.95,False,False,False,3.19
-WAAREEENER,Waaree Energies Ltd.,Capital Goods,2344.0,3557.0,2161.5,34.1,False,False,False,-4.3
-RAILTEL,Railtel Corporation Of India Ltd.,Telecommunication,241.43,367.38,220.06,34.28,False,False,False,0.0
-ANANDRATHI,Anand Rathi Wealth Ltd.,Financial Services,2440.0,3735.0,1710.6,34.67,False,False,False,2.95
-FINCABLES,Finolex Cables Ltd.,Capital Goods,1174.2,1798.53,840.83,34.71,False,False,False,-16.66
-M&MFIN,Mahindra & Mahindra Financial Services Ltd.,Financial Services,276.8,424.19,259.01,34.75,False,False,False,-4.98
-AMBUJACEM,Ambuja Cements Ltd.,Construction Materials,367.1,565.94,345.41,35.13,False,False,False,-6.6
-IDBI,IDBI Bank Ltd.,Financial Services,76.1,117.55,61.01,35.26,False,False,False,-4.54
-OLECTRA,Olectra Greentech Ltd.,Automobile and Auto Components,1032.75,1603.98,893.32,35.61,False,False,False,-4.54
-MMTC,MMTC Ltd.,Services,51.39,79.88,50.37,35.67,False,False,False,-6.9
-TORNTPOWER,Torrent Power Ltd.,Power,1171.3,1824.1,1147.5,35.79,False,False,False,-7.44
-PFOCUS,Prime Focus Ltd.,Media Entertainment & Publication,232.87,362.8,145.11,35.81,False,False,False,-19.21
-EIDPARRY,E.I.D. Parry (India) Ltd.,Fast Moving Consumer Goods,664.9,1039.82,601.82,36.06,False,False,False,0.13
-RAMCOCEM,The Ramco Cements Ltd.,Construction Materials,794.1,1242.36,658.8,36.08,False,False,False,-4.36
-JBMA,JBM Auto Ltd.,Automobile and Auto Components,471.8,738.5,460.35,36.11,False,False,False,-6.32
-DALBHARAT,Dalmia Bharat Ltd.,Construction Materials,1439.8,2255.38,1340.08,36.16,False,False,False,-3.35
-VMM,Vishal Mega Mart Ltd.,Consumer Services,87.92,137.86,84.16,36.23,False,False,False,-6.37
-AWL,AWL Agri Business Ltd.,Fast Moving Consumer Goods,165.34,259.67,159.65,36.33,False,False,False,-1.47
-INDIAMART,Indiamart Intermesh Ltd.,Consumer Services,1525.2,2398.09,1489.55,36.4,False,False,False,-4.81
-BSOFT,Birlasoft Ltd.,Information Technology,301.25,474.0,267.05,36.45,False,False,False,-8.8
-ATGL,Adani Total Gas Ltd.,Oil Gas & Consumable Fuels,546.1,859.85,462.8,36.49,False,False,False,-6.1
-SBICARD,SBI Cards and Payment Services Ltd.,Financial Services,562.55,886.91,519.05,36.57,False,False,False,-3.84
-IRCTC,Indian Railway Catering And Tourism Corporation Ltd.,Consumer Services,445.65,704.76,438.5,36.77,False,False,False,-4.19
-TMPV,Tata Motors Passenger Vehicles Ltd.,Automobile and Auto Components,260.65,412.61,251.5,36.83,False,False,False,-12.24
-CROMPTON,Crompton Greaves Consumer Electricals Ltd.,Consumer Durables,195.81,310.5,189.3,36.94,False,False,False,-5.19
-TEJASNET,Tejas Networks Ltd.,Telecommunication,411.1,652.01,288.68,36.95,False,False,False,-4.11
-KEI,KEI Industries Ltd.,Capital Goods,3716.6,5899.0,3626.0,37.0,False,False,False,-8.48
-POLICYBZR,PB Fintech Ltd.,Financial Services,1209.0,1922.17,916.0,37.1,False,False,True,24.38
-ACC,ACC Ltd.,Construction Materials,1186.2,1888.0,1115.0,37.17,False,False,False,-3.3
-MUTHOOTFIN,Muthoot Finance Ltd.,Financial Services,2548.4,4082.9,2305.0,37.58,False,False,False,-10.24
-SJVN,SJVN Ltd.,Power,54.4,87.23,46.08,37.64,False,False,False,-5.47
-HDBFS,HDB Financial Services Ltd.,Financial Services,502.0,806.01,499.93,37.72,False,False,False,-6.69
-JKTYRE,JK Tyre & Industries Ltd.,Automobile and Auto Components,379.35,611.9,296.75,38.0,False,False,True,4.81
-INDIACEM,India Cements Ltd.,Construction Materials,294.4,475.0,286.5,38.02,False,False,False,-15.05
-LALPATHLAB,Dr. Lal Path Labs Ltd.,Healthcare,2006.6,3246.03,1297.66,38.18,False,False,False,0.05
-IRFC,Indian Railway Finance Corporation Ltd.,Financial Services,80.0,129.68,73.05,38.31,False,False,False,-0.16
-SAMMAANCAP,Sammaan Capital Ltd.,Financial Services,119.65,194.62,112.74,38.52,False,False,False,-11.61
-IRCON,IRCON International Ltd.,Construction,106.93,174.78,95.76,38.82,False,False,False,0.17
-JWL,Jupiter Wagons Ltd.,Capital Goods,208.63,341.29,171.95,38.87,False,False,False,2.73
-GODFRYPHLP,Godfrey Phillips India Ltd.,Fast Moving Consumer Goods,1772.0,2901.59,1641.2,38.93,False,False,False,-1.23
-KIRLOSENG,Kirloskar Oil Eng Ltd.,Capital Goods,1713.9,2806.46,1060.89,38.93,False,False,False,4.31
-HUDCO,Housing & Urban Development Corporation Ltd.,Financial Services,151.04,247.95,145.12,39.08,False,False,False,-6.6
-ESCORTS,Escorts Kubota Ltd.,Capital Goods,2554.3,4196.85,2361.0,39.14,False,False,False,1.83
-COCHINSHIP,Cochin Shipyard Ltd.,Capital Goods,1135.5,1867.72,1071.1,39.2,False,False,False,-9.13
-NBCC,NBCC (India) Ltd.,Construction,73.8,121.43,67.02,39.22,False,False,False,-8.13
-SUMICHEM,Sumitomo Chemical India Ltd.,Chemicals,360.25,594.57,323.09,39.41,False,False,True,5.72
-KSB,KSB Ltd.,Capital Goods,643.35,1062.06,630.85,39.42,False,False,False,-4.0
-BATAINDIA,Bata India Ltd.,Consumer Durables,605.0,1006.8,593.4,39.91,False,False,False,-5.12
-HINDCOPPER,Hindustan Copper Ltd.,Metals & Mining,407.65,681.06,288.27,40.14,False,False,False,-7.0
-AIAENG,AIA Engineering Ltd.,Capital Goods,3172.0,5305.27,3082.7,40.21,False,False,False,-3.28
-CESC,CESC Ltd.,Power,125.95,212.19,122.05,40.64,False,False,False,-6.81
-NIACL,The New India Assurance Company Ltd.,Financial Services,145.66,245.55,118.39,40.68,False,False,False,-9.22
-FIVESTAR,Five-Star Business Finance Ltd.,Financial Services,368.8,624.4,338.15,40.94,False,False,False,-14.2
-HEXT,Hexaware Technologies Ltd.,Information Technology,490.65,833.61,408.07,41.14,False,False,False,-4.36
-GALLANTT,Gallantt Ispat Ltd.,Capital Goods,551.3,948.0,496.25,41.85,False,False,False,2.86
-TTML,Tata Teleservices (Maharashtra) Ltd.,Telecommunication,32.68,56.53,31.75,42.19,False,False,False,-11.39
-NLCINDIA,NLC India Ltd.,Power,227.57,394.25,221.91,42.28,False,False,False,-7.3
-SUZLON,Suzlon Energy Ltd.,Capital Goods,34.85,60.45,33.15,42.35,False,False,False,-9.69
-TRITURBINE,Triveni Turbine Ltd.,Capital Goods,459.6,797.91,433.96,42.4,False,False,False,-11.93
-GMDCLTD,Gujarat Mineral Development Corporation Ltd.,Metals & Mining,447.55,788.21,402.89,43.22,False,False,False,-6.63
-CREDITACC,CreditAccess Grameen Ltd.,Financial Services,930.4,1670.21,926.0,44.29,False,False,False,-17.31
-APTUS,Aptus Value Housing Finance India Ltd.,Financial Services,175.92,319.5,171.32,44.94,False,False,False,-5.44
-ZEEL,Zee Entertainment Enterprises Ltd.,Media Entertainment & Publication,68.95,126.58,64.82,45.53,False,False,False,-4.38
-SWANCORP,Swan Corp Ltd.,Chemicals,256.11,476.22,221.85,46.22,False,False,True,2.96
-FIRSTCRY,Brainbees Solutions Ltd.,Consumer Services,164.35,307.79,156.6,46.6,False,False,False,-0.99
-JPPOWER,Jaiprakash Power Ventures Ltd.,Power,12.99,24.78,12.64,47.58,False,False,False,-7.61
-INTELLECT,Intellect Design Arena Ltd.,Information Technology,589.7,1126.34,484.82,47.64,False,False,False,8.74
-AFCONS,Afcons Infrastructure Ltd.,Construction,217.81,421.6,206.64,48.34,False,False,False,-2.2
-TECHM,Tech Mahindra Ltd.,Information Technology,963.05,1869.4,886.5,48.48,False,False,False,-47.16
-THERMAX,Thermax Ltd.,Capital Goods,2745.7,5457.49,2648.0,49.69,False,False,False,-20.01
-RRKABEL,R R Kabel Ltd.,Capital Goods,1652.5,3285.92,1411.04,49.71,False,False,False,-25.5
-IFCI,IFCI Ltd.,Financial Services,54.23,108.59,46.87,50.06,False,False,False,-12.49
-RVNL,Rail Vikas Nigam Ltd.,Construction,186.1,381.04,177.86,51.16,False,False,False,-3.92
-THANGAMAYL,Thangamayil Jewellery Ltd.,Consumer Durables,3654.1,7615.02,3027.33,52.01,False,False,False,-17.76
-PIIND,PI Industries Ltd.,Chemicals,1623.0,3400.0,1568.4,52.26,False,False,False,-8.31
-JAINREC,Jain Resource Recycling Ltd.,Metals & Mining,277.05,593.95,264.3,53.35,False,False,False,-1.14
-OLAELEC,Ola Electric Mobility Ltd.,Automobile and Auto Components,32.27,69.42,22.25,53.51,False,False,False,-8.04
-KAYNES,Kaynes Technology India Ltd.,Capital Goods,2723.0,5980.28,2672.4,54.47,False,False,False,-17.3
-LICI,Life Insurance Corporation of India,Financial Services,408.9,908.0,377.1,54.97,False,False,False,0.22
-KPITTECH,KPIT Technologies Ltd.,Information Technology,547.9,1222.25,470.1,55.17,False,False,False,1.5
-AVANTIFEED,Avanti Feeds Ltd.,Fast Moving Consumer Goods,720.3,1637.89,673.43,56.02,False,False,False,-3.44
-RPOWER,Reliance Power Ltd.,Power,17.44,39.86,16.18,56.25,False,False,False,-7.87
-SWIGGY,Swiggy Ltd.,Consumer Services,177.0,427.86,174.1,58.63,False,False,False,-6.6
-MCX,Multi Commodity Exchange of India Ltd.,Financial Services,4072.0,9911.15,1920.57,58.91,False,True,True,20.97
-TDPOWERSYS,TD Power Systems Ltd.,Capital Goods,682.25,1690.13,560.8,59.63,False,False,False,-3.62
-INOXWIND,Inox Wind Ltd.,Capital Goods,51.21,132.57,50.8,61.37,False,False,False,-22.05
-KEC,Kec International Ltd.,Construction,283.75,742.35,281.15,61.78,False,False,False,-14.87
-IRB,IRB Infrastructure Developers Ltd.,Construction,16.7,45.77,15.97,63.51,False,False,False,-4.57
-CONCORDBIO,Concord Biotech Ltd.,Healthcare,557.1,1562.92,527.8,64.36,False,False,False,-14.43
-ECLERX,eClerx Services Ltd.,Services,1609.7,4995.0,1320.0,67.77,False,False,True,1.33
-VEDL,Vedanta Ltd.,Metals & Mining,246.0,795.0,221.6,69.06,False,False,False,-6.75
-NUVAMA,Nuvama Wealth Management Ltd.,Financial Services,1799.0,7203.24,1116.43,75.03,False,False,False,-5.65
-KOTAKBANK,Kotak Mahindra Bank Ltd.,Financial Services,522.4,2228.0,345.5,76.55,False,False,False,11.86
-CAMS,Computer Age Management Services Ltd.,Financial Services,727.8,3869.54,611.4,81.19,False,False,False,1.74
-AIIL,Authum Investment & Infrastructure Ltd.,Financial Services,564.1,3235.11,413.47,82.56,False,False,False,-4.19
-ANGELONE,Angel One Ltd.,Financial Services,384.5,2808.7,208.63,86.31,False,False,False,17.89
-ZFCVINDIA,ZF Commercial Vehicle Control Systems India Ltd.,Automobile and Auto Components,2134.2,16665.0,2053.0,87.19,False,False,False,-7.57
+GAIL,GAIL (India) Ltd.,Oil Gas & Consumable Fuels,201.0,201.0,134.36,0.0,True,True,True,8.19
+NAVINFLUOR,Navin Fluorine International Ltd.,Chemicals,11410.0,11414.0,5307.1,0.04,True,True,True,26.64
+NYKAA,FSN E-Commerce Ventures Ltd.,Consumer Services,370.4,371.25,232.05,0.23,True,True,True,4.93
+ATHERENERG,Ather Energy Ltd.,Automobile and Auto Components,2032.9,2040.0,589.0,0.35,True,True,True,11.59
+DRREDDY,Dr. Reddy's Laboratories Ltd.,Healthcare,1446.8,1452.3,1101.0,0.38,True,True,True,5.38
+360ONE,360 ONE WAM Ltd.,Financial Services,1249.0,1255.0,906.05,0.48,True,True,True,9.08
+COFORGE,Coforge Ltd.,Information Technology,2268.5,2279.7,1008.1,0.49,True,True,True,9.27
+AETHER,Aether Industries Ltd.,Chemicals,1974.7,1984.8,821.82,0.51,True,True,True,23.15
+CRAFTSMAN,Craftsman Automation Ltd.,Automobile and Auto Components,12559.0,12625.0,6519.31,0.52,True,True,True,18.76
+SAILIFE,Sai Life Sciences Ltd.,Healthcare,2007.7,2018.5,765.8,0.54,True,True,True,15.12
+MANKIND,Mankind Pharma Ltd.,Healthcare,2773.8,2789.7,1941.95,0.57,True,True,True,7.39
+STARHEALTH,Star Health and Allied Insurance Company Ltd.,Financial Services,630.3,634.0,416.55,0.58,True,True,True,11.61
+APOLLOHOSP,Apollo Hospitals Enterprise Ltd.,Healthcare,9350.0,9415.0,6696.5,0.69,True,True,True,10.7
+MARICO,Marico Ltd.,Fast Moving Consumer Goods,943.0,950.5,698.38,0.79,True,True,True,5.04
+ASAHIINDIA,Asahi India Glass Ltd.,Automobile and Auto Components,1239.7,1249.8,775.1,0.81,True,True,True,19.84
+LAURUSLABS,Laurus Labs Ltd.,Healthcare,2750.0,2776.6,929.24,0.96,True,True,True,16.03
+ETERNAL,Eternal Ltd.,Consumer Services,379.4,383.35,212.6,1.03,True,True,True,4.47
+ICICIBANK,ICICI Bank Ltd.,Financial Services,1666.5,1685.1,1187.6,1.1,False,False,False,6.07
+JSWSTEEL,JSW Steel Ltd.,Metals & Mining,1353.3,1370.0,1052.96,1.22,False,False,False,-0.28
+VIJAYA,Vijaya Diagnostic Centre Ltd.,Healthcare,1639.5,1659.7,848.0,1.22,False,False,False,11.64
+HAL,Hindustan Aeronautics Ltd.,Capital Goods,5505.0,5573.5,3479.1,1.23,True,True,True,10.54
+PRIVISCL,Privi Speciality Chemicals Ltd.,Chemicals,3874.3,3925.0,2636.5,1.29,True,True,True,12.26
+CYIENT,Cyient Ltd.,Information Technology,1421.2,1440.0,766.34,1.31,True,True,True,25.55
+PPLPHARMA,Piramal Pharma Ltd.,Healthcare,253.77,257.25,136.1,1.35,True,True,True,3.07
+EICHERMOT,Eicher Motors Ltd.,Automobile and Auto Components,8246.0,8360.0,6442.0,1.36,False,False,False,7.52
+BOSCHLTD,Bosch Ltd.,Automobile and Auto Components,56475.0,57300.0,28610.0,1.44,True,True,True,11.39
+DLF,DLF Ltd.,Realty,803.55,816.0,489.4,1.53,False,False,False,6.73
+PETRONET,Petronet LNG Ltd.,Oil Gas & Consumable Fuels,339.6,345.0,235.35,1.57,False,False,False,7.13
+RKFORGE,Ramkrishna Forgings Ltd.,Automobile and Auto Components,816.75,830.0,479.61,1.6,False,False,False,12.94
+UNOMINDA,UNO Minda Ltd.,Automobile and Auto Components,1433.0,1456.5,994.0,1.61,True,True,True,8.07
+SONACOMS,Sona BLW Precision Forgings Ltd.,Automobile and Auto Components,977.7,994.0,432.4,1.64,False,False,False,8.63
+NH,Narayana Hrudayalaya Ltd.,Healthcare,2057.2,2092.9,1589.0,1.71,False,False,False,8.1
+ANURAS,Anupam Rasayan India Ltd.,Chemicals,1413.6,1440.02,1086.68,1.83,False,True,True,19.21
+GLENMARK,Glenmark Pharmaceuticals Ltd.,Healthcare,2984.9,3041.5,1821.44,1.86,False,False,False,15.25
+ACUTAAS,Acutaas Chemicals Ltd.,Healthcare,4295.2,4377.0,1553.94,1.87,True,True,True,9.38
+SANSERA,Sansera Engineering Ltd.,Automobile and Auto Components,5187.8,5286.5,1597.61,1.87,True,True,True,17.52
+RADICO,Radico Khaitan Ltd,Fast Moving Consumer Goods,4718.0,4808.6,2500.0,1.88,False,False,False,4.49
+DIVISLAB,Divi's Laboratories Ltd.,Healthcare,12705.0,12990.0,6072.41,2.19,True,True,True,14.49
+WELSPUNLIV,Welspun Living Ltd.,Textiles,287.35,293.9,112.06,2.23,False,False,False,13.81
+INDHOTEL,Indian Hotels Co. Ltd.,Consumer Services,904.5,925.75,565.0,2.3,False,False,False,1.86
+COHANCE,Cohance Lifesciences Ltd.,Healthcare,557.75,571.5,271.9,2.41,False,True,True,26.19
+AXISBANK,Axis Bank Ltd.,Financial Services,1427.0,1462.7,1150.3,2.44,False,False,False,7.87
+MAHABANK,Bank of Maharashtra,Financial Services,100.12,102.65,51.39,2.46,True,True,True,15.2
+GROWW,Billionbrains Garage Ventures Ltd.,Financial Services,236.69,242.88,136.7,2.55,False,False,False,8.63
+ACE,Action Construction Equipment Ltd.,Capital Goods,1332.3,1368.0,745.1,2.61,False,False,False,14.1
+PERSISTENT,Persistent Systems Ltd.,Information Technology,6425.0,6599.0,4244.5,2.64,False,True,True,6.14
+CIPLA,Cipla Ltd.,Healthcare,1498.9,1539.7,1165.7,2.65,False,True,True,6.23
+INOXINDIA,INOX India Ltd.,Capital Goods,2345.4,2411.05,1085.18,2.72,False,False,True,21.69
+MEDANTA,Global Health Ltd.,Healthcare,1500.6,1544.0,956.0,2.81,False,False,False,8.14
+GLAND,Gland Pharma Ltd.,Healthcare,3423.9,3533.9,1555.48,3.11,False,False,False,9.29
+JYOTICNC,Jyoti CNC Automation Ltd.,Capital Goods,1183.5,1222.9,591.82,3.22,True,True,True,13.74
+KALYANKJIL,Kalyan Jewellers India Ltd.,Consumer Durables,705.9,729.35,327.05,3.22,False,False,False,19.49
+AUROPHARMA,Aurobindo Pharma Ltd.,Healthcare,1890.7,1956.4,1083.3,3.36,True,True,True,5.04
+INDIGO,InterGlobe Aviation Ltd.,Services,5675.0,5872.86,3853.45,3.37,False,False,False,4.76
+UNIONBANK,Union Bank of India,Financial Services,212.2,219.72,136.68,3.42,False,False,False,13.48
+LICHSGFIN,LIC Housing Finance Ltd.,Financial Services,603.75,625.8,458.9,3.52,False,False,False,12.64
+DATAPATTNS,Data Patterns (India) Ltd.,Capital Goods,4812.0,4992.0,1937.44,3.61,True,True,True,29.91
+ADANIPORTS,Adani Ports and Special Economic Zone Ltd.,Services,1907.1,1979.0,1223.84,3.63,False,False,False,-1.52
+ABCAPITAL,Aditya Birla Capital Ltd.,Financial Services,415.0,430.7,287.7,3.65,False,False,False,4.06
+HONASA,Honasa Consumer Ltd.,Fast Moving Consumer Goods,539.95,561.0,248.4,3.75,False,False,False,15.77
+OBEROIRLTY,Oberoi Realty Ltd.,Realty,1924.7,2002.3,1387.83,3.88,False,False,False,10.68
+SHYAMMETL,Shyam Metalics and Energy Ltd.,Capital Goods,1371.3,1427.0,771.12,3.9,False,False,False,2.0
+CPPLUS,Aditya Infotech Ltd.,Capital Goods,4524.6,4710.8,1374.8,3.95,False,False,True,7.41
+RUBICON,Rubicon Research Ltd.,Healthcare,1950.8,2031.3,635.5,3.96,False,False,False,12.71
+BANKINDIA,Bank of India,Financial Services,176.07,183.47,123.64,4.03,True,True,True,27.06
+LTTS,L&T Technology Services Ltd.,Information Technology,4589.3,4783.89,3010.0,4.07,False,True,True,7.74
+PNB,Punjab National Bank,Financial Services,150.1,156.49,98.5,4.08,False,False,False,18.61
+MOTILALOFS,Motilal Oswal Financial Services Ltd.,Financial Services,1224.9,1277.8,638.34,4.14,False,False,False,7.07
+RBLBANK,RBL Bank Ltd.,Financial Services,411.0,429.6,280.71,4.33,False,False,False,8.44
+PVRINOX,PVR INOX Ltd.,Media Entertainment & Publication,1669.9,1747.0,921.19,4.41,False,False,False,4.59
+FLUOROCHEM,Gujarat Fluorochemicals Ltd.,Chemicals,5411.1,5679.0,2783.82,4.72,True,True,True,18.19
+MOTHERSON,Samvardhana Motherson International Ltd.,Automobile and Auto Components,165.0,173.27,102.82,4.77,False,False,False,4.07
+ZYDUSLIFE,Zydus Lifesciences Ltd.,Healthcare,1205.0,1266.6,835.5,4.86,False,False,False,0.59
+FEDERALBNK,Federal Bank Ltd.,Financial Services,359.0,378.05,242.3,5.04,False,False,False,5.56
+POONAWALLA,Poonawalla Fincorp Ltd.,Financial Services,504.95,532.3,361.2,5.14,False,False,False,6.55
+GLAXO,Glaxosmithkline Pharmaceuticals Ltd.,Healthcare,2958.0,3120.7,2088.1,5.21,False,False,False,17.16
+BEML,BEML Ltd.,Capital Goods,2467.5,2607.0,1377.41,5.35,True,True,True,24.28
+UNITDSPR,United Spirits Ltd.,Fast Moving Consumer Goods,1478.9,1563.4,1210.8,5.4,False,False,False,4.29
+PRESTIGE,Prestige Estates Projects Ltd.,Realty,1789.0,1891.9,1073.87,5.44,False,False,False,11.47
+GRAPHITE,Graphite India Ltd.,Capital Goods,825.9,874.35,497.84,5.54,False,False,False,13.67
+TVSMOTOR,TVS Motor Company Ltd.,Automobile and Auto Components,4377.6,4636.1,3228.0,5.58,False,False,False,-2.54
+BHEL,Bharat Heavy Electricals Ltd.,Capital Goods,436.8,464.0,230.8,5.86,False,False,False,4.3
+ABDL,Allied Blenders and Distillers Ltd.,Fast Moving Consumer Goods,862.35,916.75,382.1,5.93,False,False,False,21.8
+CASTROLIND,Castrol India Ltd.,Oil Gas & Consumable Fuels,191.17,203.4,170.1,6.01,False,False,False,-0.07
+LGEINDIA,LG Electronics India Ltd.,Consumer Durables,1742.0,1854.95,1284.61,6.09,False,False,False,-1.7
+BBOX,Black Box Ltd.,Information Technology,1073.8,1143.53,460.63,6.1,False,False,True,27.72
+IGIL,International Gemological Institute Ltd.,Services,476.25,507.35,302.39,6.13,False,False,False,10.95
+ULTRACEMCO,UltraTech Cement Ltd.,Construction Materials,12307.0,13110.0,10325.0,6.13,False,False,False,-1.15
+URBANCO,Urban Company Ltd.,Consumer Services,188.67,201.09,102.64,6.18,False,False,False,17.07
+TORNTPHARM,Torrent Pharmaceuticals Ltd.,Healthcare,4925.0,5250.0,3688.8,6.19,False,False,False,3.68
+LT,Larsen & Toubro Ltd.,Construction,4160.0,4440.0,3288.1,6.31,False,False,False,1.03
+BHARTIARTL,Bharti Airtel Ltd.,Telecommunication,2033.8,2172.9,1708.52,6.4,False,False,False,-2.48
+LENSKART,Lenskart Solutions Ltd.,Consumer Services,721.3,770.7,388.96,6.41,False,False,False,-1.5
+ABB,ABB India Ltd.,Capital Goods,7509.5,8024.52,4576.92,6.42,False,False,True,9.48
+ENGINERSIN,Engineers India Ltd.,Construction,302.85,323.65,159.97,6.43,False,False,False,3.47
+IDFCFIRSTB,IDFC First Bank Ltd.,Financial Services,83.69,89.61,58.08,6.61,False,False,False,8.22
+ITCHOTELS,ITC Hotels Ltd.,Consumer Services,198.58,212.74,139.56,6.66,False,False,False,12.01
+PNBHOUSING,PNB Housing Finance Ltd.,Financial Services,1142.5,1226.3,729.6,6.83,False,False,False,3.84
+TITAN,Titan Company Ltd.,Consumer Durables,4828.7,5186.7,3751.0,6.9,False,False,False,-3.43
+NHPC,NHPC Ltd.,Power,79.6,85.73,67.92,7.15,False,False,False,-1.78
+ZENTEC,Zen Technologies Ltd.,Capital Goods,1896.2,2043.7,1154.49,7.22,False,False,False,10.19
+KPRMILL,K.P.R. Mill Ltd.,Textiles,1235.0,1334.0,796.1,7.42,False,False,False,6.06
+WOCKPHARMA,Wockhardt Ltd.,Healthcare,2398.2,2596.0,1119.8,7.62,False,False,False,19.53
+INDIANB,Indian Bank,Financial Services,924.0,1000.9,706.6,7.68,False,False,False,2.44
+EMCURE,Emcure Pharmaceuticals Ltd.,Healthcare,2216.5,2403.8,1417.7,7.79,False,False,False,-2.79
+CDSL,Central Depository Services (India) Ltd.,Financial Services,1406.2,1527.3,1116.3,7.93,False,False,False,5.62
+PIDILITIND,Pidilite Industries Ltd.,Chemicals,1571.5,1707.5,1259.0,7.96,False,False,False,-0.47
+BAJFINANCE,Bajaj Finance Ltd.,Financial Services,1080.5,1176.4,787.9,8.15,False,False,False,-0.67
+ANTHEM,Anthem Biosciences Ltd.,Healthcare,1018.1,1109.0,586.23,8.2,False,False,False,8.04
+JSWINFRA,JSW Infrastructure Ltd.,Services,344.55,375.5,233.42,8.24,False,False,False,1.85
+ABBOTINDIA,Abbott India Ltd.,Healthcare,27825.0,30339.76,24968.12,8.29,False,False,False,4.27
+GRANULES,Granules India Ltd.,Healthcare,847.0,923.65,514.84,8.3,False,False,False,5.92
+FORCEMOT,Force Motors Ltd.,Automobile and Auto Components,24190.0,26450.0,16064.02,8.54,False,True,True,27.53
+GRASIM,Grasim Industries Ltd.,Construction Materials,3119.1,3411.1,2502.5,8.56,False,False,False,-3.34
+MINDACORP,Minda Corporation Ltd.,Automobile and Auto Components,702.35,769.0,468.5,8.67,False,False,False,-1.45
+DIXON,Dixon Technologies (India) Ltd.,Consumer Durables,13666.0,15000.0,9599.62,8.89,False,False,True,8.25
+SUNPHARMA,Sun Pharmaceutical Industries Ltd.,Healthcare,1920.0,2107.43,1630.53,8.89,False,False,False,0.26
+BSE,BSE Ltd.,Financial Services,4048.0,4446.8,2369.05,8.97,False,False,False,6.53
+SBIN,State Bank of India,Financial Services,1123.0,1234.7,892.76,9.05,False,False,False,10.26
+HINDUNILVR,Hindustan Unilever Ltd.,Fast Moving Consumer Goods,2253.3,2488.0,1758.2,9.43,False,True,True,12.76
+IPCALAB,Ipca Laboratories Ltd.,Healthcare,1845.4,2038.0,1299.86,9.45,False,False,False,-4.96
+KFINTECH,Kfin Technologies Ltd.,Financial Services,979.0,1082.35,784.0,9.55,False,False,False,6.9
+KAJARIACER,Kajaria Ceramics Ltd.,Consumer Durables,1184.3,1311.72,879.0,9.71,False,False,False,-2.5
+CHOLAFIN,Cholamandalam Investment and Finance Company Ltd.,Financial Services,1759.5,1952.5,1299.4,9.88,False,False,False,-1.43
+TATACONSUM,Tata Consumer Products Ltd.,Fast Moving Consumer Goods,1154.8,1282.7,916.0,9.97,False,False,False,6.31
+HDFCAMC,HDFC Asset Management Company Ltd.,Financial Services,2611.4,2901.5,2205.6,10.0,False,False,False,-1.45
+PAYTM,One 97 Communications Ltd.,Financial Services,1762.0,1960.0,930.6,10.1,False,False,False,-1.81
+M&M,Mahindra & Mahindra Ltd.,Automobile and Auto Components,3403.2,3787.0,2744.3,10.13,False,False,False,3.53
+BANKBARODA,Bank of Baroda,Financial Services,292.45,325.5,223.82,10.15,False,True,True,16.84
+PGEL,PG Electroplast Ltd.,Consumer Durables,578.5,643.95,436.55,10.16,False,False,False,5.92
+GABRIEL,Gabriel India Ltd.,Automobile and Auto Components,1518.0,1690.0,807.68,10.18,False,False,False,8.78
+NEULANDLAB,Neuland Laboratories Ltd.,Healthcare,21760.0,24225.0,11500.0,10.18,False,False,False,10.46
+CHOICEIN,Choice International Ltd.,Financial Services,767.25,854.3,568.7,10.19,False,False,False,2.55
+DEEPAKFERT,Deepak Fertilisers & Petrochemicals Corp. Ltd.,Chemicals,1509.6,1681.0,866.4,10.2,False,False,True,30.67
+MAXHEALTH,Max Healthcare Institute Ltd.,Healthcare,1072.2,1194.33,797.0,10.23,False,False,False,14.8
+ASIANPAINT,Asian Paints Ltd.,Consumer Durables,2599.6,2898.03,2115.0,10.3,False,False,False,2.11
+GESHIP,Great Eastern Shipping Co. Ltd.,Services,1656.2,1848.72,1086.92,10.41,False,True,True,12.74
+AEGISLOG,Aegis Logistics Ltd.,Oil Gas & Consumable Fuels,1404.6,1571.84,592.36,10.64,False,False,False,19.71
+JSWCEMENT,JSW Cement Ltd.,Construction Materials,128.04,143.4,106.65,10.71,False,False,False,3.75
+BAJAJHLDNG,Bajaj Holdings & Investment Ltd.,Financial Services,11507.0,12899.0,8588.0,10.79,False,False,False,4.19
+SOLARINDS,Solar Industries India Ltd.,Chemicals,20250.0,22700.0,11402.37,10.79,False,False,False,8.82
+LODHA,Lodha Developers Ltd.,Realty,1198.0,1344.95,650.8,10.93,False,False,False,1.61
+SUNTV,Sun TV Network Ltd.,Media Entertainment & Publication,635.25,713.85,447.2,11.01,False,False,False,6.68
+PTCIL,PTC Industries Ltd.,Capital Goods,24815.0,27890.0,14499.0,11.03,False,False,False,1.97
+KPIL,Kalpataru Projects International Ltd.,Construction,1323.4,1490.0,1007.1,11.18,False,False,False,-3.46
+AEGISVOPAK,Aegis Vopak Terminals Ltd.,Oil Gas & Consumable Fuels,306.0,344.71,169.7,11.23,False,False,False,15.58
+DELHIVERY,Delhivery Ltd.,Services,465.15,524.0,364.65,11.23,False,False,True,8.68
+BLUESTARCO,Blue Star Ltd.,Consumer Durables,1800.0,2029.6,1432.3,11.31,False,False,False,14.29
+SYRMA,Syrma SGS Technology Ltd.,Capital Goods,1667.0,1879.68,654.37,11.31,False,False,False,10.76
+PHOENIXLTD,Phoenix Mills Ltd.,Realty,2273.0,2564.7,1449.0,11.37,False,False,False,6.69
+EIHOTEL,EIH Ltd.,Consumer Services,347.2,391.9,271.15,11.41,False,False,False,10.91
+SRF,SRF Ltd.,Chemicals,2722.4,3081.7,2178.3,11.66,False,False,True,10.65
+NUVOCO,Nuvoco Vistas Corporation Ltd.,Construction Materials,351.5,398.0,276.25,11.68,False,False,False,2.48
+KIMS,Krishna Institute of Medical Sciences Ltd.,Healthcare,770.0,871.88,575.23,11.69,False,False,False,4.8
+JINDALSTEL,Jindal Steel Ltd.,Metals & Mining,1151.9,1306.2,951.21,11.81,False,False,False,-1.12
+TATACAP,Tata Capital Ltd.,Financial Services,337.9,383.28,290.75,11.84,False,False,False,-3.92
+SAGILITY,Sagility Ltd.,Information Technology,46.89,53.21,36.19,11.88,False,False,False,6.81
+FORTIS,Fortis Healthcare Ltd.,Healthcare,885.8,1010.1,704.95,12.31,False,False,True,15.5
+HCLTECH,HCL Technologies Ltd.,Information Technology,1555.0,1780.1,1030.0,12.65,False,True,True,7.99
+HEROMOTOCO,Hero MotoCorp Ltd.,Automobile and Auto Components,5575.0,6388.5,4671.5,12.73,False,False,False,1.12
+SHREECEM,Shree Cement Ltd.,Construction Materials,24025.0,27550.0,21355.0,12.79,False,False,False,-4.28
+BIOCON,Biocon Ltd.,Healthcare,389.8,447.15,318.4,12.83,False,False,True,6.77
+INDUSINDBK,IndusInd Bank Ltd.,Financial Services,937.5,1077.85,750.5,13.02,False,False,False,2.99
+BALRAMCHIN,Balrampur Chini Mills Ltd.,Fast Moving Consumer Goods,678.7,780.95,393.55,13.09,False,False,False,1.25
+CEATLTD,Ceat Ltd.,Automobile and Auto Components,3545.6,4081.96,2978.78,13.14,False,False,False,1.13
+NAUKRI,Info Edge (India) Ltd.,Consumer Services,1217.4,1402.8,908.3,13.22,False,False,False,2.14
+BAJAJFINSV,Bajaj Finserv Ltd.,Financial Services,1834.3,2118.5,1597.0,13.42,False,False,False,-1.63
+PWL,Physicswallah Ltd.,Consumer Services,137.92,159.43,77.72,13.49,False,False,False,6.09
+BEL,Bharat Electronics Ltd.,Capital Goods,409.25,473.45,354.55,13.56,False,False,False,3.35
+SIEMENS,Siemens Ltd.,Capital Goods,3696.1,4276.45,2800.3,13.57,False,False,False,0.74
+SBILIFE,SBI Life Insurance Company Ltd.,Financial Services,1821.0,2108.34,1589.86,13.63,False,False,False,3.22
+ALKEM,Alkem Laboratories Ltd.,Healthcare,5084.0,5915.0,4811.0,14.05,False,False,False,-4.02
+AJANTPHARM,Ajanta Pharmaceuticals Ltd.,Healthcare,3262.3,3796.0,2513.6,14.06,False,False,False,-1.37
+GODREJPROP,Godrej Properties Ltd.,Realty,1873.1,2180.0,1420.03,14.08,False,False,False,3.53
+BHARATFORG,Bharat Forge Ltd.,Automobile and Auto Components,1967.2,2295.0,1287.86,14.28,False,False,True,13.06
+HDFCBANK,HDFC Bank Ltd.,Financial Services,870.9,1017.5,669.2,14.41,False,True,True,10.49
+RELIANCE,Reliance Industries Ltd.,Oil Gas & Consumable Fuels,1327.1,1555.89,1152.2,14.7,False,False,False,0.54
+MGL,Mahanagar Gas Ltd.,Oil Gas & Consumable Fuels,1067.4,1252.0,900.0,14.74,False,False,False,-5.51
+TBOTEK,TBO Tek Ltd.,Consumer Services,1510.8,1772.5,1004.2,14.76,False,False,False,-3.44
+ELGIEQUIP,Elgi Equipments Ltd.,Capital Goods,555.6,653.4,415.4,14.97,False,False,False,-0.23
+AFFLE,Affle 3i Ltd.,Information Technology,1603.0,1886.08,1251.3,15.01,False,False,False,1.46
+KARURVYSYA,Karur Vysya Bank Ltd.,Financial Services,338.0,397.85,224.58,15.04,False,False,False,-8.66
+AUBANK,AU Small Finance Bank Ltd.,Financial Services,971.0,1144.1,831.65,15.13,False,False,False,4.21
+BELRISE,Belrise Industries Ltd.,Automobile and Auto Components,238.05,280.7,155.93,15.19,False,False,False,6.47
+DEEPAKNTR,Deepak Nitrite Ltd.,Chemicals,1627.7,1920.3,1295.11,15.24,False,False,True,4.9
+ICICIGI,ICICI Lombard General Insurance Company Ltd.,Financial Services,1711.7,2021.5,1423.1,15.33,False,False,False,3.8
+MTARTECH,MTAR Technologies Ltd.,Capital Goods,7027.0,8299.06,1394.17,15.33,False,False,False,22.84
+FSL,Firstsource Solutions Ltd.,Services,293.9,347.76,202.0,15.49,False,False,False,0.09
+JKCEMENT,J.K. Cement Ltd.,Construction Materials,5154.5,6105.0,4671.5,15.57,False,False,False,-1.63
+IREDA,Indian Renewable Energy Development Agency Ltd.,Financial Services,122.46,145.13,98.78,15.62,False,False,False,9.87
+BALKRISIND,Balkrishna Industries Ltd.,Automobile and Auto Components,2340.4,2775.0,1964.7,15.66,False,False,False,-2.89
+GILLETTE,Gillette India Ltd.,Fast Moving Consumer Goods,7518.0,8925.0,6860.0,15.76,False,False,True,1.51
+GMRAIRPORT,GMR Airports Ltd.,Services,97.3,115.64,84.11,15.86,False,False,False,-1.47
+JSL,Jindal Stainless Ltd.,Metals & Mining,712.25,846.76,652.25,15.89,False,False,False,1.92
+NESTLEIND,Nestle India Ltd.,Fast Moving Consumer Goods,1306.0,1553.0,1147.4,15.9,False,False,False,1.86
+SHRIPISTON,SPR Auto Technologies Ltd.,Automobile and Auto Components,4175.7,4972.53,2569.6,16.02,False,False,False,-4.83
+PARADEEP,Paradeep Phosphates Ltd.,Chemicals,139.99,168.0,99.7,16.67,False,False,False,-1.64
+TATACOMM,Tata Communications Ltd.,Telecommunication,1756.3,2110.0,1322.5,16.76,False,False,False,3.02
+LUPIN,Lupin Ltd.,Healthcare,2105.4,2529.5,1892.9,16.77,False,False,False,5.9
+ENRIN,Siemens Energy India Ltd.,Capital Goods,3355.0,4032.27,2149.26,16.8,False,False,False,17.53
+SOBHA,Sobha Ltd.,Realty,1308.2,1577.0,1112.1,17.05,False,False,False,2.57
+MPHASIS,MphasiS Ltd.,Information Technology,2458.6,2975.0,2013.0,17.36,False,False,False,-2.44
+ASTERDM,Aster DM Quality Care Ltd.,Healthcare,773.75,936.54,545.45,17.38,False,False,False,3.26
+LTFOODS,LT Foods Ltd.,Fast Moving Consumer Goods,405.3,490.7,322.61,17.4,False,False,False,-3.57
+ACMESOLAR,ACME Solar Holdings Ltd.,Power,402.5,487.34,196.52,17.41,False,False,False,-0.27
+TMCV,Tata Motors Ltd.,Capital Goods,419.55,509.0,318.68,17.57,False,False,False,-1.4
+POLYMED,Poly Medicure Ltd.,Healthcare,1597.4,1939.22,1182.0,17.63,False,False,False,-0.92
+AARTIIND,Aarti Industries Ltd.,Chemicals,454.4,551.75,338.05,17.64,False,False,False,2.33
+COROMANDEL,Coromandel International Ltd.,Chemicals,2000.0,2428.28,1651.1,17.64,False,False,False,9.65
+USHAMART,Usha Martin Ltd.,Capital Goods,452.35,549.48,384.82,17.68,False,False,False,-6.43
+TATAINVEST,Tata Investment Corporation Ltd.,Financial Services,633.7,770.31,544.55,17.73,False,False,False,9.59
+VOLTAS,Voltas Ltd.,Consumer Durables,1251.0,1521.3,894.52,17.77,False,False,False,18.41
+BAJAJ-AUTO,Bajaj Auto Ltd.,Automobile and Auto Components,10250.0,12470.0,8624.0,17.8,False,False,False,-5.96
+CUPID,Cupid Ltd.,Fast Moving Consumer Goods,443.5,540.1,75.44,17.89,False,True,True,29.41
+CENTRALBK,Central Bank of India,Financial Services,33.58,40.92,28.26,17.94,False,False,False,9.63
+OIL,Oil India Ltd.,Oil Gas & Consumable Fuels,435.55,531.0,389.2,17.98,False,False,False,-1.88
+POWERINDIA,Hitachi Energy India Ltd.,Capital Goods,31780.0,38785.0,15466.12,18.06,False,False,False,14.32
+DOMS,DOMS Industries Ltd.,Fast Moving Consumer Goods,2296.0,2805.57,1807.58,18.16,False,False,False,9.77
+TATACHEM,Tata Chemicals Ltd.,Chemicals,699.1,854.85,570.05,18.22,False,False,False,15.09
+CANBK,Canara Bank,Financial Services,132.96,162.89,114.63,18.37,False,False,False,8.16
+MRF,MRF Ltd.,Automobile and Auto Components,128520.0,157440.89,116481.69,18.37,False,False,False,1.44
+CGPOWER,CG Power and Industrial Solutions Ltd.,Capital Goods,809.95,993.21,543.8,18.45,False,False,False,3.48
+RAINBOW,Rainbow Childrens Medicare Ltd.,Healthcare,1337.2,1643.64,1106.65,18.64,False,False,False,5.26
+ENDURANCE,Endurance Technologies Ltd.,Automobile and Auto Components,2525.7,3105.03,2165.84,18.66,False,False,False,-0.12
+ITI,ITI Ltd.,Telecommunication,264.5,325.85,210.76,18.83,False,False,False,6.29
+LTF,L&T Finance Ltd.,Financial Services,268.6,332.22,224.88,19.15,False,False,False,-1.35
+HINDZINC,Hindustan Zinc Ltd.,Metals & Mining,548.3,678.25,432.59,19.16,False,False,False,-3.49
+POWERGRID,Power Grid Corporation of India Ltd.,Power,262.6,324.95,242.3,19.19,False,False,False,1.04
+LINDEINDIA,Linde India Ltd.,Chemicals,6404.5,7932.24,5463.58,19.26,False,False,False,-5.25
+MARUTI,Maruti Suzuki India Ltd.,Automobile and Auto Components,13625.0,16894.08,10985.0,19.35,False,False,False,6.86
+PIRAMALFIN,Piramal Finance Ltd.,Financial Services,1874.9,2326.4,1416.5,19.41,False,False,False,-13.27
+AZAD,Azad Engineering Ltd.,Capital Goods,2600.1,3229.38,1397.35,19.49,False,False,False,3.95
+SCHAEFFLER,Schaeffler India Ltd.,Automobile and Auto Components,3687.2,4582.7,3508.03,19.54,False,False,False,2.13
+HBLENGINE,HBL Engineering Ltd.,Capital Goods,734.65,913.12,585.28,19.55,False,False,False,-8.32
+VBL,Varun Beverages Ltd.,Fast Moving Consumer Goods,446.9,555.8,381.0,19.59,False,False,True,2.03
+CANFINHOME,Can Fin Homes Ltd.,Financial Services,782.05,973.93,706.0,19.7,False,False,False,2.5
+DEVYANI,Devyani International Ltd.,Consumer Services,126.6,157.87,90.53,19.81,False,False,False,-0.48
+HYUNDAI,Hyundai Motor India Ltd.,Automobile and Auto Components,1940.0,2420.0,1658.0,19.83,False,False,False,-8.92
+WELCORP,Welspun Corp Ltd.,Capital Goods,2367.6,2953.79,723.17,19.85,False,False,False,5.42
+BERGEPAINT,Berger Paints India Ltd.,Consumer Durables,456.55,570.5,391.1,19.97,False,False,False,-4.56
+GICRE,General Insurance Corporation of India,Financial Services,333.85,417.95,308.0,20.12,False,False,False,-2.47
+COALINDIA,Coal India Ltd.,Oil Gas & Consumable Fuels,391.1,491.25,354.3,20.39,False,False,False,-2.22
+JSWENERGY,JSW Energy Ltd.,Power,491.25,617.35,410.07,20.43,False,False,False,-6.42
+GRAVITA,Gravita India Ltd.,Metals & Mining,1487.3,1870.0,1266.9,20.47,False,False,False,-0.44
+INDUSTOWER,Indus Towers Ltd.,Telecommunication,382.0,481.5,355.55,20.66,False,False,False,-0.29
+CANHLIFE,Canara HSBC Life Insurance Company Ltd.,Financial Services,130.53,164.57,116.22,20.68,False,False,False,8.32
+SHRIRAMFIN,Shriram Finance Ltd.,Financial Services,913.85,1153.7,799.84,20.79,False,False,False,-4.92
+AMBER,Amber Enterprises India Ltd.,Consumer Durables,7100.0,8974.0,5662.21,20.88,False,False,True,10.89
+ADANIENT,Adani Enterprises Ltd.,Metals & Mining,2566.8,3245.0,1753.0,20.9,False,False,False,-6.52
+BRITANNIA,Britannia Industries Ltd.,Fast Moving Consumer Goods,4904.2,6208.5,4499.9,21.01,False,False,False,2.49
+TRIDENT,Trident Ltd.,Textiles,24.44,30.94,20.15,21.01,False,False,False,2.35
+APARINDS,Apar Industries Ltd.,Capital Goods,15661.0,19902.8,7026.16,21.31,False,False,False,7.47
+IKS,Inventurus Knowledge Solutions Ltd.,Information Technology,1578.6,2006.62,1285.46,21.33,False,False,False,-6.48
+TATATECH,Tata Technologies Ltd.,Information Technology,708.45,900.84,513.0,21.36,False,False,False,5.27
+HINDALCO,Hindalco Industries Ltd.,Metals & Mining,924.7,1176.0,755.69,21.37,False,False,False,-3.52
+TCS,Tata Consultancy Services Ltd.,Information Technology,2667.1,3395.73,1976.8,21.46,False,True,True,6.75
+UCOBANK,UCO Bank,Financial Services,23.93,30.5,21.34,21.54,False,False,False,0.38
+CRISIL,CRISIL Ltd.,Financial Services,3898.1,4971.81,3760.97,21.6,False,False,False,-13.08
+TARIL,Transformers And Rectifiers (India) Ltd.,Capital Goods,297.4,379.4,228.51,21.61,False,False,False,-4.88
+IOB,Indian Overseas Bank,Financial Services,30.09,38.39,28.64,21.62,False,False,False,-2.62
+SIGNATURE,Signatureglobal (India) Ltd.,Realty,902.45,1153.9,695.0,21.79,False,True,True,20.67
+CCL,CCL Products (I) Ltd.,Fast Moving Consumer Goods,986.45,1261.66,899.57,21.81,False,False,True,0.43
+IOC,Indian Oil Corporation Ltd.,Oil Gas & Consumable Fuels,147.7,188.96,124.92,21.84,False,False,False,0.99
+MSUMI,Motherson Sumi Wiring India Ltd.,Automobile and Auto Components,40.96,52.51,32.7,22.0,False,False,False,4.65
+NTPC,NTPC Ltd.,Power,322.5,414.4,292.05,22.18,False,False,False,-0.29
+OFSS,Oracle Financial Services Software Ltd.,Information Technology,9700.0,12540.0,6234.5,22.65,False,False,False,-5.04
+NAM-INDIA,Nippon Life India Asset Management Ltd.,Financial Services,981.25,1269.5,795.8,22.71,False,False,False,-7.88
+APOLLOTYRE,Apollo Tyres Ltd.,Automobile and Auto Components,416.6,539.2,365.3,22.74,False,False,False,0.16
+SAIL,Steel Authority of India Ltd.,Metals & Mining,161.55,209.7,121.95,22.96,False,False,False,-5.86
+BHARTIHEXA,Bharti Hexacom Ltd.,Telecommunication,1512.7,1965.39,1395.7,23.03,False,False,False,-11.49
+EMAMILTD,Emami Ltd.,Fast Moving Consumer Goods,419.6,546.66,360.78,23.24,False,False,False,7.23
+ITC,ITC Ltd.,Fast Moving Consumer Goods,301.8,393.36,252.8,23.28,False,False,False,6.59
+CARTRADE,Cartrade Tech Ltd.,Consumer Services,2532.4,3304.14,1624.65,23.36,False,False,False,-7.63
+MRPL,Mangalore Refinery & Petrochemicals Ltd.,Oil Gas & Consumable Fuels,162.37,212.31,125.41,23.52,False,False,False,-7.57
+BPCL,Bharat Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,299.5,391.65,266.6,23.53,False,False,False,-6.38
+DABUR,Dabur India Ltd.,Fast Moving Consumer Goods,407.9,534.0,354.3,23.61,False,False,False,7.24
+HDFCLIFE,HDFC Life Insurance Company Ltd.,Financial Services,582.7,765.4,508.05,23.87,False,False,False,3.08
+CGCL,Capri Global Capital Ltd.,Financial Services,222.35,292.19,153.59,23.9,False,False,False,-8.75
+RECLTD,REC Ltd.,Financial Services,294.75,387.45,281.9,23.93,False,False,False,-0.64
+BDL,Bharat Dynamics Ltd.,Capital Goods,1126.5,1481.2,974.0,23.95,False,False,True,6.27
+SUPREMEIND,Supreme Industries Ltd.,Capital Goods,3154.4,4156.25,3126.0,24.1,False,False,False,-2.04
+IDEA,Vodafone Idea Ltd.,Telecommunication,11.95,15.79,8.13,24.32,False,False,False,-6.35
+IIFL,IIFL Finance Ltd.,Financial Services,533.55,705.0,409.1,24.32,False,False,False,-14.73
+GVT&D,GE Vernova T&D India Ltd.,Capital Goods,4275.0,5650.0,2523.2,24.34,False,False,False,6.4
+TIMKEN,Timken India Ltd.,Capital Goods,2969.4,3925.0,2687.9,24.35,False,False,False,-2.89
+POLYCAB,Polycab India Ltd.,Capital Goods,7648.0,10126.0,6478.22,24.47,False,False,False,-2.83
+HINDPETRO,Hindustan Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,388.0,513.75,316.2,24.48,False,False,False,0.22
+PCBL,PCBL Chemical Ltd.,Chemicals,281.95,374.0,226.5,24.61,False,False,False,0.97
+ZENSARTECH,Zensar Technolgies Ltd.,Information Technology,586.05,778.51,416.15,24.72,False,True,True,3.03
+DMART,Avenue Supermarts Ltd.,Consumer Services,3493.0,4644.0,3102.3,24.78,False,False,False,1.99
+COLPAL,Colgate Palmolive (India) Ltd.,Fast Moving Consumer Goods,1730.0,2301.6,1563.9,24.83,False,False,False,3.04
+VTL,Vardhman Textiles Ltd.,Textiles,529.25,704.23,418.6,24.85,False,False,False,1.62
+ADANIENSOL,Adani Energy Solutions Ltd.,Power,1344.2,1789.0,759.08,24.86,False,False,False,-7.77
+CONCOR,Container Corporation of India Ltd.,Services,408.0,543.7,403.55,24.96,False,False,False,-7.23
+CEMPRO,Cemindia Projects Ltd.,Construction,1234.0,1649.2,503.3,25.18,False,False,False,-6.75
+HOMEFIRST,Home First Finance Company India Ltd.,Financial Services,948.3,1269.27,879.61,25.29,False,False,False,-11.68
+FACT,Fertilisers and Chemicals Travancore Ltd.,Chemicals,789.8,1058.6,652.1,25.39,False,False,False,5.27
+CARBORUNIV,Carborundum Universal Ltd.,Capital Goods,1020.1,1368.9,735.2,25.48,False,False,False,-2.04
+MFSL,Max Financial Services Ltd.,Financial Services,1407.0,1892.5,1172.6,25.65,False,False,False,9.55
+PREMIERENE,Premier Energies Ltd.,Capital Goods,842.0,1134.0,648.52,25.75,False,False,False,-5.39
+ADANIGREEN,Adani Green Energy Ltd.,Power,1210.5,1631.5,724.16,25.8,False,False,False,-15.0
+ONESOURCE,Onesource Specialty Pharma Ltd.,Healthcare,1448.5,1957.12,1092.31,25.99,False,False,False,-11.28
+IGL,Indraprastha Gas Ltd.,Oil Gas & Consumable Fuels,149.0,201.37,125.63,26.01,False,False,False,4.95
+AADHARHFC,Aadhar Housing Finance Ltd.,Financial Services,422.6,571.39,409.0,26.04,False,False,False,-3.08
+HSCL,Himadri Speciality Chemical Ltd.,Chemicals,614.1,831.47,423.9,26.14,False,False,True,6.53
+WHIRLPOOL,Whirlpool of India Ltd.,Consumer Durables,808.7,1096.26,713.26,26.23,False,False,False,-3.17
+CLEAN,Clean Science and Technology Ltd.,Chemicals,678.3,919.6,659.47,26.24,False,False,False,-0.82
+HAVELLS,Havells India Ltd.,Consumer Durables,1115.0,1514.7,999.2,26.39,False,False,False,-1.15
+ADANIPOWER,Adani Power Ltd.,Power,186.94,254.2,125.71,26.46,False,False,False,-8.49
+SUNDARMFIN,Sundaram Finance Ltd.,Financial Services,4149.2,5642.0,3816.0,26.46,False,False,False,-1.55
+LEMONTREE,Lemon Tree Hotels Ltd.,Consumer Services,123.43,167.87,99.61,26.47,False,False,False,5.15
+RITES,RITES Ltd.,Construction,182.96,249.07,177.14,26.54,False,False,False,-7.17
+CIEINDIA,CIE Automotive India Ltd.,Automobile and Auto Components,394.9,537.66,348.56,26.55,False,False,False,9.06
+TRENT,Trent Ltd.,Consumer Services,3302.0,4498.0,2545.8,26.59,False,False,False,7.24
+ELECON,Elecon Engineering Co. Ltd.,Capital Goods,437.45,596.55,360.18,26.67,False,False,False,1.34
+JUBLINGREA,Jubilant Ingrevia Ltd.,Chemicals,599.5,818.54,549.4,26.76,False,False,True,1.72
+NETWEB,Netweb Technologies India Ltd.,Information Technology,4429.7,6050.52,3138.19,26.79,False,False,False,12.84
+UPL,UPL Ltd.,Chemicals,565.0,771.9,476.45,26.8,False,False,False,5.63
+BAJAJHFL,Bajaj Housing Finance Ltd.,Financial Services,77.94,106.58,74.2,26.87,False,False,False,-4.61
+ZYDUSWELL,Zydus Wellness Ltd.,Fast Moving Consumer Goods,455.35,622.62,374.02,26.87,False,False,False,-4.51
+JIOFIN,Jio Financial Services Ltd.,Financial Services,214.3,293.38,202.51,26.95,False,False,False,-7.31
+REDINGTON,Redington Ltd.,Services,314.8,431.41,196.74,27.03,False,False,False,-6.53
+CHENNPETRO,Chennai Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,1233.5,1694.72,743.58,27.22,False,False,False,-15.32
+LLOYDSME,Lloyds Metals And Energy Ltd.,Metals & Mining,1561.4,2146.42,1053.41,27.26,False,False,False,-13.42
+PAGEIND,Page Industries Ltd.,Textiles,31895.0,43855.0,29805.0,27.27,False,False,False,-11.23
+EXIDEIND,Exide Industries Ltd.,Automobile and Auto Components,369.75,508.9,294.23,27.34,False,False,False,0.93
+KIRLOSBROS,Kirloskar Brothers Ltd.,Capital Goods,1609.3,2215.79,1351.22,27.37,False,False,False,-2.45
+WIPRO,Wipro Ltd.,Information Technology,202.36,278.75,156.79,27.4,False,True,True,2.2
+JINDALSAW,Jindal Saw Ltd.,Capital Goods,235.61,324.82,152.35,27.46,False,False,False,-7.52
+SARDAEN,Sarda Energy and Minerals Ltd.,Metals & Mining,461.05,637.59,433.29,27.69,False,False,False,3.47
+MANAPPURAM,Manappuram Finance Ltd.,Financial Services,275.85,381.55,245.15,27.7,False,False,False,-15.23
+TATASTEEL,Tata Steel Ltd.,Metals & Mining,165.6,229.1,156.7,27.72,False,False,False,-12.93
+ONGC,Oil & Natural Gas Corporation Ltd.,Oil Gas & Consumable Fuels,225.0,311.53,218.98,27.78,False,False,False,-4.17
+TITAGARH,Titagarh Rail Systems Ltd.,Capital Goods,723.35,1001.94,586.82,27.81,False,False,False,3.42
+NAVA,Nava Ltd.,Power,539.8,747.99,461.3,27.83,False,False,False,0.84
+JMFINANCIL,JM Financial Ltd.,Financial Services,108.32,150.66,103.0,28.1,False,False,False,-2.78
+BANDHANBNK,Bandhan Bank Ltd.,Financial Services,157.9,220.76,128.96,28.47,False,False,False,-4.3
+INFY,Infosys Ltd.,Information Technology,1228.9,1728.0,980.4,28.88,False,True,True,4.02
+UBL,United Breweries Ltd.,Fast Moving Consumer Goods,1278.1,1798.09,1140.65,28.92,False,False,False,6.3
+RHIM,RHI MAGNESITA INDIA LTD.,Capital Goods,351.4,495.21,326.2,29.04,False,False,False,-3.38
+TEGA,Tega Industries Ltd.,Capital Goods,1572.9,2224.41,1490.7,29.29,False,False,False,-7.99
+BRIGADE,Brigade Enterprises Ltd.,Realty,630.6,893.28,493.05,29.41,False,False,False,12.98
+GODREJCP,Godrej Consumer Products Ltd.,Fast Moving Consumer Goods,898.7,1273.9,777.2,29.45,False,False,False,5.61
+TATAPOWER,Tata Power Co. Ltd.,Power,327.7,464.9,319.1,29.51,False,False,False,-7.04
+ATUL,Atul Ltd.,Chemicals,5105.5,7265.76,4960.0,29.73,False,False,False,-3.58
+ASTRAL,Astral Ltd.,Capital Goods,1242.3,1768.7,1215.5,29.76,False,False,False,-0.9
+ABSLAMC,Aditya Birla Sun Life AMC Ltd.,Financial Services,876.85,1250.96,725.41,29.91,False,False,False,-2.32
+NATIONALUM,National Aluminium Co. Ltd.,Metals & Mining,312.0,445.15,238.28,29.91,False,False,False,-4.22
+GODREJIND,Godrej Industries Ltd.,Diversified,1025.3,1464.59,755.33,29.99,False,False,False,5.68
+SCHNEIDER,Schneider Electric Infrastructure Ltd.,Capital Goods,1135.7,1622.24,606.54,29.99,False,False,False,1.91
+UTIAMC,UTI Asset Management Company Ltd.,Financial Services,845.4,1208.56,796.91,30.05,False,False,False,-0.44
+NMDC,NMDC Ltd.,Metals & Mining,67.73,97.49,65.15,30.53,False,False,False,-3.79
+NCC,NCC Ltd.,Construction,123.9,179.03,115.87,30.79,False,False,False,-1.2
+ARE&M,Amara Raja Energy & Mobility Ltd.,Automobile and Auto Components,714.65,1035.6,682.05,30.99,False,False,False,-3.6
+CUMMINSIND,Cummins India Ltd.,Capital Goods,4273.5,6199.74,3858.69,31.07,False,False,False,3.85
+HONAUT,Honeywell Automation India Ltd.,Capital Goods,29250.0,42439.95,26817.1,31.08,False,False,False,-4.92
+ABREL,Aditya Birla Real Estate Ltd.,Realty,1253.4,1820.82,1011.11,31.16,False,False,False,15.45
+CHAMBLFERT,Chambal Fertilizers & Chemicals Ltd.,Chemicals,349.35,507.83,343.75,31.21,False,False,False,-10.98
+TENNIND,Tenneco Clean Air India Ltd.,Automobile and Auto Components,467.65,679.9,420.1,31.22,False,False,False,6.77
+YESBANK,Yes Bank Ltd.,Financial Services,17.73,25.78,15.1,31.23,False,False,False,3.08
+WAAREEENER,Waaree Energies Ltd.,Capital Goods,2444.0,3557.0,2161.5,31.29,False,False,False,0.25
+MAZDOCK,Mazagoan Dock Shipbuilders Ltd.,Capital Goods,1948.0,2839.02,1704.93,31.38,False,False,True,4.79
+J&KBANK,Jammu & Kashmir Bank Ltd.,Financial Services,141.9,207.01,97.19,31.45,False,False,False,12.33
+NSLNISP,NMDC Steel Ltd.,Metals & Mining,37.25,54.36,33.39,31.48,False,False,False,-6.99
+JUBLFOOD,Jubilant Foodworks Ltd.,Consumer Services,412.4,602.22,392.41,31.52,False,False,False,-8.56
+CHOLAHLDNG,Cholamandalam Financial Holdings Ltd.,Financial Services,1421.5,2077.02,1255.15,31.56,False,False,False,-3.71
+TIINDIA,Tube Investments of India Ltd.,Automobile and Auto Components,2274.3,3335.2,2005.2,31.81,False,False,False,4.81
+ASHOKLEY,Ashok Leyland Ltd.,Capital Goods,151.79,222.82,142.77,31.88,False,False,False,-14.72
+ANANTRAJ,Anant Raj Ltd.,Realty,452.4,665.68,413.36,32.04,False,False,False,-0.98
+IEX,Indian Energy Exchange Ltd.,Financial Services,108.57,159.75,100.7,32.04,False,False,False,-2.03
+APLAPOLLO,APL Apollo Tubes Ltd.,Capital Goods,1568.2,2312.3,1342.2,32.18,False,False,False,-28.24
+PFOCUS,Prime Focus Ltd.,Media Entertainment & Publication,245.81,362.8,145.11,32.25,False,False,False,-13.81
+PATANJALI,Patanjali Foods Ltd.,Fast Moving Consumer Goods,399.15,590.13,332.59,32.36,False,False,False,-4.28
+EMMVEE,Emmvee Photovoltaic Power Ltd.,Capital Goods,266.45,395.53,182.58,32.63,False,False,False,-0.4
+BLS,BLS International Services Ltd.,Consumer Services,233.81,347.14,203.15,32.65,False,False,False,4.68
+PINELABS,Pine Labs Ltd.,Financial Services,169.28,251.9,134.73,32.8,False,False,False,4.2
+NTPCGREEN,NTPC Green Energy Ltd.,Power,81.73,121.94,80.31,32.98,False,False,False,-2.7
+NATCOPHARM,NATCO Pharma Ltd.,Healthcare,817.15,1226.8,773.6,33.39,False,False,False,1.26
+SYNGENE,Syngene International Ltd.,Healthcare,462.3,695.16,358.81,33.5,False,False,True,6.35
+AAVAS,Aavas Financiers Ltd.,Financial Services,1050.7,1582.7,1047.0,33.61,False,False,False,-7.65
+CUB,City Union Bank Ltd.,Financial Services,214.85,324.1,194.55,33.71,False,False,False,-2.12
+SCI,Shipping Corporation of India Ltd.,Services,247.68,374.23,188.08,33.82,False,False,False,-6.52
+GRSE,Garden Reach Shipbuilders & Engineers Ltd.,Capital Goods,2208.7,3339.0,1842.0,33.85,False,False,False,3.42
+CAPLIPOINT,Caplin Point Laboratories Ltd.,Healthcare,2038.9,3083.75,1547.34,33.88,False,False,False,-17.02
+TECHNOE,Techno Electric & Engineering Company Ltd.,Construction,950.05,1437.41,833.01,33.91,False,False,False,-1.49
+KEI,KEI Industries Ltd.,Capital Goods,3895.0,5899.0,3626.0,33.97,False,False,False,-2.33
+PFC,Power Finance Corporation Ltd.,Financial Services,321.1,486.5,310.3,34.0,False,False,False,-2.34
+AMBUJACEM,Ambuja Cements Ltd.,Construction Materials,373.4,565.94,345.41,34.02,False,False,False,-5.62
+FINCABLES,Finolex Cables Ltd.,Capital Goods,1179.4,1798.53,840.83,34.42,False,False,False,-9.9
+TORNTPOWER,Torrent Power Ltd.,Power,1194.6,1824.1,1147.5,34.51,False,False,False,-6.02
+ANANDRATHI,Anand Rathi Wealth Ltd.,Financial Services,2443.0,3735.0,1710.6,34.59,False,False,False,2.93
+GPIL,Godawari Power & Ispat Ltd.,Capital Goods,213.01,325.93,192.65,34.65,False,False,False,0.09
+RAILTEL,Railtel Corporation Of India Ltd.,Telecommunication,239.98,367.38,220.06,34.68,False,False,False,-0.44
+M&MFIN,Mahindra & Mahindra Financial Services Ltd.,Financial Services,275.95,424.19,259.01,34.95,False,False,False,-3.53
+IDBI,IDBI Bank Ltd.,Financial Services,76.28,117.55,61.01,35.11,False,False,False,-4.05
+TATAELXSI,Tata Elxsi Ltd.,Information Technology,3927.0,6058.97,2996.0,35.19,False,False,False,1.87
+SBICARD,SBI Cards and Payment Services Ltd.,Financial Services,572.95,886.91,519.05,35.4,False,False,False,-2.06
+INDIAMART,Indiamart Intermesh Ltd.,Consumer Services,1544.9,2398.09,1489.55,35.58,False,False,False,-1.76
+JBMA,JBM Auto Ltd.,Automobile and Auto Components,475.4,738.5,460.35,35.63,False,False,False,-4.08
+RAMCOCEM,The Ramco Cements Ltd.,Construction Materials,799.3,1242.36,658.8,35.66,False,False,False,-4.4
+MMTC,MMTC Ltd.,Services,51.36,79.88,50.37,35.7,False,False,False,-5.54
+MUTHOOTFIN,Muthoot Finance Ltd.,Financial Services,2620.0,4082.9,2305.0,35.83,False,False,False,-8.68
+ACC,ACC Ltd.,Construction Materials,1199.7,1872.0,1115.0,35.91,False,False,False,-2.95
+EIDPARRY,E.I.D. Parry (India) Ltd.,Fast Moving Consumer Goods,665.2,1039.82,601.82,36.03,False,False,False,1.99
+VMM,Vishal Mega Mart Ltd.,Consumer Services,88.0,137.86,84.16,36.17,False,False,False,-6.38
+AWL,AWL Agri Business Ltd.,Fast Moving Consumer Goods,163.48,257.14,159.65,36.42,False,False,False,-2.11
+TMPV,Tata Motors Passenger Vehicles Ltd.,Automobile and Auto Components,262.15,412.61,251.5,36.47,False,False,False,-11.23
+ATGL,Adani Total Gas Ltd.,Oil Gas & Consumable Fuels,544.5,859.85,462.8,36.68,False,False,False,-5.37
+IRCTC,Indian Railway Catering And Tourism Corporation Ltd.,Consumer Services,446.15,704.76,438.5,36.69,False,False,False,-3.94
+BSOFT,Birlasoft Ltd.,Information Technology,300.0,474.0,267.05,36.71,False,False,False,-11.07
+OLECTRA,Olectra Greentech Ltd.,Automobile and Auto Components,1015.0,1603.98,893.32,36.72,False,False,False,-4.06
+DALBHARAT,Dalmia Bharat Ltd.,Construction Materials,1426.8,2255.38,1340.08,36.74,False,False,False,-4.49
+TEJASNET,Tejas Networks Ltd.,Telecommunication,409.7,652.01,288.68,37.16,False,False,False,-2.89
+CROMPTON,Crompton Greaves Consumer Electricals Ltd.,Consumer Durables,194.5,310.5,189.3,37.36,False,False,False,-9.81
+POLICYBZR,PB Fintech Ltd.,Financial Services,1198.6,1922.17,916.0,37.64,False,False,False,23.95
+LALPATHLAB,Dr. Lal Path Labs Ltd.,Healthcare,2014.7,3231.76,1297.66,37.66,False,False,False,0.29
+HDBFS,HDB Financial Services Ltd.,Financial Services,501.8,806.01,499.0,37.74,False,False,False,-7.25
+SJVN,SJVN Ltd.,Power,53.82,87.23,46.08,38.3,False,False,False,-5.83
+JKTYRE,JK Tyre & Industries Ltd.,Automobile and Auto Components,377.3,611.9,296.75,38.34,False,False,True,5.02
+IRFC,Indian Railway Finance Corporation Ltd.,Financial Services,79.95,129.68,73.05,38.35,False,False,False,-0.6
+NBCC,NBCC (India) Ltd.,Construction,74.6,121.43,67.02,38.57,False,False,False,-4.36
+COCHINSHIP,Cochin Shipyard Ltd.,Capital Goods,1143.0,1867.72,1071.1,38.8,False,False,False,-7.56
+IRCON,IRCON International Ltd.,Construction,106.96,174.78,95.76,38.8,False,False,False,-1.12
+SAMMAANCAP,Sammaan Capital Ltd.,Financial Services,119.11,194.62,112.74,38.8,False,False,False,-11.01
+ESCORTS,Escorts Kubota Ltd.,Capital Goods,2567.3,4196.85,2361.0,38.83,False,False,False,3.04
+GODFRYPHLP,Godfrey Phillips India Ltd.,Fast Moving Consumer Goods,1761.0,2886.69,1641.2,39.0,False,False,False,-1.62
+KSB,KSB Ltd.,Capital Goods,647.1,1062.06,630.85,39.07,False,False,False,-0.38
+JWL,Jupiter Wagons Ltd.,Capital Goods,207.82,341.29,171.95,39.11,False,False,False,3.24
+INDIACEM,India Cements Ltd.,Construction Materials,289.2,475.0,286.5,39.12,False,False,False,-17.19
+AIAENG,AIA Engineering Ltd.,Capital Goods,3223.4,5305.27,3082.7,39.24,False,False,False,1.08
+KIRLOSENG,Kirloskar Oil Eng Ltd.,Capital Goods,1698.9,2806.46,1060.89,39.46,False,False,False,4.05
+NIACL,The New India Assurance Company Ltd.,Financial Services,148.49,245.55,118.39,39.53,False,False,False,-6.75
+HUDCO,Housing & Urban Development Corporation Ltd.,Financial Services,149.6,247.95,145.12,39.67,False,False,False,-8.61
+BATAINDIA,Bata India Ltd.,Consumer Durables,603.75,1004.1,593.4,39.87,False,False,False,-5.38
+SUMICHEM,Sumitomo Chemical India Ltd.,Chemicals,356.2,594.57,323.09,40.09,False,False,False,4.18
+GALLANTT,Gallantt Ispat Ltd.,Capital Goods,565.85,948.0,496.25,40.31,False,False,False,5.89
+HINDCOPPER,Hindustan Copper Ltd.,Metals & Mining,404.2,681.06,288.27,40.65,False,False,False,-6.42
+FIVESTAR,Five-Star Business Finance Ltd.,Financial Services,368.7,624.4,338.15,40.95,False,False,False,-13.31
+HEXT,Hexaware Technologies Ltd.,Information Technology,492.05,833.61,408.07,40.97,False,False,False,-4.16
+CESC,CESC Ltd.,Power,125.13,212.19,122.05,41.03,False,False,False,-4.48
+NLCINDIA,NLC India Ltd.,Power,229.43,394.25,221.91,41.81,False,False,False,-5.02
+SUZLON,Suzlon Energy Ltd.,Capital Goods,34.88,60.45,33.15,42.3,False,False,False,-10.1
+TTML,Tata Teleservices (Maharashtra) Ltd.,Telecommunication,32.21,56.53,31.75,43.02,False,False,False,-22.4
+TRITURBINE,Triveni Turbine Ltd.,Capital Goods,453.95,797.91,433.96,43.11,False,False,False,-9.06
+GMDCLTD,Gujarat Mineral Development Corporation Ltd.,Metals & Mining,447.85,788.21,402.89,43.18,False,False,False,-5.42
+CREDITACC,CreditAccess Grameen Ltd.,Financial Services,937.25,1670.21,926.0,43.88,False,False,False,-15.34
+APTUS,Aptus Value Housing Finance India Ltd.,Financial Services,177.18,319.5,171.32,44.54,False,False,False,-2.01
+FIRSTCRY,Brainbees Solutions Ltd.,Consumer Services,166.8,302.28,156.6,44.82,False,False,False,2.95
+RRKABEL,R R Kabel Ltd.,Capital Goods,1793.5,3285.92,1411.04,45.42,False,False,False,-15.22
+SWANCORP,Swan Corp Ltd.,Chemicals,258.67,476.22,221.85,45.68,False,False,True,7.53
+ZEEL,Zee Entertainment Enterprises Ltd.,Media Entertainment & Publication,68.75,126.58,64.82,45.69,False,False,False,0.48
+AFCONS,Afcons Infrastructure Ltd.,Construction,228.71,421.6,206.64,45.75,False,False,False,4.39
+JPPOWER,Jaiprakash Power Ventures Ltd.,Power,12.93,24.78,12.64,47.82,False,False,False,-7.77
+IFCI,IFCI Ltd.,Financial Services,56.32,108.59,46.87,48.14,False,False,False,-9.06
+INTELLECT,Intellect Design Arena Ltd.,Information Technology,579.4,1126.34,484.82,48.56,False,False,False,10.93
+TECHM,Tech Mahindra Ltd.,Information Technology,958.45,1869.4,886.5,48.73,False,False,False,-47.65
+THERMAX,Thermax Ltd.,Capital Goods,2767.3,5457.49,2648.0,49.29,False,False,False,-2.55
+OLAELEC,Ola Electric Mobility Ltd.,Automobile and Auto Components,31.4,63.06,22.25,50.21,False,False,False,-8.21
+THANGAMAYL,Thangamayil Jewellery Ltd.,Consumer Durables,3786.6,7615.02,3027.33,50.27,False,False,False,-10.93
+RVNL,Rail Vikas Nigam Ltd.,Construction,187.85,381.04,177.86,50.7,False,False,False,-2.84
+PIIND,PI Industries Ltd.,Chemicals,1654.0,3400.0,1568.4,51.35,False,False,False,-4.67
+KAYNES,Kaynes Technology India Ltd.,Capital Goods,2743.0,5746.72,2672.4,52.27,False,False,False,-15.16
+JAINREC,Jain Resource Recycling Ltd.,Metals & Mining,274.5,593.95,264.3,53.78,False,False,False,-4.19
+KPITTECH,KPIT Technologies Ltd.,Information Technology,555.75,1222.25,470.1,54.53,False,False,False,2.83
+LICI,Life Insurance Corporation of India,Financial Services,410.0,908.0,377.1,54.85,False,False,False,4.06
+AVANTIFEED,Avanti Feeds Ltd.,Fast Moving Consumer Goods,725.25,1637.89,673.43,55.72,False,False,False,-0.66
+RPOWER,Reliance Power Ltd.,Power,17.13,39.56,16.18,56.7,False,False,False,-8.2
+MCX,Multi Commodity Exchange of India Ltd.,Financial Services,4116.0,9911.15,1920.57,58.47,False,True,True,16.67
+SWIGGY,Swiggy Ltd.,Consumer Services,174.7,427.86,174.1,59.17,False,False,False,-8.62
+TDPOWERSYS,TD Power Systems Ltd.,Capital Goods,687.25,1690.13,560.8,59.34,False,False,False,12.69
+INOXWIND,Inox Wind Ltd.,Capital Goods,51.34,131.21,50.8,60.87,False,False,False,-20.77
+KEC,Kec International Ltd.,Construction,287.55,742.35,281.15,61.26,False,False,False,-14.67
+IRB,IRB Infrastructure Developers Ltd.,Construction,16.74,45.77,15.97,63.43,False,False,False,-3.46
+CONCORDBIO,Concord Biotech Ltd.,Healthcare,569.95,1562.92,527.8,63.53,False,False,False,-6.9
+ECLERX,eClerx Services Ltd.,Services,1600.7,4995.0,1320.0,67.95,False,False,False,0.01
+VEDL,Vedanta Ltd.,Metals & Mining,242.35,795.0,221.6,69.52,False,False,False,-7.41
+NUVAMA,Nuvama Wealth Management Ltd.,Financial Services,1750.7,7203.24,1116.43,75.7,False,False,False,-6.93
+KOTAKBANK,Kotak Mahindra Bank Ltd.,Financial Services,518.8,2228.0,345.5,76.71,False,False,False,8.08
+CAMS,Computer Age Management Services Ltd.,Financial Services,724.0,3869.54,611.4,81.29,False,False,False,1.69
+AIIL,Authum Investment & Infrastructure Ltd.,Financial Services,559.1,3235.11,413.47,82.72,False,False,False,-5.12
+ANGELONE,Angel One Ltd.,Financial Services,388.35,2808.7,208.63,86.17,False,False,False,17.33
+ZFCVINDIA,ZF Commercial Vehicle Control Systems India Ltd.,Automobile and Auto Components,2121.2,16665.0,2053.0,87.27,False,False,False,-7.46
