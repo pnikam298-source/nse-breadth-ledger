@@ -1,11 +1,11 @@
 {
-  "as_of_date": "2026-12-09",
+  "as_of_date": "2026-12-10",
   "overall_status": "PASSED",
   "passed": true,
   "gates": {
     "gate_1_trading_date": {
       "passed": true,
-      "message": "Date 2026-12-09 is a valid trading weekday"
+      "message": "Date 2026-12-10 is a valid trading weekday"
     },
     "gate_2_coverage": {
       "passed": true,
@@ -31,52 +31,52 @@
     },
     "gate_5_history_continuity": {
       "passed": true,
-      "message": "History continuity verified across 435 trading sessions with no missing dates",
+      "message": "History continuity verified across 436 trading sessions with no missing dates",
       "details": {
-        "sessions": 435
+        "sessions": 436
       }
     },
     "gate_6_breadth_accounting": {
       "passed": true,
-      "message": "Accounting exact: 225 Adv + 254 Dec + 3 Unch = 482 Universe Size"
+      "message": "Accounting exact: 141 Adv + 340 Dec + 1 Unch = 482 Universe Size"
     },
     "gate_7_secondary_spot_check": {
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "tolerance_pct": 1.5,
       "passed": true,
       "symbols_checked": [
         {
           "symbol": "RELIANCE",
-          "bhav_close": 1324.9,
-          "secondary_close": 1324.9,
+          "bhav_close": 1278.8,
+          "secondary_close": 1278.8,
           "deviation_pct": 0.0,
           "passed": true
         },
         {
           "symbol": "TCS",
-          "bhav_close": 2693.0,
-          "secondary_close": 2693.0,
+          "bhav_close": 2670.1,
+          "secondary_close": 2670.1,
           "deviation_pct": 0.0,
           "passed": true
         },
         {
           "symbol": "HDFCBANK",
-          "bhav_close": 866.5,
-          "secondary_close": 866.5,
+          "bhav_close": 854.0,
+          "secondary_close": 854.0,
           "deviation_pct": 0.0,
           "passed": true
         },
         {
           "symbol": "INFY",
-          "bhav_close": 1252.8,
-          "secondary_close": 1252.8,
+          "bhav_close": 1228.0,
+          "secondary_close": 1228.0,
           "deviation_pct": 0.0,
           "passed": true
         },
         {
           "symbol": "ICICIBANK",
-          "bhav_close": 1665.3,
-          "secondary_close": 1665.3,
+          "bhav_close": 1660.0,
+          "secondary_close": 1660.0,
           "deviation_pct": 0.0,
           "passed": true
         }
