@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { StrongThemeItem } from '@/types/data';
-import { ArrowUpDown, Flame, Search, Star, ExternalLink } from 'lucide-react';
+import { StrongThemeItem, StrongThemeStock } from '@/types/data';
+import { ArrowUpDown, Flame, Search, Star, ExternalLink, ChevronRight, ChevronDown, Copy, Check } from 'lucide-react';
 import { formatSessionDate } from '@/lib/utils';
 
 interface StrongThemesSectionProps {
@@ -11,6 +11,7 @@ interface StrongThemesSectionProps {
 
 type VerdictFilter = 'All' | 'Strong' | 'Improving' | 'Mixed' | 'Weakening' | 'Lagging' | 'Watched';
 type SortField = 'rank_now' | 'rank_delta' | 'above_50_pct' | 'near_26w_pct' | 'median_rs' | 'group';
+type StockSortField = 'symbol' | 'chg_1d' | 'chg_1w' | 'chg_1m' | 'from_26w_high' | 'rs';
 
 const VERDICT_FILTERS: VerdictFilter[] = ['All', 'Improving', 'Strong', 'Mixed', 'Weakening', 'Lagging', 'Watched'];
 
@@ -23,6 +24,10 @@ export const StrongThemesSection: React.FC<StrongThemesSectionProps> = ({
   const [search, setSearch] = useState<string>('');
   const [sortField, setSortField] = useState<SortField>('rank_now');
   const [sortAsc, setSortAsc] = useState<boolean>(true);
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
+  const [stockSortField, setStockSortField] = useState<StockSortField>('rs');
+  const [stockSortDesc, setStockSortDesc] = useState<boolean>(true);
+  const [copiedGroup, setCopiedGroup] = useState<string | null>(null);
   const [watched, setWatched] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('bl-watched-themes');
@@ -32,7 +37,8 @@ export const StrongThemesSection: React.FC<StrongThemesSectionProps> = ({
     }
   });
 
-  const toggleWatch = (group: string) => {
+  const toggleWatch = (e: React.MouseEvent, group: string) => {
+    e.stopPropagation();
     setWatched((prev) => {
       const next = prev.includes(group) ? prev.filter((g) => g !== group) : [...prev, group];
       try {
@@ -48,7 +54,6 @@ export const StrongThemesSection: React.FC<StrongThemesSectionProps> = ({
     return formatSessionDate(iso, asOf).formatted;
   }, [lastStored, asOf]);
 
-  // Dynamic narrative picks: #1 ranked group + fastest-rising middle-ranked Improving group
   const { topGroup, risingMiddleGroup } = useMemo(() => {
     if (themes.length === 0) return { topGroup: null, risingMiddleGroup: null };
     const top = themes.find((t) => t.rank_now === 1) || themes[0];
@@ -74,7 +79,12 @@ export const StrongThemesSection: React.FC<StrongThemesSectionProps> = ({
         } else if (verdictFilter !== 'All' && t.verdict !== verdictFilter) {
           return false;
         }
-        if (q && !t.group.toLowerCase().includes(q) && !t.leaders.some((l) => l.toLowerCase().includes(q))) {
+        if (
+          q &&
+          !t.group.toLowerCase().includes(q) &&
+          !t.leaders.some((l) => l.toLowerCase().includes(q)) &&
+          !(t.stocks || []).some((s) => s.symbol.toLowerCase().includes(q))
+        ) {
           return false;
         }
         return true;
@@ -99,6 +109,35 @@ export const StrongThemesSection: React.FC<StrongThemesSectionProps> = ({
       setSortField(field);
       setSortAsc(field === 'rank_now' || field === 'group');
     }
+  };
+
+  const handleStockSort = (field: StockSortField) => {
+    if (stockSortField === field) {
+      setStockSortDesc(!stockSortDesc);
+    } else {
+      setStockSortField(field);
+      setStockSortDesc(field !== 'symbol');
+    }
+  };
+
+  const getSortedStocks = (stocks: StrongThemeStock[]): StrongThemeStock[] => {
+    return [...stocks].sort((a, b) => {
+      if (stockSortField === 'symbol') {
+        return stockSortDesc ? b.symbol.localeCompare(a.symbol) : a.symbol.localeCompare(b.symbol);
+      }
+      const av = (a[stockSortField] ?? -999999) as number;
+      const bv = (b[stockSortField] ?? -999999) as number;
+      return stockSortDesc ? bv - av : av - bv;
+    });
+  };
+
+  const handleCopyWatchlist = (e: React.MouseEvent, groupName: string, stocks: StrongThemeStock[]) => {
+    e.stopPropagation();
+    const text = stocks.map((s) => `NSE:${s.symbol}`).join(',');
+    navigator.clipboard.writeText(text).then(() => {
+      setCopiedGroup(groupName);
+      setTimeout(() => setCopiedGroup(null), 2000);
+    });
   };
 
   const verdictColor = (v: StrongThemeItem['verdict']) => {
@@ -133,6 +172,17 @@ export const StrongThemesSection: React.FC<StrongThemesSectionProps> = ({
     return <span className={`font-mono text-xs ${cls}`}>{sign}{pts}</span>;
   };
 
+  const renderPct = (val: number | null) => {
+    if (val === null || val === undefined) {
+      return <span className="text-zinc-400 dark:text-zinc-600 font-mono text-xs">—</span>;
+    }
+    return (
+      <span className={`font-mono text-xs font-semibold tabular-nums ${val >= 0 ? 'text-teal-600 dark:text-teal-400' : 'text-clay-500'}`}>
+        {val > 0 ? '+' : ''}{val.toFixed(2)}%
+      </span>
+    );
+  };
+
   if (!themes || themes.length === 0) {
     return null;
   }
@@ -152,7 +202,7 @@ export const StrongThemesSection: React.FC<StrongThemesSectionProps> = ({
             </span>
           </h3>
           <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">
-            All {totalGroups} industry groups: where each ranks and whether it has strengthened or weakened over the last five sessions
+            All {totalGroups} industry groups: click any group row to expand and inspect its constituent stocks
           </p>
         </div>
 
@@ -213,7 +263,10 @@ export const StrongThemesSection: React.FC<StrongThemesSectionProps> = ({
         {VERDICT_FILTERS.map((vf) => (
           <button
             key={vf}
-            onClick={() => setVerdictFilter(vf)}
+            onClick={() => {
+              setVerdictFilter(vf);
+              setExpandedGroup(null);
+            }}
             className={`px-3 py-1 rounded-xl text-xs font-medium transition-all border ${
               verdictFilter === vf
                 ? 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30 font-semibold'
@@ -226,10 +279,10 @@ export const StrongThemesSection: React.FC<StrongThemesSectionProps> = ({
         ))}
       </div>
 
-      {/* All 66 Groups Table with Sticky Header */}
+      {/* All 66 Groups Table with Sticky Header & Expandable Stocks */}
       <div className="overflow-auto max-h-[65vh] rounded-xl border border-zinc-200 dark:border-zinc-800 relative">
         <table className="w-full text-left border-collapse">
-          <thead className="sticky top-0 z-10 shadow-sm">
+          <thead className="sticky top-0 z-20 shadow-sm">
             <tr className="bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               <th onClick={() => handleSort('group')} className="py-3 px-4 cursor-pointer hover:text-zinc-900 dark:hover:text-white select-none">
                 <span className="inline-flex items-center gap-1">
@@ -270,59 +323,220 @@ export const StrongThemesSection: React.FC<StrongThemesSectionProps> = ({
                   ? 'text-clay-500 font-semibold'
                   : 'text-zinc-700 dark:text-zinc-300';
               const isWatched = watched.includes(item.group);
+              const stocks = item.stocks || [];
+              const hasStocks = stocks.length > 0;
+              const isExpanded = expandedGroup === item.group;
+              const sortedStocks = isExpanded ? getSortedStocks(stocks) : [];
 
               return (
-                <tr key={item.group} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-colors">
-                  <td className="py-2.5 px-4">
-                    <div className="flex items-start gap-2">
-                      <button
-                        onClick={() => toggleWatch(item.group)}
-                        className={`mt-0.5 transition-colors ${isWatched ? 'text-amber-400' : 'text-zinc-300 dark:text-zinc-700 hover:text-amber-400'}`}
-                        title={isWatched ? 'Remove from Watched' : 'Pin to Watched'}
-                      >
-                        <Star className={`w-3.5 h-3.5 ${isWatched ? 'fill-amber-400' : ''}`} />
-                      </button>
-                      <div>
-                        <div className="font-medium text-zinc-900 dark:text-zinc-100">
-                          {item.group}
-                          <span className="ml-1.5 text-[10px] font-mono text-zinc-400">({item.n})</span>
-                        </div>
-                        <div className="flex flex-wrap gap-1.5 mt-0.5">
-                          {item.leaders.map((sym) => (
-                            <a
-                              key={sym}
-                              href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(sym)}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-[10px] font-mono text-zinc-400 hover:text-teal-500 inline-flex items-center gap-0.5"
-                            >
-                              {sym}
-                              <ExternalLink className="w-2.5 h-2.5 opacity-50" />
-                            </a>
-                          ))}
+                <React.Fragment key={item.group}>
+                  <tr
+                    onClick={() => {
+                      if (hasStocks) {
+                        setExpandedGroup(isExpanded ? null : item.group);
+                      }
+                    }}
+                    className={`transition-colors ${
+                      hasStocks ? 'cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800/50' : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/30'
+                    } ${isExpanded ? 'bg-teal-500/5 dark:bg-teal-500/10' : ''}`}
+                  >
+                    <td className="py-2.5 px-4">
+                      <div className="flex items-center gap-2">
+                        {hasStocks ? (
+                          isExpanded ? (
+                            <ChevronDown className="w-4 h-4 text-teal-500 shrink-0" />
+                          ) : (
+                            <ChevronRight className="w-4 h-4 text-zinc-400 shrink-0" />
+                          )
+                        ) : (
+                          <span className="w-4 shrink-0" />
+                        )}
+                        <button
+                          onClick={(e) => toggleWatch(e, item.group)}
+                          className={`transition-colors shrink-0 ${isWatched ? 'text-amber-400' : 'text-zinc-300 dark:text-zinc-700 hover:text-amber-400'}`}
+                          title={isWatched ? 'Remove from Watched' : 'Pin to Watched'}
+                        >
+                          <Star className={`w-3.5 h-3.5 ${isWatched ? 'fill-amber-400' : ''}`} />
+                        </button>
+                        <div>
+                          <div className="font-medium text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+                            <span>{item.group}</span>
+                            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 font-mono font-semibold">
+                              {item.n} stocks
+                            </span>
+                          </div>
+                          <div className="flex flex-wrap gap-1.5 mt-0.5">
+                            {item.leaders.map((sym) => (
+                              <a
+                                key={sym}
+                                href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(sym)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="text-[10px] font-mono text-zinc-400 hover:text-teal-500 inline-flex items-center gap-0.5"
+                              >
+                                {sym}
+                                <ExternalLink className="w-2.5 h-2.5 opacity-50" />
+                              </a>
+                            ))}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </td>
-                  <td className={`py-2.5 px-3 text-xs ${verdictColor(item.verdict)}`}>{item.verdict}</td>
-                  <td className={`py-2.5 px-3 text-right font-mono text-xs tabular-nums ${rankCls}`}>
-                    {item.rank_prev5} &rarr; {item.rank_now}
-                  </td>
-                  <td className="py-2.5 px-3 text-right font-mono text-xs tabular-nums">
-                    <span className="text-zinc-800 dark:text-zinc-200 font-semibold">{item.above_50_pct}%</span>{' '}
-                    {formatPts(item.above_50_pts)}
-                  </td>
-                  <td className="py-2.5 px-3 text-right font-mono text-xs tabular-nums">
-                    <span className="text-zinc-800 dark:text-zinc-200 font-semibold">{item.near_26w_pct}%</span>{' '}
-                    {formatPts(item.near_26w_pts)}
-                  </td>
-                  <td className="py-2.5 px-3 text-right font-mono text-xs font-bold text-zinc-900 dark:text-white tabular-nums">
-                    {item.median_rs}
-                  </td>
-                  <td className={`py-2.5 px-3 text-right text-xs ${steamColor(item.steam_check)}`}>
-                    {item.steam_check}
-                  </td>
-                </tr>
+                    </td>
+                    <td className={`py-2.5 px-3 text-xs ${verdictColor(item.verdict)}`}>{item.verdict}</td>
+                    <td className={`py-2.5 px-3 text-right font-mono text-xs tabular-nums ${rankCls}`}>
+                      {item.rank_prev5} &rarr; {item.rank_now}
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-mono text-xs tabular-nums">
+                      <span className="text-zinc-800 dark:text-zinc-200 font-semibold">{item.above_50_pct}%</span>{' '}
+                      {formatPts(item.above_50_pts)}
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-mono text-xs tabular-nums">
+                      <span className="text-zinc-800 dark:text-zinc-200 font-semibold">{item.near_26w_pct}%</span>{' '}
+                      {formatPts(item.near_26w_pts)}
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-mono text-xs font-bold text-zinc-900 dark:text-white tabular-nums">
+                      {item.median_rs}
+                    </td>
+                    <td className={`py-2.5 px-3 text-right text-xs ${steamColor(item.steam_check)}`}>
+                      {item.steam_check}
+                    </td>
+                  </tr>
+
+                  {/* Expandable Constituent Stocks Drawer */}
+                  {isExpanded && hasStocks && (
+                    <tr>
+                      <td colSpan={7} className="p-0 bg-zinc-50/80 dark:bg-zinc-950/70 border-b border-teal-500/20">
+                        <div className="p-4 pl-8 space-y-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                              {item.group} — Constituent Stocks ({sortedStocks.length})
+                            </span>
+                            <button
+                              onClick={(e) => handleCopyWatchlist(e, item.group, sortedStocks)}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:border-teal-500/50 transition-colors"
+                            >
+                              {copiedGroup === item.group ? (
+                                <>
+                                  <Check className="w-3 h-3 text-teal-500" />
+                                  Copied TradingView List
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="w-3 h-3" />
+                                  Copy TradingView Watchlist
+                                </>
+                              )}
+                            </button>
+                          </div>
+
+                          <div className="overflow-auto max-h-[380px] rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 relative">
+                            <table className="w-full text-left border-collapse">
+                              <thead className="sticky top-0 z-10 shadow-xs">
+                                <tr className="bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                                  <th
+                                    onClick={() => handleStockSort('symbol')}
+                                    className="py-2 px-3 cursor-pointer hover:text-zinc-900 dark:hover:text-white select-none"
+                                  >
+                                    <span className="inline-flex items-center gap-1">
+                                      Symbol <ArrowUpDown className="w-2.5 h-2.5 opacity-60" />
+                                    </span>
+                                  </th>
+                                  <th className="py-2 px-3 text-right">Close (₹)</th>
+                                  {(
+                                    [
+                                      { key: 'chg_1d', label: '1D' },
+                                      { key: 'chg_1w', label: '1W' },
+                                      { key: 'chg_1m', label: '1M' },
+                                      { key: 'from_26w_high', label: 'vs 26W High' },
+                                    ] as { key: StockSortField; label: string }[]
+                                  ).map((col) => (
+                                    <th
+                                      key={col.key}
+                                      onClick={() => handleStockSort(col.key)}
+                                      className={`py-2 px-3 text-right cursor-pointer hover:text-zinc-900 dark:hover:text-white select-none ${
+                                        stockSortField === col.key ? 'text-teal-600 dark:text-teal-400' : ''
+                                      }`}
+                                    >
+                                      <span className="inline-flex items-center justify-end gap-1">
+                                        {col.label}
+                                        <ArrowUpDown className="w-2.5 h-2.5 opacity-60" />
+                                      </span>
+                                    </th>
+                                  ))}
+                                  <th className="py-2 px-3 text-center">50-DMA</th>
+                                  <th
+                                    onClick={() => handleStockSort('rs')}
+                                    className={`py-2 px-3 text-right cursor-pointer hover:text-zinc-900 dark:hover:text-white select-none ${
+                                      stockSortField === 'rs' ? 'text-teal-600 dark:text-teal-400' : ''
+                                    }`}
+                                  >
+                                    <span className="inline-flex items-center justify-end gap-1">
+                                      RS <ArrowUpDown className="w-2.5 h-2.5 opacity-60" />
+                                    </span>
+                                  </th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/50 text-xs">
+                                {sortedStocks.map((st) => (
+                                  <tr key={st.symbol} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-colors">
+                                    <td className="py-2 px-3">
+                                      <a
+                                        href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(st.symbol)}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={(e) => e.stopPropagation()}
+                                        className="font-mono font-bold text-zinc-900 dark:text-zinc-100 hover:text-teal-600 dark:hover:text-teal-400 inline-flex items-center gap-1"
+                                      >
+                                        {st.symbol}
+                                        <ExternalLink className="w-2.5 h-2.5 opacity-40" />
+                                      </a>
+                                    </td>
+                                    <td className="py-2 px-3 text-right font-mono text-zinc-700 dark:text-zinc-300 tabular-nums">
+                                      ₹{st.close.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
+                                    </td>
+                                    <td className="py-2 px-3 text-right">{renderPct(st.chg_1d)}</td>
+                                    <td className="py-2 px-3 text-right">{renderPct(st.chg_1w)}</td>
+                                    <td className="py-2 px-3 text-right">{renderPct(st.chg_1m)}</td>
+                                    <td className="py-2 px-3 text-right font-mono tabular-nums">
+                                      <span className={st.from_26w_high >= -10 ? 'text-teal-600 dark:text-teal-400 font-semibold' : 'text-zinc-500'}>
+                                        {st.from_26w_high.toFixed(1)}%
+                                      </span>
+                                    </td>
+                                    <td className="py-2 px-3 text-center">
+                                      <span
+                                        className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold ${
+                                          st.above_50
+                                            ? 'bg-teal-500/15 text-teal-600 dark:text-teal-400'
+                                            : 'bg-clay-500/15 text-clay-500'
+                                        }`}
+                                      >
+                                        {st.above_50 ? 'Above' : 'Below'}
+                                      </span>
+                                    </td>
+                                    <td className="py-2 px-3 text-right">
+                                      <span
+                                        className={`font-mono font-bold px-1.5 py-0.5 rounded ${
+                                          st.rs >= 80
+                                            ? 'bg-teal-500/15 text-teal-600 dark:text-teal-400'
+                                            : st.rs >= 50
+                                            ? 'text-zinc-700 dark:text-zinc-300'
+                                            : 'text-clay-500'
+                                        }`}
+                                      >
+                                        {st.rs}
+                                      </span>
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </React.Fragment>
               );
             })}
           </tbody>

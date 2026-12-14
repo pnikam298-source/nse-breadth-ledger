@@ -150,6 +150,17 @@ export interface BasingLeaderItem {
   industry: string;
 }
 
+export interface StrongThemeStock {
+  symbol: string;
+  close: number;
+  chg_1d: number;
+  chg_1w: number | null;
+  chg_1m: number | null;
+  from_26w_high: number;
+  above_50: boolean;
+  rs: number;
+}
+
 export interface StrongThemeItem {
   group: string;
   n: number;
@@ -164,6 +175,7 @@ export interface StrongThemeItem {
   median_rs: number;
   steam_check: 'Building' | 'Holding' | 'Fading';
   leaders: string[];
+  stocks?: StrongThemeStock[];
 }
 
 export interface RootData {

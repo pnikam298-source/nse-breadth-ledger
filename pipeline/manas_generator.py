@@ -684,7 +684,25 @@ def build_data_json():
             med_rs_p5, above_50_p5, near_26w_p5 = med_rs, above_50_pct, near_26w_pct
 
         score_p5 = med_rs_p5 * 0.5 + above_50_p5 * 0.3 + near_26w_p5 * 0.2
-        leaders = [s[0] for s in sorted(members, key=lambda x: -rs_dict.get(x[0], 0))[:3]]
+        sorted_members = sorted(members, key=lambda x: -rs_dict.get(x[0], 0))
+        leaders = [s[0] for s in sorted_members[:3]]
+        group_stocks = []
+        for sym, r in sorted_members:
+            c_p = round(float(r["close"]), 2)
+            p_p = float(r["prev_close"]) if r["prev_close"] > 0 else c_p
+            d1 = round(((c_p - p_p) / p_p) * 100.0, 2) if p_p > 0 else 0.0
+            pk26 = float(r["peak_26w"]) if pd.notna(r.get("peak_26w")) else c_p
+            from_26w = round(((float(r["adj_close"]) - pk26) / pk26 * 100.0), 1) if pk26 > 0 else 0.0
+            group_stocks.append({
+                "symbol": sym,
+                "close": c_p,
+                "chg_1d": d1,
+                "chg_1w": round(float(r["gain_5"]), 2) if pd.notna(r.get("gain_5")) else None,
+                "chg_1m": round(float(r["gain_20"]), 2) if pd.notna(r.get("gain_20")) else None,
+                "from_26w_high": from_26w,
+                "above_50": bool(r["above_50"]),
+                "rs": rs_dict.get(sym, 50),
+            })
 
         theme_raw.append({
             "group": ind,
@@ -697,6 +715,7 @@ def build_data_json():
             "score_now": score_now,
             "score_p5": score_p5,
             "leaders": leaders,
+            "stocks": group_stocks,
         })
 
     # Assign 5-sessions-ago ranks
@@ -748,6 +767,7 @@ def build_data_json():
             "median_rs": item["median_rs"],
             "steam_check": steam_check,
             "leaders": item["leaders"],
+            "stocks": item["stocks"],
         })
 
     # 8. Build series (last 420 sessions)
