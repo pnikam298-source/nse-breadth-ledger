@@ -197,9 +197,11 @@ def build_data_json():
         g["is_l6"] = g["adj_low"] <= g["l_6m"]
         g["is_l52"] = g["adj_low"] <= g["l_52w"]
 
-        # 52w peak reference
+        # 52w peak reference & 26w (6M) peak reference
         g["peak_52w"] = g["adj_high"].rolling(WINDOW_52W, min_periods=1).max()
         g["pct_from_52w"] = ((g["adj_close"] - g["peak_52w"]) / g["peak_52w"] * 100.0).round(1)
+        g["peak_26w"] = g["adj_high"].rolling(WINDOW_6M, min_periods=1).max()
+        g["near_26w"] = ((g["adj_close"] - g["peak_26w"]) / g["peak_26w"] * 100.0) >= -10.0
 
         # 15-day base tightness (3-week price consolidation range)
         g["high_15d"] = g["adj_high"].rolling(15, min_periods=5).max()
@@ -403,6 +405,25 @@ def build_data_json():
 
     # Build RS dictionary for fast lookup
     rs_dict = {r[0]: r[1] for r in rs_rows}
+
+    # Build RS dictionary 5 sessions ago for Strong Themes 5-session comparison
+    rs_scores_prev5 = []
+    for sym, g in symbol_series.items():
+        if len(g) < 255:
+            continue
+        c = g["adj_close"].values[:-5]
+        p0, p63, p126, p189, p250 = c[-1], c[-63], c[-126], c[-189], c[-250]
+        if p63 <= 0 or p126 <= 0 or p189 <= 0 or p250 <= 0:
+            continue
+        score = 2.0 * (p0 / p63 - 1.0) + (p0 / p126 - 1.0) + (p0 / p189 - 1.0) + (p0 / p250 - 1.0)
+        rs_scores_prev5.append((sym, score))
+
+    rs_scores_prev5.sort(key=lambda x: x[1])
+    n_rated_prev5 = len(rs_scores_prev5)
+    rs_dict_prev5 = {}
+    if n_rated_prev5 > 0:
+        for rank, (sym, score) in enumerate(rs_scores_prev5):
+            rs_dict_prev5[sym] = int(np.clip(np.floor((rank / n_rated_prev5) * 99) + 1, 1, 99))
 
     # 6. Build Institutional Volume Surge & RVOL Expansion Scanner
     # Criteria: NSE Price >= 30, 1D Gain > 3%, 30D Avg Vol > 200K, RVOL 1D > 3.0
@@ -638,6 +659,97 @@ def build_data_json():
 
     basing_leaders_list.sort(key=lambda x: (-x["rs"], x["tightness_15d"]))
 
+    # 7d. Build Strong Themes (All 66 industry groups ranked now vs 5 sessions ago)
+    prev5_date = dates[-6] if len(dates) >= 6 else dates[0]
+    prev5_df = combined[combined["date"] == prev5_date].set_index("symbol")
+
+    theme_raw = []
+    for ind, members in ind_groups.items():
+        if len(members) < 3:
+            continue
+        n_mem = len(members)
+        med_rs = int(round(float(np.median([rs_dict.get(sym, 50) for sym, _ in members]))))
+        above_50_pct = int(round(sum(1 for _, r in members if bool(r["above_50"])) / n_mem * 100.0))
+        near_26w_pct = int(round(sum(1 for _, r in members if bool(r["near_26w"])) / n_mem * 100.0))
+        score_now = med_rs * 0.5 + above_50_pct * 0.3 + near_26w_pct * 0.2
+
+        # 5 sessions ago metrics for the same group
+        prev_mems = [(sym, prev5_df.loc[sym]) for sym, _ in members if sym in prev5_df.index]
+        if prev_mems:
+            n_p = len(prev_mems)
+            med_rs_p5 = int(round(float(np.median([rs_dict_prev5.get(sym, rs_dict.get(sym, 50)) for sym, _ in prev_mems]))))
+            above_50_p5 = int(round(sum(1 for _, r in prev_mems if bool(r["above_50"])) / n_p * 100.0))
+            near_26w_p5 = int(round(sum(1 for _, r in prev_mems if bool(r["near_26w"])) / n_p * 100.0))
+        else:
+            med_rs_p5, above_50_p5, near_26w_p5 = med_rs, above_50_pct, near_26w_pct
+
+        score_p5 = med_rs_p5 * 0.5 + above_50_p5 * 0.3 + near_26w_p5 * 0.2
+        leaders = [s[0] for s in sorted(members, key=lambda x: -rs_dict.get(x[0], 0))[:3]]
+
+        theme_raw.append({
+            "group": ind,
+            "n": n_mem,
+            "median_rs": med_rs,
+            "above_50_pct": above_50_pct,
+            "above_50_pts": above_50_pct - above_50_p5,
+            "near_26w_pct": near_26w_pct,
+            "near_26w_pts": near_26w_pct - near_26w_p5,
+            "score_now": score_now,
+            "score_p5": score_p5,
+            "leaders": leaders,
+        })
+
+    # Assign 5-sessions-ago ranks
+    theme_raw.sort(key=lambda x: (-x["score_p5"], -x["median_rs"], -x["above_50_pct"]))
+    for i, item in enumerate(theme_raw, start=1):
+        item["rank_prev5"] = i
+
+    # Assign current ranks
+    theme_raw.sort(key=lambda x: (-x["score_now"], -x["median_rs"], -x["above_50_pct"]))
+    total_themes = len(theme_raw)
+    strong_themes_list = []
+    for i, item in enumerate(theme_raw, start=1):
+        rank_now = i
+        rank_prev5 = item["rank_prev5"]
+        rank_delta = rank_prev5 - rank_now
+        a_pts = item["above_50_pts"]
+        n_pts = item["near_26w_pts"]
+        a_pct = item["above_50_pct"]
+
+        if rank_delta >= 3 and (a_pts > 0 or n_pts > 0):
+            verdict = "Improving"
+        elif rank_now <= 15 and a_pts >= 0 and n_pts >= 0 and a_pct >= 60:
+            verdict = "Strong"
+        elif rank_delta <= -3 and (a_pts < 0 or n_pts < 0):
+            verdict = "Weakening"
+        elif rank_now > int(total_themes * 0.7) and a_pct < 40 and a_pts <= 0:
+            verdict = "Lagging"
+        else:
+            verdict = "Mixed"
+
+        if a_pts >= 3 and n_pts >= 2:
+            steam_check = "Building"
+        elif a_pts >= -3 and n_pts >= -3:
+            steam_check = "Holding"
+        else:
+            steam_check = "Fading"
+
+        strong_themes_list.append({
+            "group": item["group"],
+            "n": item["n"],
+            "total_groups": total_themes,
+            "verdict": verdict,
+            "rank_prev5": rank_prev5,
+            "rank_now": rank_now,
+            "above_50_pct": a_pct,
+            "above_50_pts": a_pts,
+            "near_26w_pct": item["near_26w_pct"],
+            "near_26w_pts": n_pts,
+            "median_rs": item["median_rs"],
+            "steam_check": steam_check,
+            "leaders": item["leaders"],
+        })
+
     # 8. Build series (last 420 sessions)
     series_list = []
     for d in dates:
@@ -725,7 +837,8 @@ def build_data_json():
         "volume_surge": volume_surge_list,
         "indices": indices_list,
         "sector_stocks": sector_stocks_map,
-        "basing_leaders": basing_leaders_list
+        "basing_leaders": basing_leaders_list,
+        "strong_themes": strong_themes_list
     }
 
     out_file = PUBLIC_DATA_DIR / "data.json"

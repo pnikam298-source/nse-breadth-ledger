@@ -150,6 +150,22 @@ export interface BasingLeaderItem {
   industry: string;
 }
 
+export interface StrongThemeItem {
+  group: string;
+  n: number;
+  total_groups: number;
+  verdict: 'Strong' | 'Improving' | 'Mixed' | 'Weakening' | 'Lagging';
+  rank_prev5: number;
+  rank_now: number;
+  above_50_pct: number;
+  above_50_pts: number;
+  near_26w_pct: number;
+  near_26w_pts: number;
+  median_rs: number;
+  steam_check: 'Building' | 'Holding' | 'Fading';
+  leaders: string[];
+}
+
 export interface RootData {
   asOf: string;
   final: boolean;
@@ -171,4 +187,5 @@ export interface RootData {
   indices?: IndexPerformanceItem[];
   sector_stocks?: Record<string, StockPerfItem[]>;
   basing_leaders?: BasingLeaderItem[];
+  strong_themes?: StrongThemeItem[];
 }

@@ -3009,6 +3009,13 @@
     "stored_at": "1796224700.5023916",
     "type": "bhavcopy"
   },
+  "/Users/pratiknikam/Agnets/pratiknikam_ownmarket/data/raw/bhavcopy/2026/12/BhavCopy_NSE_CM_20261214.csv": {
+    "date": "2026-12-14",
+    "sha256": "65d6c89a2e3aa46ceceb06c9bfb05ad956104793fe5575c4f2642fbbce63190e",
+    "size_bytes": 644715,
+    "stored_at": "1797259491.3683658",
+    "type": "bhavcopy"
+  },
   "/Users/pratiknikam/Agnets/pratiknikam_ownmarket/data/raw/constituents/20261117/nifty_500_constituents.csv": {
     "index": "NIFTY_500",
     "sha256": "31b764a95cc03ad1d7ddb6c42340de9125ed2c78b3d436bf0dbc8440e4e38c5e",
@@ -3042,6 +3049,13 @@
     "sha256": "1486cd729f52e0ca545e327409c4f8d0242bc3f365d819a96992371590320060",
     "size_bytes": 15895,
     "stored_at": "1796224700.719525",
+    "type": "index_closes"
+  },
+  "/Users/pratiknikam/Agnets/pratiknikam_ownmarket/data/raw/indices/2026/ind_close_all_14122026.csv": {
+    "date": "2026-12-14",
+    "sha256": "25c9ac1103c40f0a272e4fdcd332dd621d50118614b43f3fbe1150739e7addb4",
+    "size_bytes": 15654,
+    "stored_at": "1797259491.6092215",
     "type": "index_closes"
   },
   "/Users/pratiknikam/Agnets/pratiknikam_ownmarket/data/raw/indices/2026/ind_close_all_18112026.csv": {

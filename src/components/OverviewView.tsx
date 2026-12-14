@@ -1,6 +1,7 @@
 import React from 'react';
 import { RootData } from '@/types/data';
 import { IndicesSectorsSection } from '@/components/IndicesSectorsSection';
+import { StrongThemesSection } from '@/components/StrongThemesSection';
 
 interface OverviewViewProps {
   data: RootData;
@@ -129,6 +130,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ data }) => {
 
       {/* Nifty Indices & Sectoral Multi-Timeframe Performance */}
       <IndicesSectorsSection indices={data.indices} sectorStocks={data.sector_stocks} />
+
+      {/* Strong Themes (All 66 Industry Groups Ranked 5d Ago -> Now) */}
+      <StrongThemesSection themes={data.strong_themes} lastStored={data.lastStored} asOf={data.asOf} />
     </div>
   );
 };
