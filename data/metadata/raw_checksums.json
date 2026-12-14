@@ -3128,6 +3128,62 @@
     "stored_at": "1796212542.7353563",
     "type": "bhavcopy"
   },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/bhavcopy/2026/12/BhavCopy_NSE_CM_20261203.csv": {
+    "date": "2026-12-03",
+    "sha256": "954a1ecf7d75ed97d625468814d320e25b6fe786c04ae4fadece52646681591c",
+    "size_bytes": 641852,
+    "stored_at": "1796303757.0301764",
+    "type": "bhavcopy"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/bhavcopy/2026/12/BhavCopy_NSE_CM_20261204.csv": {
+    "date": "2026-12-04",
+    "sha256": "129b129f43326ad81f08f2b685f8c12e8e702cbdeef8fab8836eba162115cdb8",
+    "size_bytes": 641669,
+    "stored_at": "1796390170.9180686",
+    "type": "bhavcopy"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/bhavcopy/2026/12/BhavCopy_NSE_CM_20261207.csv": {
+    "date": "2026-12-07",
+    "sha256": "0484626e1d474432c518b1a358a09623b23feaa8de36732079644f3775da8a63",
+    "size_bytes": 647167,
+    "stored_at": "1796649353.1639385",
+    "type": "bhavcopy"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/bhavcopy/2026/12/BhavCopy_NSE_CM_20261208.csv": {
+    "date": "2026-12-08",
+    "sha256": "571fef973963128448d20d87dcef752dbbd3f733323c54973739f2130f2f10ce",
+    "size_bytes": 645449,
+    "stored_at": "1796735758.8164935",
+    "type": "bhavcopy"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/bhavcopy/2026/12/BhavCopy_NSE_CM_20261209.csv": {
+    "date": "2026-12-09",
+    "sha256": "ed6c1ffb8e9d26d6449728e91f3e7f0939b6130beb2937451b4cee1e55ad23ff",
+    "size_bytes": 646094,
+    "stored_at": "1796822163.8627238",
+    "type": "bhavcopy"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/bhavcopy/2026/12/BhavCopy_NSE_CM_20261210.csv": {
+    "date": "2026-12-10",
+    "sha256": "bb526ee66c55fabfcf92eb3ec62783836fa96d58c6a17a22cf935da4185c22f7",
+    "size_bytes": 638921,
+    "stored_at": "1796908561.9946494",
+    "type": "bhavcopy"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/bhavcopy/2026/12/BhavCopy_NSE_CM_20261211.csv": {
+    "date": "2026-12-11",
+    "sha256": "256fe67e6bcacef30f2c3c8742519591b7141f785c633ca4b818e87d73d15547",
+    "size_bytes": 645083,
+    "stored_at": "1796994972.4551868",
+    "type": "bhavcopy"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/bhavcopy/2026/12/BhavCopy_NSE_CM_20261214.csv": {
+    "date": "2026-12-14",
+    "sha256": "65d6c89a2e3aa46ceceb06c9bfb05ad956104793fe5575c4f2642fbbce63190e",
+    "size_bytes": 644715,
+    "stored_at": "1797254167.2471313",
+    "type": "bhavcopy"
+  },
   "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/indices/2026/ind_close_all_01122026.csv": {
     "date": "2026-12-01",
     "sha256": "60a8966ead0aeb0d333c178ba51d5bbef14d60240346bfe4a4d05a755de86561",
@@ -3140,6 +3196,62 @@
     "sha256": "026ba67a6aabaa83d5137b3224e07a8f3035e9d25bb06be5b733450153382e87",
     "size_bytes": 16580,
     "stored_at": "1796212543.0773776",
+    "type": "index_closes"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/indices/2026/ind_close_all_03122026.csv": {
+    "date": "2026-12-03",
+    "sha256": "f72da1c6c1e18488b181c627e3282460c5254e2f168574255f46fe882d747c8c",
+    "size_bytes": 14327,
+    "stored_at": "1796303757.0660172",
+    "type": "index_closes"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/indices/2026/ind_close_all_04122026.csv": {
+    "date": "2026-12-04",
+    "sha256": "d3d1cd80f46fefbf8275fcb126d9c19600cfee4c73caa076ffb55f077bf5c391",
+    "size_bytes": 16375,
+    "stored_at": "1796390171.2348983",
+    "type": "index_closes"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/indices/2026/ind_close_all_07122026.csv": {
+    "date": "2026-12-07",
+    "sha256": "ff980fe88018cf1c8d9377888a250397b6460e05efef94489c6cbc076105eef0",
+    "size_bytes": 16330,
+    "stored_at": "1796649353.5360112",
+    "type": "index_closes"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/indices/2026/ind_close_all_08122026.csv": {
+    "date": "2026-12-08",
+    "sha256": "3cd090497b8d23c684d18a171a5dabd92aee8ee465bcf7fe6b12f6a2b76e4983",
+    "size_bytes": 16375,
+    "stored_at": "1796735759.2218745",
+    "type": "index_closes"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/indices/2026/ind_close_all_09122026.csv": {
+    "date": "2026-12-09",
+    "sha256": "d765bc2d42474ea778df3ab42eb7ba1320ce0d0b0c94060bdcd19a5a1da200cf",
+    "size_bytes": 16370,
+    "stored_at": "1796822163.9143217",
+    "type": "index_closes"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/indices/2026/ind_close_all_10122026.csv": {
+    "date": "2026-12-10",
+    "sha256": "3f571684c5ae091599dddf761e7d0c66170a18d8a257b151824d0cc87b9f66a8",
+    "size_bytes": 16551,
+    "stored_at": "1796908562.3912272",
+    "type": "index_closes"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/indices/2026/ind_close_all_11122026.csv": {
+    "date": "2026-12-11",
+    "sha256": "e0fb7814737b49ca83b963f0d99914cbbda58617b239d0522e54810bfa731938",
+    "size_bytes": 16324,
+    "stored_at": "1796994972.5254068",
+    "type": "index_closes"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/indices/2026/ind_close_all_14122026.csv": {
+    "date": "2026-12-14",
+    "sha256": "1f6072561ccfd01c818c2cbed677f71ce8ff662f62c5506804d60b7932c84931",
+    "size_bytes": 16369,
+    "stored_at": "1797254167.3952072",
     "type": "index_closes"
   }
 }
