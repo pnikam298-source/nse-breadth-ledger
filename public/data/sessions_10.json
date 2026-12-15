@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-15",
+    "universe_size": 482,
+    "advancers": 209,
+    "decliners": 270,
+    "unchanged": 3,
+    "new_52w_highs": 22,
+    "new_52w_lows": 21,
+    "monthly_thrust": 2,
+    "regime_score": -0.0332,
+    "regime_label": "Neutral / Selective"
+  },
+  {
     "date": "2026-12-14",
     "universe_size": 482,
     "advancers": 207,
@@ -105,18 +117,6 @@
     "new_52w_lows": 3,
     "monthly_thrust": 6,
     "regime_score": 0.0524,
-    "regime_label": "Moderate Advance"
-  },
-  {
-    "date": "2026-12-01",
-    "universe_size": 482,
-    "advancers": 259,
-    "decliners": 220,
-    "unchanged": 3,
-    "new_52w_highs": 26,
-    "new_52w_lows": 0,
-    "monthly_thrust": 14,
-    "regime_score": 0.1146,
     "regime_label": "Moderate Advance"
   }
 ]
