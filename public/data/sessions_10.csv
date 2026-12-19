@@ -1,11 +1,11 @@
 date,universe_size,advancers,decliners,unchanged,new_52w_highs,new_52w_lows,monthly_thrust,regime_score,regime_label
-2026-12-14,482,207,274,1,27,16,0,0.0202,Neutral / Selective
-2026-12-11,482,230,250,2,14,18,-1,-0.0628,Moderate Decline
-2026-12-10,482,141,340,1,16,7,2,0.0202,Neutral / Selective
-2026-12-09,482,225,254,3,26,4,8,0.0908,Moderate Advance
-2026-12-08,482,271,206,5,33,3,7,0.1349,Moderate Advance
-2026-12-07,482,263,214,5,27,3,1,0.0985,Moderate Advance
-2026-12-04,482,183,298,1,19,13,4,0.0078,Neutral / Selective
-2026-12-03,482,246,236,0,19,5,9,0.0539,Moderate Advance
-2026-12-02,482,118,362,2,17,3,6,0.0524,Moderate Advance
-2026-12-01,482,259,220,3,26,0,14,0.1146,Moderate Advance
+2026-12-18,483,274,208,1,24,21,3,-0.0078,Neutral / Selective
+2026-12-17,483,239,241,3,13,33,3,-0.119,Moderate Decline
+2026-12-16,483,141,342,0,14,21,1,-0.0735,Moderate Decline
+2026-12-15,483,209,271,3,22,21,2,-0.0331,Neutral / Selective
+2026-12-14,483,207,275,1,27,16,0,0.0202,Neutral / Selective
+2026-12-11,483,231,250,2,14,18,-1,-0.0626,Moderate Decline
+2026-12-10,483,141,341,1,16,7,2,0.0202,Neutral / Selective
+2026-12-09,483,225,255,3,26,4,8,0.0921,Moderate Advance
+2026-12-08,483,272,206,5,33,3,7,0.1361,Moderate Advance
+2026-12-07,483,263,215,5,27,3,1,0.0999,Moderate Advance
