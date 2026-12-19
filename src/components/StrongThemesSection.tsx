@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { StrongThemeItem, StrongThemeStock } from '@/types/data';
-import { ArrowUpDown, Flame, Search, Star, ExternalLink, ChevronRight, ChevronDown, Copy, Check } from 'lucide-react';
+import { ArrowUpDown, Flame, Search, Star, ExternalLink, ChevronRight, ChevronDown, Copy, Check, BarChart2 } from 'lucide-react';
 import { formatSessionDate } from '@/lib/utils';
+import { openStockChart } from '@/lib/chartEvents';
 
 interface StrongThemesSectionProps {
   themes?: StrongThemeItem[];
@@ -367,17 +368,19 @@ export const StrongThemesSection: React.FC<StrongThemesSectionProps> = ({
                           </div>
                           <div className="flex flex-wrap gap-1.5 mt-0.5">
                             {item.leaders.map((sym) => (
-                              <a
+                              <button
                                 key={sym}
-                                href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(sym)}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={(e) => e.stopPropagation()}
-                                className="text-[10px] font-mono text-zinc-400 hover:text-teal-500 inline-flex items-center gap-0.5"
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  openStockChart(sym);
+                                }}
+                                title={`View ${sym} chart`}
+                                className="text-[10px] font-mono text-zinc-400 hover:text-teal-500 inline-flex items-center gap-0.5 cursor-pointer"
                               >
                                 {sym}
-                                <ExternalLink className="w-2.5 h-2.5 opacity-50" />
-                              </a>
+                                <BarChart2 className="w-2.5 h-2.5 opacity-60" />
+                              </button>
                             ))}
                           </div>
                         </div>
@@ -481,16 +484,30 @@ export const StrongThemesSection: React.FC<StrongThemesSectionProps> = ({
                                 {sortedStocks.map((st) => (
                                   <tr key={st.symbol} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-colors">
                                     <td className="py-2 px-3">
-                                      <a
-                                        href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(st.symbol)}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        onClick={(e) => e.stopPropagation()}
-                                        className="font-mono font-bold text-zinc-900 dark:text-zinc-100 hover:text-teal-600 dark:hover:text-teal-400 inline-flex items-center gap-1"
-                                      >
-                                        {st.symbol}
-                                        <ExternalLink className="w-2.5 h-2.5 opacity-40" />
-                                      </a>
+                                      <div className="inline-flex items-center gap-1.5">
+                                        <button
+                                          type="button"
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            openStockChart(st.symbol);
+                                          }}
+                                          title="Open interactive chart"
+                                          className="font-mono font-bold text-zinc-900 dark:text-zinc-100 hover:text-teal-600 dark:hover:text-teal-400 inline-flex items-center gap-1 cursor-pointer"
+                                        >
+                                          {st.symbol}
+                                          <BarChart2 className="w-3 h-3 text-teal-500/80" />
+                                        </button>
+                                        <a
+                                          href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(st.symbol)}`}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          onClick={(e) => e.stopPropagation()}
+                                          title="Open in TradingView"
+                                          className="text-zinc-400 hover:text-teal-500 transition-colors"
+                                        >
+                                          <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+                                        </a>
+                                      </div>
                                     </td>
                                     <td className="py-2 px-3 text-right font-mono text-zinc-700 dark:text-zinc-300 tabular-nums">
                                       ₹{st.close.toLocaleString('en-IN', { maximumFractionDigits: 2 })}

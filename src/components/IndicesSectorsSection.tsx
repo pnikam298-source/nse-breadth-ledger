@@ -10,7 +10,9 @@ import {
   ExternalLink,
   Copy,
   Check,
+  BarChart2,
 } from 'lucide-react';
+import { openStockChart } from '@/lib/chartEvents';
 
 interface IndicesSectorsSectionProps {
   indices?: IndexPerformanceItem[];
@@ -465,15 +467,27 @@ export const IndicesSectorsSection: React.FC<IndicesSectorsSectionProps> = ({
                                   >
                                     <td className="py-2 px-3">
                                       <div className="flex items-center gap-2">
+                                        <button
+                                          type="button"
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            openStockChart(st.symbol);
+                                          }}
+                                          title="Open interactive chart"
+                                          className="font-mono font-bold text-zinc-900 dark:text-zinc-100 hover:text-teal-600 dark:hover:text-teal-400 inline-flex items-center gap-1 cursor-pointer"
+                                        >
+                                          {st.symbol}
+                                          <BarChart2 className="w-3 h-3 text-teal-500/80" />
+                                        </button>
                                         <a
                                           href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(st.symbol)}`}
                                           target="_blank"
                                           rel="noopener noreferrer"
                                           onClick={(e) => e.stopPropagation()}
-                                          className="font-mono font-bold text-zinc-900 dark:text-zinc-100 hover:text-teal-600 dark:hover:text-teal-400 inline-flex items-center gap-1"
+                                          title="Open in TradingView"
+                                          className="text-zinc-400 hover:text-teal-500 transition-colors"
                                         >
-                                          {st.symbol}
-                                          <ExternalLink className="w-2.5 h-2.5 opacity-40" />
+                                          <ExternalLink className="w-2.5 h-2.5 opacity-60" />
                                         </a>
                                         <span className="text-[10px] text-zinc-400 hidden sm:inline truncate max-w-[160px]">
                                           {st.industry}

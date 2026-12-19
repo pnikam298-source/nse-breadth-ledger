@@ -11,6 +11,8 @@ import { MomentumView } from '@/components/MomentumView';
 import { ClustersView } from '@/components/ClustersView';
 import { LogView } from '@/components/LogView';
 import { PositionSizerView } from '@/components/PositionSizerView';
+import { StockChartModal } from '@/components/StockChartModal';
+import { openStockChart } from '@/lib/chartEvents';
 import { ExpandableTabs } from '@/components/ui/expandable-tabs';
 import {
   LayoutDashboard,
@@ -23,6 +25,7 @@ import {
   Layers,
   FileText,
   Calculator,
+  BarChart2,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -34,6 +37,16 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<number>(0);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [chartSymbol, setChartSymbol] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const sym = (e as CustomEvent<string>).detail;
+      if (sym) setChartSymbol(sym);
+    };
+    window.addEventListener('open-stock-chart', handler);
+    return () => window.removeEventListener('open-stock-chart', handler);
+  }, []);
 
   // Load theme preference
   useEffect(() => {
@@ -186,11 +199,21 @@ export default function App() {
             className="border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md"
           />
 
-          <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-zinc-400">
-            <span>UNIVERSE:</span>
-            <span className="font-bold text-teal-600 dark:text-teal-400">
-              {data?.universe ?? 1014} EQUITIES
-            </span>
+          <div className="flex items-center gap-3 text-xs font-mono text-zinc-400">
+            <button
+              onClick={() => openStockChart('RELIANCE')}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-500/10 hover:bg-teal-500/20 text-teal-600 dark:text-teal-400 border border-teal-500/30 font-semibold transition-colors"
+              title="Open interactive stock chart"
+            >
+              <BarChart2 className="w-3.5 h-3.5" />
+              <span>Charts</span>
+            </button>
+            <div className="hidden sm:flex items-center gap-2">
+              <span>UNIVERSE:</span>
+              <span className="font-bold text-teal-600 dark:text-teal-400">
+                {data?.universe ?? 1014} EQUITIES
+              </span>
+            </div>
           </div>
         </div>
 
@@ -233,6 +256,15 @@ export default function App() {
           </AnimatePresence>
         ) : null}
       </main>
+
+      {/* Interactive Lightweight Charts Modal */}
+      <StockChartModal
+        symbol={chartSymbol}
+        theme={theme}
+        allSymbols={data?.near ? data.near.map((n) => n[0]) : []}
+        onSelectSymbol={(sym) => setChartSymbol(sym)}
+        onClose={() => setChartSymbol(null)}
+      />
 
       {/* Footer */}
       <footer className="mt-16 border-t border-zinc-200 dark:border-zinc-800/80 py-8 text-center text-xs text-zinc-400 font-mono">

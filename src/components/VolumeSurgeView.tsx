@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { VolumeSurgeItem } from '@/types/data';
 import { Zap, Flame, ExternalLink, Download, Copy, Check, Filter, TrendingUp, BarChart2, ShieldCheck } from 'lucide-react';
+import { openStockChart } from '@/lib/chartEvents';
 
 interface VolumeSurgeViewProps {
   items?: VolumeSurgeItem[];
@@ -356,7 +357,15 @@ export const VolumeSurgeView: React.FC<VolumeSurgeViewProps> = ({ items = [] }) 
                 {filtered.map((item) => (
                   <tr key={item.symbol} className="hover:bg-zinc-50/80 dark:hover:bg-zinc-800/30 transition-colors">
                     <td className="py-3 px-4 font-mono font-bold text-zinc-900 dark:text-white">
-                      {item.symbol}
+                      <button
+                        type="button"
+                        onClick={() => openStockChart(item.symbol)}
+                        title="Open interactive chart"
+                        className="inline-flex items-center gap-1 hover:text-teal-600 dark:hover:text-teal-400 cursor-pointer"
+                      >
+                        {item.symbol}
+                        <BarChart2 className="w-3 h-3 text-teal-500/80" />
+                      </button>
                     </td>
                     <td className="py-3 px-4 text-center">
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono font-extrabold text-[11px] bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
@@ -386,15 +395,25 @@ export const VolumeSurgeView: React.FC<VolumeSurgeViewProps> = ({ items = [] }) 
                       {item.industry}
                     </td>
                     <td className="py-3 px-4 text-center">
-                      <a
-                        href={`https://in.tradingview.com/chart/?symbol=NSE:${item.symbol}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center text-teal-500 hover:text-teal-400"
-                        title="Open in TradingView"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
+                      <div className="inline-flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => openStockChart(item.symbol)}
+                          className="inline-flex items-center text-teal-500 hover:text-teal-400 cursor-pointer"
+                          title="Open interactive chart"
+                        >
+                          <BarChart2 className="w-3.5 h-3.5" />
+                        </button>
+                        <a
+                          href={`https://in.tradingview.com/chart/?symbol=NSE:${item.symbol}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center text-zinc-400 hover:text-teal-400"
+                          title="Open in TradingView"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -414,13 +433,20 @@ export const VolumeSurgeView: React.FC<VolumeSurgeViewProps> = ({ items = [] }) 
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono font-bold text-base text-zinc-900 dark:text-white">
+                      <button
+                        type="button"
+                        onClick={() => openStockChart(item.symbol)}
+                        title="Open interactive chart"
+                        className="font-mono font-bold text-base text-zinc-900 dark:text-white hover:text-teal-600 dark:hover:text-teal-400 inline-flex items-center gap-1 cursor-pointer"
+                      >
                         {item.symbol}
-                      </span>
+                        <BarChart2 className="w-3.5 h-3.5 text-teal-500/80" />
+                      </button>
                       <a
                         href={`https://in.tradingview.com/chart/?symbol=NSE:${item.symbol}`}
                         target="_blank"
                         rel="noopener noreferrer"
+                        title="Open in TradingView"
                         className="text-zinc-400 hover:text-amber-500 transition-colors"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />

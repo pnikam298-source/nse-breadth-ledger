@@ -9,7 +9,9 @@ import {
   ExternalLink,
   ArrowUpDown,
   RotateCcw,
+  BarChart2,
 } from 'lucide-react';
+import { openStockChart } from '@/lib/chartEvents';
 
 interface BasingLeadersViewProps {
   items?: BasingLeaderItem[];
@@ -341,15 +343,26 @@ export const BasingLeadersView: React.FC<BasingLeadersViewProps> = ({ items = []
                 filtered.map((st) => (
                   <tr key={st.symbol} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-colors">
                     <td className="py-2.5 px-4">
-                      <a
-                        href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(st.symbol)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-mono font-bold text-zinc-900 dark:text-zinc-100 hover:text-teal-600 dark:hover:text-teal-400 inline-flex items-center gap-1"
-                      >
-                        {st.symbol}
-                        <ExternalLink className="w-3 h-3 opacity-40" />
-                      </a>
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => openStockChart(st.symbol)}
+                          title="Open interactive chart"
+                          className="font-mono font-bold text-zinc-900 dark:text-zinc-100 hover:text-teal-600 dark:hover:text-teal-400 inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          {st.symbol}
+                          <BarChart2 className="w-3 h-3 text-teal-500/80" />
+                        </button>
+                        <a
+                          href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(st.symbol)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Open in TradingView"
+                          className="text-zinc-400 hover:text-teal-500 transition-colors"
+                        >
+                          <ExternalLink className="w-3 h-3 opacity-60" />
+                        </a>
+                      </div>
                     </td>
                     <td className="py-2.5 px-3 text-right font-mono text-xs text-zinc-700 dark:text-zinc-300 tabular-nums">
                       ₹{st.close.toLocaleString('en-IN', { maximumFractionDigits: 2 })}

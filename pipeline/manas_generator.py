@@ -172,6 +172,7 @@ def build_data_json():
             run *= factors[i]
             cum[i - 1] = run
 
+        g["adj_open"] = (g["open"] * cum).round(2)
         g["adj_close"] = (g["close"] * cum).round(2)
         g["adj_high"] = (g["high"] * cum).round(2)
         g["adj_low"] = (g["low"] * cum).round(2)
@@ -869,6 +870,33 @@ def build_data_json():
     with open(root_public_json, "w") as f:
         json.dump(final_payload, f)
     print(f"Generated {out_file} and {root_public_json} successfully! Size: {out_file.stat().st_size / 1024:.1f} KB")
+
+    # 11. Export chunked OHLCV chart JSONs (public/data/charts/{LETTER}.json) for lazy-loading in Lightweight Charts
+    charts_dir = PUBLIC_DATA_DIR / "charts"
+    charts_dir.mkdir(parents=True, exist_ok=True)
+    chart_buckets: Dict[str, Dict[str, list]] = {}
+    for sym, g in symbol_series.items():
+        if g.empty:
+            continue
+        bucket = sym[0].upper() if sym and sym[0].isalpha() else "_"
+        bars = [
+            [
+                str(r["date"]),
+                round(float(r["adj_open"]), 2),
+                round(float(r["adj_high"]), 2),
+                round(float(r["adj_low"]), 2),
+                round(float(r["adj_close"]), 2),
+                int(r["volume"]) if pd.notna(r["volume"]) else 0,
+            ]
+            for _, r in g.iterrows()
+        ]
+        chart_buckets.setdefault(bucket, {})[sym] = bars
+
+    for bucket, payload in chart_buckets.items():
+        with open(charts_dir / f"{bucket}.json", "w") as cf:
+            json.dump(payload, cf, separators=(",", ":"))
+    print(f"Generated {len(chart_buckets)} chart chunks in {charts_dir} ({len(symbol_series)} symbols)")
+
     return final_payload
 
 if __name__ == "__main__":
