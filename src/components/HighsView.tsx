@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { RootData } from '@/types/data';
-import { Target, Search, Download, Copy, Check, ExternalLink, Filter } from 'lucide-react';
+import { Target, Search, Download, Copy, Check, Filter, BarChart2 } from 'lucide-react';
+import { openStockChart } from '@/lib/chartEvents';
 
 interface HighsViewProps {
   data: RootData;
@@ -267,13 +268,12 @@ export const HighsView: React.FC<HighsViewProps> = ({ data }) => {
                   : ['None', '1M high', '6M high', '52W high'][lvl];
 
               return (
-                <a
+                <button
                   key={sym}
-                  href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(sym)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={`${sym}: ${tag} (${ind}) · Open TradingView`}
-                  className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700/80 border border-zinc-200/80 dark:border-zinc-700/60 text-xs font-medium text-zinc-800 dark:text-zinc-200 transition-all hover:scale-105 shadow-xs"
+                  type="button"
+                  onClick={() => openStockChart(sym)}
+                  title={`${sym}: ${tag} (${ind}) · Open Chart`}
+                  className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700/80 border border-zinc-200/80 dark:border-zinc-700/60 text-xs font-medium text-zinc-800 dark:text-zinc-200 transition-all hover:scale-105 shadow-xs cursor-pointer"
                 >
                   <span className="font-bold tracking-tight">{sym}</span>
                   <span
@@ -287,8 +287,8 @@ export const HighsView: React.FC<HighsViewProps> = ({ data }) => {
                   >
                     {tag}
                   </span>
-                  <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-60 transition-opacity" />
-                </a>
+                  <BarChart2 className="w-3 h-3 text-teal-500 opacity-60 group-hover:opacity-100 transition-opacity" />
+                </button>
               );
             })}
           </div>

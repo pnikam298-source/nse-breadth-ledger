@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { RootData, ClusterItem } from '@/types/data';
-import { Layers, Download, Copy, Check, ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
+import { Layers, Download, Copy, Check, ChevronDown, ChevronUp, BarChart2 } from 'lucide-react';
+import { openStockChart } from '@/lib/chartEvents';
 
 interface ClustersViewProps {
   data: RootData;
@@ -173,15 +174,15 @@ export const ClustersView: React.FC<ClustersViewProps> = ({ data }) => {
                 <span className="text-[11px] text-zinc-400 font-medium">3M Highs:</span>
                 {c.names.length > 0 ? (
                   c.names.slice(0, 10).map((sym) => (
-                    <a
+                    <button
                       key={sym}
-                      href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(sym)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400 font-medium hover:underline text-xs"
+                      type="button"
+                      onClick={() => openStockChart(sym)}
+                      title={`View ${sym} chart`}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400 font-medium hover:underline text-xs cursor-pointer"
                     >
-                      {sym} <ExternalLink className="w-2.5 h-2.5 opacity-60" />
-                    </a>
+                      {sym} <BarChart2 className="w-2.5 h-2.5 opacity-70" />
+                    </button>
                   ))
                 ) : (
                   <span className="text-zinc-400 italic text-xs">None at 3M ({c.h1} at 1M high)</span>
@@ -203,17 +204,16 @@ export const ClustersView: React.FC<ClustersViewProps> = ({ data }) => {
                       const lvlLabels = ['No fresh high', '1M high', '3M high', '6M high'];
 
                       return (
-                        <a
+                        <button
                           key={sym}
-                          href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(sym)}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title={`${sym}: ${lvlLabels[lvl]} · Open TradingView`}
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono transition-transform hover:scale-105 ${lvlClasses}`}
+                          type="button"
+                          onClick={() => openStockChart(sym)}
+                          title={`${sym}: ${lvlLabels[lvl]} · Open Chart`}
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono transition-transform hover:scale-105 cursor-pointer ${lvlClasses}`}
                         >
                           {sym}
                           <span className="text-[10px] opacity-75">{lvlLabels[lvl]}</span>
-                        </a>
+                        </button>
                       );
                     })}
                   </div>

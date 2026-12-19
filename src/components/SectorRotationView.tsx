@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { RotationSector } from '@/types/data';
-import { Compass, TrendingUp, ArrowUpRight, ArrowDownRight, RefreshCw, ExternalLink, ShieldCheck, AlertCircle } from 'lucide-react';
+import { Compass, TrendingUp, ArrowUpRight, ArrowDownRight, RefreshCw, ShieldCheck, AlertCircle, BarChart2 } from 'lucide-react';
+import { openStockChart } from '@/lib/chartEvents';
 
 interface SectorRotationViewProps {
   sectors?: RotationSector[];
@@ -299,15 +300,15 @@ export const SectorRotationView: React.FC<SectorRotationViewProps> = ({ sectors 
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {sector.leaders.map((sym) => (
-                    <a
+                    <button
                       key={sym}
-                      href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(sym)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 transition-colors"
+                      type="button"
+                      onClick={() => openStockChart(sym)}
+                      title={`View ${sym} chart`}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 transition-colors cursor-pointer"
                     >
-                      {sym} <ExternalLink className="w-2.5 h-2.5 opacity-50" />
-                    </a>
+                      {sym} <BarChart2 className="w-2.5 h-2.5 text-teal-500 opacity-70" />
+                    </button>
                   ))}
                 </div>
               </div>

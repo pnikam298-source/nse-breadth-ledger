@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { RootData, MomoGroup } from '@/types/data';
-import { Zap, Search, Download, Copy, Check, ExternalLink } from 'lucide-react';
+import { Zap, Search, Download, Copy, Check, BarChart2 } from 'lucide-react';
+import { openStockChart } from '@/lib/chartEvents';
 
 interface MomentumViewProps {
   data: RootData;
@@ -249,20 +250,19 @@ export const MomentumView: React.FC<MomentumViewProps> = ({ data }) => {
               const pStr = s.pct != null ? `${s.pct >= 0 ? '+' : ''}${s.pct.toFixed(1)}%` : '';
 
               return (
-                <a
+                <button
                   key={s.sym}
-                  href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(s.sym)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={`${s.sym}: ${pStr} over ${lookback}d (${s.ind}) · Open TradingView`}
-                  className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700/80 border border-zinc-200/80 dark:border-zinc-700/60 text-xs font-medium text-zinc-800 dark:text-zinc-200 transition-all hover:scale-105 shadow-xs"
+                  type="button"
+                  onClick={() => openStockChart(s.sym)}
+                  title={`${s.sym}: ${pStr} over ${lookback}d (${s.ind}) · Open Chart`}
+                  className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700/80 border border-zinc-200/80 dark:border-zinc-700/60 text-xs font-medium text-zinc-800 dark:text-zinc-200 transition-all hover:scale-105 shadow-xs cursor-pointer"
                 >
                   <span className="font-bold tracking-tight">{s.sym}</span>
                   <span className="px-1.5 py-0.5 rounded text-[11px] font-mono font-bold bg-teal-500/20 text-teal-600 dark:text-teal-400">
                     {pStr}
                   </span>
-                  <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-60 transition-opacity" />
-                </a>
+                  <BarChart2 className="w-3 h-3 text-teal-500 opacity-60 group-hover:opacity-100 transition-opacity" />
+                </button>
               );
             })}
           </div>

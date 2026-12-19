@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { RsData } from '@/types/data';
-import { Search, Download, Copy, Check, ExternalLink, Filter, TrendingUp } from 'lucide-react';
+import { Search, Download, Copy, Check, Filter, TrendingUp, BarChart2 } from 'lucide-react';
+import { openStockChart } from '@/lib/chartEvents';
 
 interface RsRatingViewProps {
   rsData?: RsData;
@@ -301,13 +302,12 @@ export const RsRatingView: React.FC<RsRatingViewProps> = ({ rsData }) => {
         ) : (
           <div className="flex flex-wrap gap-2.5">
             {filteredStocks.map(([sym, rating, ind]) => (
-              <a
+              <button
                 key={sym}
-                href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(sym)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={`${sym}: RS rating ${rating} (${ind}) · Open TradingView`}
-                className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700/80 border border-zinc-200/80 dark:border-zinc-700/60 text-xs font-medium text-zinc-800 dark:text-zinc-200 transition-all hover:scale-105 shadow-xs"
+                type="button"
+                onClick={() => openStockChart(sym)}
+                title={`${sym}: RS rating ${rating} (${ind}) · Open Chart`}
+                className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700/80 border border-zinc-200/80 dark:border-zinc-700/60 text-xs font-medium text-zinc-800 dark:text-zinc-200 transition-all hover:scale-105 shadow-xs cursor-pointer"
               >
                 <span className="font-bold tracking-tight">{sym}</span>
                 <span
@@ -321,8 +321,8 @@ export const RsRatingView: React.FC<RsRatingViewProps> = ({ rsData }) => {
                 >
                   {rating}
                 </span>
-                <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-60 transition-opacity" />
-              </a>
+                <BarChart2 className="w-3 h-3 text-teal-500 opacity-60 group-hover:opacity-100 transition-opacity" />
+              </button>
             ))}
           </div>
         )}
