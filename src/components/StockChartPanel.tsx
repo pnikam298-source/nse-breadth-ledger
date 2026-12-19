@@ -5,6 +5,7 @@ import 'openalgo-charts/draw';
 import 'openalgo-charts/transform';
 import { ExternalLink, X } from 'lucide-react';
 import { NseChartDataFeed } from '@/lib/nseChartFeed';
+import { FundamentalsCard } from '@/components/FundamentalsCard';
 
 interface StockChartPanelProps {
   symbol: string | null;
@@ -148,6 +149,9 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
 
       {/* OpenAlgo Charts Widget Container */}
       <div ref={containerRef} className="flex-1 w-full min-h-0 relative overflow-hidden" />
+
+      {/* Screener.in Fundamentals & Quarterly Results Card */}
+      <FundamentalsCard symbol={symbol} />
     </aside>
   );
 };
