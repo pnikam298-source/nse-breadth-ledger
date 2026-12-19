@@ -11,7 +11,7 @@ import { MomentumView } from '@/components/MomentumView';
 import { ClustersView } from '@/components/ClustersView';
 import { LogView } from '@/components/LogView';
 import { PositionSizerView } from '@/components/PositionSizerView';
-import { StockChartModal } from '@/components/StockChartModal';
+import { StockChartPanel } from '@/components/StockChartPanel';
 import { openStockChart } from '@/lib/chartEvents';
 import { ExpandableTabs } from '@/components/ui/expandable-tabs';
 import {
@@ -188,7 +188,9 @@ export default function App() {
         </div>
       )}
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <div className={chartSymbol ? 'flex flex-col lg:flex-row lg:h-[calc(100vh-4rem)] lg:overflow-hidden' : ''}>
+        <div className={chartSymbol ? 'w-full lg:w-[30%] lg:h-full lg:overflow-y-auto' : 'w-full'}>
+          <main className={chartSymbol ? 'w-full px-3 sm:px-4 py-4 space-y-4' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6'}>
         {/* Navigation Tabs Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-2">
           <ExpandableTabs
@@ -201,12 +203,16 @@ export default function App() {
 
           <div className="flex items-center gap-3 text-xs font-mono text-zinc-400">
             <button
-              onClick={() => openStockChart('RELIANCE')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-500/10 hover:bg-teal-500/20 text-teal-600 dark:text-teal-400 border border-teal-500/30 font-semibold transition-colors"
-              title="Open interactive stock chart"
+              onClick={() => (chartSymbol ? setChartSymbol(null) : openStockChart('RELIANCE'))}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-semibold transition-colors cursor-pointer ${
+                chartSymbol
+                  ? 'bg-teal-600 text-white border-teal-600 hover:bg-teal-700'
+                  : 'bg-teal-500/10 hover:bg-teal-500/20 text-teal-600 dark:text-teal-400 border-teal-500/30'
+              }`}
+              title={chartSymbol ? 'Close chart panel' : 'Open interactive stock chart'}
             >
               <BarChart2 className="w-3.5 h-3.5" />
-              <span>Charts</span>
+              <span>{chartSymbol ? 'Close Chart' : 'Charts'}</span>
             </button>
             <div className="hidden sm:flex items-center gap-2">
               <span>UNIVERSE:</span>
@@ -255,21 +261,22 @@ export default function App() {
             </motion.div>
           </AnimatePresence>
         ) : null}
-      </main>
+          </main>
 
-      {/* Interactive Lightweight Charts Modal */}
-      <StockChartModal
-        symbol={chartSymbol}
-        theme={theme}
-        allSymbols={data?.near ? data.near.map((n) => n[0]) : []}
-        onSelectSymbol={(sym) => setChartSymbol(sym)}
-        onClose={() => setChartSymbol(null)}
-      />
+          {/* Footer */}
+          <footer className="mt-16 border-t border-zinc-200 dark:border-zinc-800/80 py-8 text-center text-xs text-zinc-400 font-mono">
+            <p>NSE Breadth Ledger · Pure Bhavcopy EOD Pipeline · 100% Unadjusted &amp; Split-Adjusted Equities</p>
+          </footer>
+        </div>
 
-      {/* Footer */}
-      <footer className="mt-16 border-t border-zinc-200 dark:border-zinc-800/80 py-8 text-center text-xs text-zinc-400 font-mono">
-        <p>NSE Breadth Ledger · Pure Bhavcopy EOD Pipeline · 100% Unadjusted & Split-Adjusted Equities</p>
-      </footer>
+        {/* Interactive OpenAlgo Charts Side Panel (70% width on desktop) */}
+        <StockChartPanel
+          symbol={chartSymbol}
+          theme={theme}
+          allSymbols={data?.near ? data.near.map((n) => n[0]) : []}
+          onClose={() => setChartSymbol(null)}
+        />
+      </div>
     </div>
   );
 }
