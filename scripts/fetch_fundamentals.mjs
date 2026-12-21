@@ -114,7 +114,13 @@ async function fetchFullCommentary(commentaryPath) {
     });
     if (!res.ok) return null;
     const html = await res.text();
-    if (html.includes('<title>Register - Screener</title>') || html.includes('/login')) return null;
+    if (
+      html.includes('<title>Register - Screener</title>') ||
+      html.includes('/login') ||
+      /upgrade to premium|20 free key-insights/i.test(html)
+    ) {
+      return null;
+    }
     const sections = [];
     const pMatches = html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi);
     for (const pm of pMatches) {
@@ -337,6 +343,7 @@ async function main() {
         !existing.symbols[s]?.quarters?.opProfit ||
         !existing.symbols[s]?.docs ||
         existing.symbols[s]?.about === undefined ||
+        (existing.symbols[s]?.keyPoints || []).some((k) => /upgrade to premium|20 free key-insights/i.test(k)) ||
         (hasCookies && !existing.symbols[s]?.fullCommentary)
     );
     toFetch = stale.slice(0, limit);
