@@ -328,8 +328,13 @@ async function main() {
       ? explicitSymbols
       : explicitSymbols.filter((s) => !existing.symbols[s] || existing.symbols[s].updatedAt !== todayStr);
   } else if (refreshCached) {
+    const hasCookies = Boolean(process.env.SCREENER_COOKIES);
     const stale = Object.keys(existing.symbols).filter(
-      (s) => !existing.symbols[s]?.quarters?.opProfit || !existing.symbols[s]?.docs || existing.symbols[s]?.about === undefined
+      (s) =>
+        !existing.symbols[s]?.quarters?.opProfit ||
+        !existing.symbols[s]?.docs ||
+        existing.symbols[s]?.about === undefined ||
+        (hasCookies && !existing.symbols[s]?.fullCommentary)
     );
     toFetch = stale.slice(0, limit);
   } else {
@@ -362,9 +367,11 @@ async function main() {
       }
     }
 
-    // Tier 3: Active scanner stocks not yet cached
+    // Tier 3: Active scanner stocks not yet cached (or missing fullCommentary when cookies are set)
+    const hasCookies = Boolean(process.env.SCREENER_COOKIES);
     for (const sym of scannerPriority) {
-      if (!existing.symbols[sym]) enqueue(sym);
+      const prev = existing.symbols[sym];
+      if (!prev || (hasCookies && !prev.fullCommentary)) enqueue(sym);
     }
 
     // Tier 4: Rolling refresh of remaining universe (uncached first, then oldest updatedAt)
@@ -406,6 +413,7 @@ async function main() {
           const fullSections = await fetchFullCommentary(commentaryPath);
           parsed.about = about;
           parsed.keyPoints = fullSections || keyPoints;
+          parsed.fullCommentary = Boolean(fullSections);
         } catch {
           parsed.about = '';
           parsed.keyPoints = [];
