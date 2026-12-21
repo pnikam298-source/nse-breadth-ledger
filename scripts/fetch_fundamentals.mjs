@@ -1,11 +1,15 @@
 #!/usr/bin/env node
 /**
- * Fetches Indian stock fundamentals & quarterly results from Screener.in
- * using `screener-india`, and merges them into `public/data/fundamentals.json`.
+ * Smart Daily + Rolling Fundamentals Fetcher (Screener.in via `screener-india`).
+ *
+ * Priority order per run:
+ *   1. Same-day earnings filers (NSE corporate announcements + Screener latest-quarter screen) -> force refresh
+ *   2. Today's active scanner stocks (Volume Surge, Basing Leaders, Strong Themes) not yet cached
+ *   3. Rolling batch of uncached or oldest-cached stocks from the 1,014-stock universe
  *
  * Usage:
- *   node scripts/fetch_fundamentals.mjs --limit 100
- *   node scripts/fetch_fundamentals.mjs --symbols RELIANCE,TCS,TRENT
+ *   node scripts/fetch_fundamentals.mjs --limit 60
+ *   node scripts/fetch_fundamentals.mjs --symbols RELIANCE,TCS,TRENT --force
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,7 +34,7 @@ function parseNum(val) {
 function calcYoY(values, periods) {
   if (!periods || periods.length < 5) return null;
   const latestIdx = periods.length - 1;
-  const latestLabel = periods[latestIdx]; // e.g. "Sep 2026"
+  const latestLabel = periods[latestIdx];
   const [m, y] = latestLabel.split(' ');
   const prevYearLabel = `${m} ${Number(y) - 1}`;
   const prevIdx = periods.indexOf(prevYearLabel);
@@ -39,17 +43,19 @@ function calcYoY(values, periods) {
   const cur = parseNum(values[latestIdx]);
   const prev = parseNum(values[prevIdx]);
   if (cur === null || prev === null || prev === 0) return null;
-  if (prev < 0 && cur > 0) return null; // turnaround: % misleading
+  if (prev < 0 && cur > 0) return null;
   return Math.round(((cur - prev) / Math.abs(prev)) * 1000) / 10;
 }
 
 function findRow(rows, prefix) {
   if (!Array.isArray(rows)) return null;
   const target = prefix.toLowerCase();
-  return rows.find((r) => {
-    const label = cleanText(r[''] ?? Object.values(r)[0]).toLowerCase();
-    return label.startsWith(target);
-  }) || null;
+  return (
+    rows.find((r) => {
+      const label = cleanText(r[''] ?? Object.values(r)[0]).toLowerCase();
+      return label.startsWith(target);
+    }) || null
+  );
 }
 
 function extractCompany(data) {
@@ -117,31 +123,87 @@ function extractCompany(data) {
   };
 }
 
-function collectPrioritySymbols() {
-  const ordered = [];
-  const seen = new Set();
-  const push = (s) => {
+function loadUniverseAndScanners() {
+  const universe = new Set();
+  const scannerPriority = [];
+  const seenScanner = new Set();
+
+  const pushScanner = (s) => {
     if (!s || typeof s !== 'string') return;
     const sym = s.trim().toUpperCase();
-    if (sym && !seen.has(sym)) {
-      seen.add(sym);
-      ordered.push(sym);
+    if (sym && !seenScanner.has(sym)) {
+      seenScanner.add(sym);
+      scannerPriority.push(sym);
     }
   };
 
-  // Seed popular bellwethers first
-  ['RELIANCE', 'TCS', 'HDFCBANK', 'ICICIBANK', 'INFY', 'SBIN', 'TRENT', 'BEL'].forEach(push);
+  ['RELIANCE', 'TCS', 'HDFCBANK', 'ICICIBANK', 'INFY', 'SBIN', 'TRENT', 'BEL'].forEach(pushScanner);
 
   if (fs.existsSync(DATA_JSON)) {
     const d = JSON.parse(fs.readFileSync(DATA_JSON, 'utf8'));
-    (d.volume_surge || []).forEach((x) => push(x.symbol));
-    (d.basing_leaders || []).forEach((x) => push(x.symbol));
-    (d.strong_themes || []).forEach((t) => (t.leaders || []).forEach(push));
-    (d.rotation || []).forEach((r) => (r.leaders || []).forEach(push));
-    (d.rs?.rows || []).forEach((r) => push(r[0]));
-    (d.near || []).forEach((r) => push(r[0]));
+    (d.near || []).forEach((r) => universe.add(String(r[0]).trim().toUpperCase()));
+    (d.rs?.rows || []).forEach((r) => universe.add(String(r[0]).trim().toUpperCase()));
+    (d.volume_surge || []).forEach((x) => pushScanner(x.symbol));
+    (d.basing_leaders || []).forEach((x) => pushScanner(x.symbol));
+    (d.strong_themes || []).forEach((t) => (t.leaders || []).forEach(pushScanner));
+    (d.rotation || []).forEach((r) => (r.leaders || []).forEach(pushScanner));
+    (d.rs?.rows || []).forEach((r) => pushScanner(r[0]));
   }
-  return ordered;
+
+  for (const s of scannerPriority) universe.add(s);
+  return { universe, scannerPriority };
+}
+
+async function detectNseEarningsToday(universe) {
+  const hits = new Set();
+  try {
+    const headers = {
+      'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36',
+      Accept: 'application/json',
+    };
+    const homeRes = await fetch('https://www.nseindia.com', { headers, signal: AbortSignal.timeout(8000) });
+    const cookies = homeRes.headers.getSetCookie ? homeRes.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ') : '';
+    const annRes = await fetch('https://www.nseindia.com/api/corporate-announcements?index=equities', {
+      headers: { ...headers, ...(cookies ? { Cookie: cookies } : {}) },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!annRes.ok) return hits;
+    const rows = await annRes.json();
+    if (Array.isArray(rows)) {
+      for (const row of rows) {
+        const text = `${row.desc || ''} ${row.attchmntText || ''}`.toLowerCase();
+        const sym = String(row.symbol || '').trim().toUpperCase();
+        if (sym && universe.has(sym) && (text.includes('financial result') || text.includes('unaudited') || text.includes('audited'))) {
+          hits.add(sym);
+        }
+      }
+    }
+  } catch {
+    // Non-fatal: NSE often rate-limits cloud IPs
+  }
+  return hits;
+}
+
+async function detectScreenerLatestQuarter(universe) {
+  const hits = new Set();
+  try {
+    for (const page of [1, 2]) {
+      const res = await fetch(`https://www.screener.in/screens/50359/best-of-latest-quarter/?page=${page}`, {
+        headers: { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36' },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!res.ok) break;
+      const html = await res.text();
+      const matches = html.matchAll(/\/company\/([A-Z0-9_-]+)\//g);
+      for (const m of matches) {
+        const sym = m[1].toUpperCase();
+        if (universe.has(sym)) hits.add(sym);
+      }
+    }
+  } catch {
+    // Non-fatal fallback
+  }
+  return hits;
 }
 
 async function main() {
@@ -170,16 +232,63 @@ async function main() {
     }
   }
 
-  const nowMs = Date.now();
-  const sevenDaysMs = 7 * 86400 * 1000;
-  const candidates = explicitSymbols || collectPrioritySymbols();
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const { universe, scannerPriority } = loadUniverseAndScanners();
 
-  const toFetch = candidates.filter((sym) => {
-    if (force) return true;
-    const prev = existing.symbols[sym];
-    if (!prev || !prev.updatedAt) return true;
-    return nowMs - Date.parse(prev.updatedAt) > sevenDaysMs;
-  }).slice(0, limit);
+  let toFetch = [];
+  if (explicitSymbols) {
+    toFetch = force
+      ? explicitSymbols
+      : explicitSymbols.filter((s) => !existing.symbols[s] || existing.symbols[s].updatedAt !== todayStr);
+  } else {
+    const queue = [];
+    const queued = new Set();
+    const enqueue = (sym) => {
+      if (sym && !queued.has(sym)) {
+        queued.add(sym);
+        queue.push(sym);
+      }
+    };
+
+    // Tier 1: Same-day NSE earnings filers (always refresh unless already updated today)
+    const [nseHits, screenerHits] = await Promise.all([
+      detectNseEarningsToday(universe),
+      detectScreenerLatestQuarter(universe),
+    ]);
+    console.log(`Detected earnings candidates: NSE today=${nseHits.size}, Screener latestQ=${screenerHits.size}`);
+
+    for (const sym of nseHits) {
+      if (existing.symbols[sym]?.updatedAt !== todayStr) enqueue(sym);
+    }
+
+    // Tier 2: Screener latest-quarter stocks not updated in last 2 days
+    const twoDaysAgoMs = Date.now() - 2 * 86400 * 1000;
+    for (const sym of screenerHits) {
+      const prev = existing.symbols[sym];
+      if (!prev || !prev.updatedAt || Date.parse(prev.updatedAt) < twoDaysAgoMs) {
+        enqueue(sym);
+      }
+    }
+
+    // Tier 3: Active scanner stocks not yet cached
+    for (const sym of scannerPriority) {
+      if (!existing.symbols[sym]) enqueue(sym);
+    }
+
+    // Tier 4: Rolling refresh of remaining universe (uncached first, then oldest updatedAt)
+    const remaining = Array.from(universe).filter((s) => !queued.has(s));
+    remaining.sort((a, b) => {
+      const ua = existing.symbols[a]?.updatedAt || '0000-00-00';
+      const ub = existing.symbols[b]?.updatedAt || '0000-00-00';
+      return ua.localeCompare(ub);
+    });
+    for (const sym of remaining) {
+      const prev = existing.symbols[sym];
+      if (!prev || prev.updatedAt !== todayStr) enqueue(sym);
+    }
+
+    toFetch = queue.slice(0, limit);
+  }
 
   console.log(`Fetching fundamentals for ${toFetch.length} symbols (cached: ${Object.keys(existing.symbols).length})...`);
 
