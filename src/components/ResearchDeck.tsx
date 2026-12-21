@@ -267,7 +267,14 @@ export const ResearchDeck: React.FC<ResearchDeckProps> = ({ symbol }) => {
               <MiniBarChart
                 title="Operating Profit"
                 periods={quarters.periods}
-                values={quarters.opProfit || quarters.sales.map(() => '0')}
+                values={
+                  quarters.opProfit ||
+                  quarters.sales.map((s, i) => {
+                    const opm = parseNum(quarters.opm?.[i]);
+                    const rev = parseNum(s);
+                    return rev && opm ? String(Math.round((rev * opm) / 100)) : '0';
+                  })
+                }
                 yoy={quarters.opProfitYoY}
                 prefix="₹"
                 suffix=" Cr"

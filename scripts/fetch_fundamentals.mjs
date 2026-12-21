@@ -155,7 +155,7 @@ function loadUniverseAndScanners() {
     }
   };
 
-  ['RELIANCE', 'TCS', 'HDFCBANK', 'ICICIBANK', 'INFY', 'SBIN', 'TRENT', 'BEL'].forEach(pushScanner);
+  ['RELIANCE', 'TCS', 'HDFCBANK', 'ICICIBANK', 'INFY', 'SBIN', 'TRENT', 'BEL', 'HAL', 'DIVISLAB', 'BLS'].forEach(pushScanner);
 
   if (fs.existsSync(DATA_JSON)) {
     const d = JSON.parse(fs.readFileSync(DATA_JSON, 'utf8'));
@@ -228,6 +228,7 @@ async function main() {
   const args = process.argv.slice(2);
   let limit = 60;
   let force = false;
+  let refreshCached = false;
   let explicitSymbols = null;
 
   for (let i = 0; i < args.length; i++) {
@@ -237,6 +238,8 @@ async function main() {
       explicitSymbols = args[++i].split(',').map((s) => s.trim().toUpperCase()).filter(Boolean);
     } else if (args[i] === '--force') {
       force = true;
+    } else if (args[i] === '--refresh-cached') {
+      refreshCached = true;
     }
   }
 
@@ -258,6 +261,11 @@ async function main() {
     toFetch = force
       ? explicitSymbols
       : explicitSymbols.filter((s) => !existing.symbols[s] || existing.symbols[s].updatedAt !== todayStr);
+  } else if (refreshCached) {
+    const stale = Object.keys(existing.symbols).filter(
+      (s) => !existing.symbols[s]?.quarters?.opProfit || !existing.symbols[s]?.docs
+    );
+    toFetch = stale.slice(0, limit);
   } else {
     const queue = [];
     const queued = new Set();
