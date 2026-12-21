@@ -77,23 +77,51 @@ function extractAboutAndKeyPoints(html) {
   let about = '';
   const aboutMatch = html.match(/<div[^>]*class="[^"]*\babout\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
   if (aboutMatch) {
-    about = stripTags(aboutMatch[1]).slice(0, 420);
+    about = stripTags(aboutMatch[1]);
   }
 
   const keyPoints = [];
-  const commMatch = html.match(/<div[^>]*class="[^"]*\bcommentary\b[^"]*"[^>]*>([\s\S]*?)<div class="show-more-button"/i)
-    || html.match(/<div[^>]*class="[^"]*\bcommentary\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
+  const commMatch =
+    html.match(/<div[^>]*class="[^"]*\bcommentary\b[^"]*"[^>]*>([\s\S]*?)<div class="show-more-button"/i) ||
+    html.match(/<div[^>]*class="[^"]*\bcommentary\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
   if (commMatch) {
     const pMatches = commMatch[1].matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi);
     for (const pm of pMatches) {
       const txt = stripTags(pm[1]);
       if (txt && txt.length > 12) {
-        keyPoints.push(txt.slice(0, 220));
-        if (keyPoints.length >= 4) break;
+        keyPoints.push(txt);
       }
     }
   }
-  return { about, keyPoints };
+
+  const commentaryPathMatch = html.match(/data-url="(\/wiki\/company\/\d+\/commentary\/v2\/)"/i);
+  return { about, keyPoints, commentaryPath: commentaryPathMatch ? commentaryPathMatch[1] : null };
+}
+
+async function fetchFullCommentary(commentaryPath) {
+  const cookies = process.env.SCREENER_COOKIES;
+  if (!cookies || !commentaryPath) return null;
+  try {
+    const res = await fetch(`https://www.screener.in${commentaryPath}`, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36',
+        Cookie: cookies,
+      },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
+    if (html.includes('<title>Register - Screener</title>') || html.includes('/login')) return null;
+    const sections = [];
+    const pMatches = html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi);
+    for (const pm of pMatches) {
+      const txt = stripTags(pm[1]);
+      if (txt && txt.length > 12) sections.push(txt);
+    }
+    return sections.length ? sections : null;
+  } catch {
+    return null;
+  }
 }
 
 function extractCompany(data) {
@@ -193,7 +221,7 @@ function loadUniverseAndScanners() {
     }
   };
 
-  ['RELIANCE', 'TCS', 'HDFCBANK', 'ICICIBANK', 'INFY', 'SBIN', 'TRENT', 'BEL', 'HAL', 'DIVISLAB', 'BLS'].forEach(pushScanner);
+  ['RELIANCE', 'TCS', 'HDFCBANK', 'ICICIBANK', 'INFY', 'SBIN', 'TRENT', 'BEL', 'HAL', 'DIVISLAB', 'BLS', 'AXISCADES'].forEach(pushScanner);
 
   if (fs.existsSync(DATA_JSON)) {
     const d = JSON.parse(fs.readFileSync(DATA_JSON, 'utf8'));
@@ -374,9 +402,10 @@ async function main() {
       if (parsed.name) {
         try {
           const rawRes = await client.getCompanyRaw(sym, parsed.mode);
-          const { about, keyPoints } = extractAboutAndKeyPoints(rawRes.data?.html || '');
+          const { about, keyPoints, commentaryPath } = extractAboutAndKeyPoints(rawRes.data?.html || '');
+          const fullSections = await fetchFullCommentary(commentaryPath);
           parsed.about = about;
-          parsed.keyPoints = keyPoints;
+          parsed.keyPoints = fullSections || keyPoints;
         } catch {
           parsed.about = '';
           parsed.keyPoints = [];
