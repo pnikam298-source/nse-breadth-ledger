@@ -373,7 +373,10 @@ export const StrongThemesSection: React.FC<StrongThemesSectionProps> = ({
                                 type="button"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  openStockChart(sym);
+                                  openStockChart(sym, {
+                                    title: `Theme: ${item.group}`,
+                                    symbols: stocks.length ? stocks.map((s) => s.symbol) : item.leaders,
+                                  });
                                 }}
                                 title={`View ${sym} chart`}
                                 className="text-[10px] font-mono text-zinc-400 hover:text-teal-500 inline-flex items-center gap-0.5 cursor-pointer"
@@ -489,7 +492,10 @@ export const StrongThemesSection: React.FC<StrongThemesSectionProps> = ({
                                           type="button"
                                           onClick={(e) => {
                                             e.stopPropagation();
-                                            openStockChart(st.symbol);
+                                            openStockChart(st.symbol, {
+                                              title: `Theme: ${item.group}`,
+                                              symbols: sortedStocks.map((s) => s.symbol),
+                                            });
                                           }}
                                           title="Open interactive chart"
                                           className="font-mono font-bold text-zinc-900 dark:text-zinc-100 hover:text-teal-600 dark:hover:text-teal-400 inline-flex items-center gap-1 cursor-pointer"

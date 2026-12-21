@@ -8,14 +8,18 @@ import {
   ChevronDown,
   ChevronUp,
   ExternalLink,
-  PanelBottomClose,
-  PanelBottomOpen,
   Search,
   X,
 } from 'lucide-react';
 import { RootData } from '@/types/data';
 import { NseChartDataFeed } from '@/lib/nseChartFeed';
 import { ResearchDeck, loadFundamentals, type FundamentalsPayload } from '@/components/ResearchDeck';
+
+interface SectionOption {
+  id: string;
+  label: string;
+  symbols: string[];
+}
 
 interface StockChartPanelProps {
   symbol: string | null;
@@ -44,9 +48,15 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
   const [railSearch, setRailSearch] = useState('');
   const [showResearch, setShowResearch] = useState(true);
   const [fundData, setFundData] = useState<FundamentalsPayload | null>(null);
+  const [selectedSectionId, setSelectedSectionId] = useState<string>('__context');
 
-  // Lookup maps from RootData for fast Watchlist Rail & Tech Strip metrics
-  const { rsMap, nearMap, allUniverseSymbols } = useMemo(() => {
+  // Reset to clicked context whenever caller passes a new listTitle/listSymbols
+  useEffect(() => {
+    setSelectedSectionId(listSymbols && listSymbols.length > 0 ? '__context' : 'all');
+  }, [listTitle, listSymbols]);
+
+  // Lookup maps + all available sections for the Left Watchlist Rail switcher
+  const { rsMap, nearMap, allUniverseSymbols, sections } = useMemo(() => {
     const rMap = new Map<string, number>();
     const nMap = new Map<string, { dist52: number; ind: string }>();
     const allSyms: string[] = [];
@@ -68,19 +78,94 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
         allSyms.push(sym);
       }
     });
-    // Sort default universe by RS descending so top leaders appear first
     allSyms.sort((a, b) => (rMap.get(b) ?? 0) - (rMap.get(a) ?? 0));
 
-    return { rsMap: rMap, nearMap: nMap, allUniverseSymbols: allSyms };
-  }, [data]);
+    const opts: SectionOption[] = [];
+    if (listSymbols && listSymbols.length > 0) {
+      opts.push({
+        id: '__context',
+        label: `${listTitle || 'Selected List'} (${listSymbols.length})`,
+        symbols: listSymbols,
+      });
+    }
+
+    opts.push({
+      id: 'all',
+      label: `All NSE Equities (${allSyms.length})`,
+      symbols: allSyms,
+    });
+
+    if (data?.volume_surge?.length) {
+      opts.push({
+        id: 'volume_surge',
+        label: `Volume Surge (${data.volume_surge.length})`,
+        symbols: data.volume_surge.map((x) => x.symbol),
+      });
+    }
+    if (data?.basing_leaders?.length) {
+      opts.push({
+        id: 'basing_leaders',
+        label: `Basing Leaders (${data.basing_leaders.length})`,
+        symbols: data.basing_leaders.map((x) => x.symbol),
+      });
+    }
+
+    const rs80 = allSyms.filter((s) => (rMap.get(s) ?? 0) >= 80);
+    if (rs80.length) {
+      opts.push({ id: 'rs_80', label: `RS ≥ 80 Leaders (${rs80.length})`, symbols: rs80 });
+    }
+
+    const near52 = (data?.near || []).filter((r) => r[2] >= -5).map((r) => r[0]);
+    if (near52.length) {
+      opts.push({ id: 'near_52w', label: `Within 5% of 52W High (${near52.length})`, symbols: near52 });
+    }
+
+    // Strong Themes
+    (data?.strong_themes || []).forEach((t) => {
+      const syms = t.stocks?.length ? t.stocks.map((s) => s.symbol) : t.leaders || [];
+      if (syms.length) {
+        opts.push({ id: `theme:${t.group}`, label: `Theme: ${t.group} (${syms.length})`, symbols: syms });
+      }
+    });
+
+    // Indices & Sectors
+    if (data?.sector_stocks) {
+      Object.entries(data.sector_stocks).forEach(([idxName, stList]) => {
+        if (stList?.length) {
+          opts.push({
+            id: `index:${idxName}`,
+            label: `Index: ${idxName} (${stList.length})`,
+            symbols: stList.map((s) => s.symbol),
+          });
+        }
+      });
+    }
+
+    // Clusters / Sub-industries
+    (data?.clusters || []).forEach((c) => {
+      if (c.all?.length) {
+        opts.push({
+          id: `cluster:${c.industry}`,
+          label: `Industry: ${c.industry} (${c.all.length})`,
+          symbols: c.all.map(([s]) => s),
+        });
+      }
+    });
+
+    return { rsMap: rMap, nearMap: nMap, allUniverseSymbols: allSyms, sections: opts };
+  }, [data, listTitle, listSymbols]);
+
+  const activeSection = useMemo(() => {
+    return sections.find((s) => s.id === selectedSectionId) || sections[0];
+  }, [sections, selectedSectionId]);
 
   const effectiveSymbols = useMemo(() => {
-    const base = listSymbols && listSymbols.length > 0 ? listSymbols : allUniverseSymbols;
-    if (symbol && !base.includes(symbol)) {
+    const base = activeSection?.symbols || allUniverseSymbols;
+    if (symbol && selectedSectionId === '__context' && !base.includes(symbol)) {
       return [symbol, ...base];
     }
     return base;
-  }, [listSymbols, allUniverseSymbols, symbol]);
+  }, [activeSection, allUniverseSymbols, symbol, selectedSectionId]);
 
   const filteredRailSymbols = useMemo(() => {
     const q = railSearch.trim().toUpperCase();
@@ -156,7 +241,7 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
     if (!symbol) return;
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA') {
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
         if (e.key === 'Escape') (e.target as HTMLElement).blur();
         return;
       }
@@ -188,6 +273,15 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
     onSelectSymbol(filteredRailSymbols[next]);
   };
 
+  const handleSectionChange = (newId: string) => {
+    setSelectedSectionId(newId);
+    setRailSearch('');
+    const nextOpt = sections.find((s) => s.id === newId);
+    if (nextOpt && nextOpt.symbols.length > 0 && !nextOpt.symbols.includes(symbol)) {
+      onSelectSymbol(nextOpt.symbols[0]);
+    }
+  };
+
   const rsRating = rsMap.get(symbol);
   const nearInfo = nearMap.get(symbol);
   const fItem = fundData?.symbols?.[symbol.toUpperCase()];
@@ -195,8 +289,8 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
   return (
     <div className="w-full h-[calc(100vh-4rem)] flex flex-col lg:flex-row bg-white dark:bg-zinc-950 overflow-hidden">
       {/* Left Watchlist Rail (~22% on desktop, zero horizontal scroll) */}
-      <aside className="hidden lg:flex lg:w-[22%] lg:min-w-[235px] lg:max-w-[300px] h-full flex-col border-r border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950 shrink-0">
-        {/* Rail Header */}
+      <aside className="hidden lg:flex lg:w-[22%] lg:min-w-[245px] lg:max-w-[310px] h-full flex-col border-r border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950 shrink-0">
+        {/* Rail Header + Section Switcher */}
         <div className="p-2.5 border-b border-zinc-200 dark:border-zinc-800 space-y-2">
           <div className="flex items-center justify-between gap-2">
             <button
@@ -208,10 +302,24 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Full View</span>
             </button>
-            <span className="text-[11px] font-mono font-bold text-teal-600 dark:text-teal-400 truncate">
-              {listTitle || 'NSE Equities'} ({filteredRailSymbols.length})
+            <span className="text-[10px] font-mono text-zinc-400">
+              {filteredRailSymbols.length} stocks
             </span>
           </div>
+
+          {/* Section / Scanner Switcher */}
+          <select
+            value={selectedSectionId}
+            onChange={(e) => handleSectionChange(e.target.value)}
+            aria-label="Select watchlist section"
+            className="w-full px-2 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-teal-700 dark:text-teal-300 focus:outline-none focus:ring-1 focus:ring-teal-500 cursor-pointer"
+          >
+            {sections.map((opt) => (
+              <option key={opt.id} value={opt.id}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
 
           <div className="relative">
             <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
@@ -314,7 +422,6 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            {/* Step Prev / Next */}
             {filteredRailSymbols.length > 1 && (
               <div className="inline-flex items-center gap-0.5 mr-1 text-[11px] font-mono text-zinc-500">
                 <span className="hidden sm:inline mr-1">
@@ -338,20 +445,6 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
                 </button>
               </div>
             )}
-
-            <button
-              type="button"
-              onClick={() => setShowResearch((v) => !v)}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:text-teal-500 transition-colors cursor-pointer"
-              title={showResearch ? 'Hide Research Deck (Max Chart)' : 'Show Research Deck'}
-            >
-              {showResearch ? (
-                <PanelBottomClose className="w-3.5 h-3.5" />
-              ) : (
-                <PanelBottomOpen className="w-3.5 h-3.5" />
-              )}
-              <span className="hidden sm:inline">{showResearch ? 'Hide Stats' : 'Show Stats'}</span>
-            </button>
 
             <a
               href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(symbol)}`}
@@ -389,67 +482,79 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
           </div>
         </div>
 
-        {/* OpenAlgo Charts Widget Container */}
+        {/* OpenAlgo Charts Widget Container (auto-expands when Fundamentals minimized) */}
         <div ref={containerRef} className="flex-1 w-full min-h-[260px] relative overflow-hidden" />
 
-        {/* Compact Technical + Valuation Strip */}
-        <div className="px-3 py-1 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/90 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[11px] font-mono shrink-0">
-          {rsRating != null && (
-            <span>
-              <span className="text-zinc-400">RS </span>
-              <strong className={rsRating >= 80 ? 'text-teal-600 dark:text-teal-400' : 'text-zinc-700 dark:text-zinc-200'}>
-                {rsRating}
-              </strong>
-            </span>
-          )}
-          {nearInfo && (
-            <span>
-              <span className="text-zinc-400">Off 52W High </span>
-              <strong className="text-zinc-700 dark:text-zinc-200">{nearInfo.dist52.toFixed(1)}%</strong>
-            </span>
-          )}
-          {fItem?.ratios?.mktCap && (
-            <span>
-              <span className="text-zinc-400">MCap </span>
-              <strong className="text-zinc-700 dark:text-zinc-200">{fItem.ratios.mktCap}</strong>
-            </span>
-          )}
-          {fItem?.ratios?.pe && (
-            <span>
-              <span className="text-zinc-400">P/E </span>
-              <strong className="text-zinc-700 dark:text-zinc-200">{fItem.ratios.pe}</strong>
-            </span>
-          )}
-          {fItem?.ratios?.roe && (
-            <span>
-              <span className="text-zinc-400">ROE </span>
-              <strong className="text-zinc-700 dark:text-zinc-200">{fItem.ratios.roe}</strong>
-            </span>
-          )}
-          {fItem?.ratios?.roce && (
-            <span>
-              <span className="text-zinc-400">ROCE </span>
-              <strong className="text-zinc-700 dark:text-zinc-200">{fItem.ratios.roce}</strong>
-            </span>
-          )}
-          {fItem?.quarters?.salesYoY != null && (
-            <span>
-              <span className="text-zinc-400">Sales YoY </span>
-              <strong className={fItem.quarters.salesYoY >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}>
-                {fItem.quarters.salesYoY >= 0 ? '+' : ''}
-                {fItem.quarters.salesYoY.toFixed(1)}%
-              </strong>
-            </span>
-          )}
-          {fItem?.quarters?.profitYoY != null && (
-            <span>
-              <span className="text-zinc-400">Profit YoY </span>
-              <strong className={fItem.quarters.profitYoY >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}>
-                {fItem.quarters.profitYoY >= 0 ? '+' : ''}
-                {fItem.quarters.profitYoY.toFixed(1)}%
-              </strong>
-            </span>
-          )}
+        {/* Compact Technical + Valuation Strip with Minimize/Expand Fundamentals Control */}
+        <div className="px-3 py-1.5 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/90 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono shrink-0">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5">
+            {rsRating != null && (
+              <span>
+                <span className="text-zinc-400">RS </span>
+                <strong className={rsRating >= 80 ? 'text-teal-600 dark:text-teal-400' : 'text-zinc-700 dark:text-zinc-200'}>
+                  {rsRating}
+                </strong>
+              </span>
+            )}
+            {nearInfo && (
+              <span>
+                <span className="text-zinc-400">Off 52W High </span>
+                <strong className="text-zinc-700 dark:text-zinc-200">{nearInfo.dist52.toFixed(1)}%</strong>
+              </span>
+            )}
+            {fItem?.ratios?.mktCap && (
+              <span>
+                <span className="text-zinc-400">MCap </span>
+                <strong className="text-zinc-700 dark:text-zinc-200">{fItem.ratios.mktCap}</strong>
+              </span>
+            )}
+            {fItem?.ratios?.pe && (
+              <span>
+                <span className="text-zinc-400">P/E </span>
+                <strong className="text-zinc-700 dark:text-zinc-200">{fItem.ratios.pe}</strong>
+              </span>
+            )}
+            {fItem?.ratios?.roe && (
+              <span>
+                <span className="text-zinc-400">ROE </span>
+                <strong className="text-zinc-700 dark:text-zinc-200">{fItem.ratios.roe}</strong>
+              </span>
+            )}
+            {fItem?.ratios?.roce && (
+              <span>
+                <span className="text-zinc-400">ROCE </span>
+                <strong className="text-zinc-700 dark:text-zinc-200">{fItem.ratios.roce}</strong>
+              </span>
+            )}
+            {fItem?.quarters?.salesYoY != null && (
+              <span>
+                <span className="text-zinc-400">Sales YoY </span>
+                <strong className={fItem.quarters.salesYoY >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}>
+                  {fItem.quarters.salesYoY >= 0 ? '+' : ''}
+                  {fItem.quarters.salesYoY.toFixed(1)}%
+                </strong>
+              </span>
+            )}
+            {fItem?.quarters?.profitYoY != null && (
+              <span>
+                <span className="text-zinc-400">Profit YoY </span>
+                <strong className={fItem.quarters.profitYoY >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}>
+                  {fItem.quarters.profitYoY >= 0 ? '+' : ''}
+                  {fItem.quarters.profitYoY.toFixed(1)}%
+                </strong>
+              </span>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowResearch((v) => !v)}
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-sans text-[11px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-400 hover:bg-teal-500/20 transition-colors cursor-pointer shrink-0"
+            title={showResearch ? 'Minimize Fundamentals so Chart expands' : 'Expand Fundamentals & Quarterly Results'}
+          >
+            <span>{showResearch ? 'Minimize Fundamentals' : 'Expand Fundamentals'}</span>
+            {showResearch ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
+          </button>
         </div>
 
         {/* Bottom 3-Column Research Deck */}

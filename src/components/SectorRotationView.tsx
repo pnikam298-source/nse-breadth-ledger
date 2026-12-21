@@ -303,7 +303,7 @@ export const SectorRotationView: React.FC<SectorRotationViewProps> = ({ sectors 
                     <button
                       key={sym}
                       type="button"
-                      onClick={() => openStockChart(sym)}
+                      onClick={() => openStockChart(sym, { title: `Sector: ${sector.industry}`, symbols: sector.leaders })}
                       title={`View ${sym} chart`}
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 transition-colors cursor-pointer"
                     >

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ExternalLink, FileText, TrendingUp, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { ExternalLink, FileText, TrendingUp, CheckCircle2, AlertTriangle, Info } from 'lucide-react';
 
 export interface StockDocLink {
   title: string;
@@ -10,6 +10,8 @@ export interface StockFundamental {
   name: string;
   mode: 'consolidated' | 'standalone';
   updatedAt: string;
+  about?: string;
+  keyPoints?: string[];
   ratios: {
     mktCap?: string;
     pe?: string;
@@ -86,11 +88,28 @@ const MiniBarChart: React.FC<MiniBarChartProps> = ({
   prefix = '',
   suffix = '',
 }) => {
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    setActiveIdx(null);
+  }, [periods.join(','), values.join(',')]);
+
   const nums = values.map(parseNum);
   const maxAbs = Math.max(1, ...nums.map((n) => Math.abs(n)));
   const latestIdx = values.length - 1;
-  const latestPeriod = periods[latestIdx] || '';
-  const latestVal = values[latestIdx] || '—';
+  const displayIdx = activeIdx !== null && activeIdx < values.length ? activeIdx : latestIdx;
+  const displayPeriod = periods[displayIdx] || '';
+  const displayVal = values[displayIdx] || '—';
+
+  // Compute YoY% for whichever bar is selected (when i >= 4)
+  let displayYoY: number | null | undefined = displayIdx === latestIdx ? yoy : null;
+  if (displayIdx !== latestIdx && displayIdx >= 4) {
+    const cur = nums[displayIdx];
+    const prev = nums[displayIdx - 4];
+    if (prev !== 0 && !(prev < 0 && cur > 0)) {
+      displayYoY = Math.round(((cur - prev) / Math.abs(prev)) * 1000) / 10;
+    }
+  }
 
   return (
     <div className="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200/70 dark:border-zinc-800/80 flex flex-col justify-between">
@@ -99,26 +118,26 @@ const MiniBarChart: React.FC<MiniBarChartProps> = ({
           {title}
         </div>
         <div className="text-right leading-tight">
-          <div className="text-[10px] font-mono font-bold text-zinc-900 dark:text-zinc-100">
-            {latestPeriod ? `${latestPeriod}: ` : ''}
+          <div className="text-[10px] font-mono font-bold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+            {displayPeriod ? `${displayPeriod}: ` : ''}
             {prefix}
-            {latestVal}
+            {displayVal}
             {suffix}
           </div>
-          {yoy != null && (
+          {displayYoY != null && (
             <div
               className={`text-[9px] font-mono font-bold ${
-                yoy >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'
+                displayYoY >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'
               }`}
             >
-              {yoy >= 0 ? '+' : ''}
-              {yoy.toFixed(1)}% YoY
+              {displayYoY >= 0 ? '+' : ''}
+              {displayYoY.toFixed(1)}% YoY
             </div>
           )}
         </div>
       </div>
 
-      {/* Bars */}
+      {/* Interactive Bars (click or hover to inspect exact quarter value) */}
       <div className="h-11 flex items-end gap-1 pt-1">
         {nums.map((n, i) => {
           const pct = Math.max(8, Math.round((Math.abs(n) / maxAbs) * 100));
@@ -130,26 +149,33 @@ const MiniBarChart: React.FC<MiniBarChartProps> = ({
               : isGrowing
               ? 'bg-emerald-500/85'
               : 'bg-amber-500/75';
+          const isSelected = i === displayIdx;
           return (
-            <div
+            <button
               key={i}
+              type="button"
+              onClick={() => setActiveIdx(i)}
+              onMouseEnter={() => setActiveIdx(i)}
               title={`${periods[i] || ''}: ${prefix}${values[i] || '—'}${suffix}`}
-              className="flex-1 h-full flex items-end"
+              className="flex-1 h-full flex items-end cursor-pointer focus:outline-none group"
             >
               <div
                 style={{ height: `${pct}%` }}
                 className={`w-full rounded-t-[2px] transition-all ${colorCls} ${
-                  i === latestIdx ? 'ring-1 ring-teal-400/70' : 'opacity-85'
+                  isSelected
+                    ? 'ring-2 ring-teal-400 opacity-100'
+                    : 'opacity-70 group-hover:opacity-100'
                 }`}
               />
-            </div>
+            </button>
           );
         })}
       </div>
 
       <div className="flex justify-between text-[8px] font-mono text-zinc-400 mt-0.5">
         <span>{periods[0] || ''}</span>
-        <span>{latestPeriod}</span>
+        <span className="text-[8px] text-zinc-400/80">click bar</span>
+        <span>{periods[latestIdx] || ''}</span>
       </div>
     </div>
   );
@@ -194,17 +220,17 @@ export const ResearchDeck: React.FC<ResearchDeckProps> = ({ symbol }) => {
     );
   }
 
-  const { quarters, shareholding, pros = [], cons = [], docs = [], ratios } = item;
+  const { quarters, shareholding, pros = [], cons = [], docs = [], ratios, about, keyPoints = [] } = item;
 
   return (
-    <div className="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shrink-0 max-h-[255px] overflow-y-auto">
+    <div className="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shrink-0 max-h-[265px] overflow-y-auto">
       <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-zinc-200 dark:divide-zinc-800">
-        {/* Col 1: About, Ratios & Pros/Cons (4 cols) */}
+        {/* Col 1: About, Key Points, Shareholding & Pros/Cons (4 cols) */}
         <div className="lg:col-span-4 p-3 space-y-2 text-[11px]">
           <div className="flex items-center justify-between gap-2">
             <span className="font-semibold text-zinc-800 dark:text-zinc-100 flex items-center gap-1.5 truncate">
               <TrendingUp className="w-3.5 h-3.5 text-teal-500 shrink-0" />
-              <span className="truncate">{item.name}</span>
+              <span className="truncate">About · {item.name}</span>
             </span>
             <a
               href={screenerUrl}
@@ -215,6 +241,23 @@ export const ResearchDeck: React.FC<ResearchDeckProps> = ({ symbol }) => {
               Screener <ExternalLink className="w-2.5 h-2.5" />
             </a>
           </div>
+
+          {about && (
+            <p className="text-[10.5px] text-zinc-600 dark:text-zinc-300 leading-relaxed">
+              {about}
+            </p>
+          )}
+
+          {keyPoints.length > 0 && (
+            <div className="space-y-1">
+              {keyPoints.slice(0, 2).map((kp, idx) => (
+                <div key={`kp-${idx}`} className="flex items-start gap-1.5 text-[10px] text-zinc-600 dark:text-zinc-400 leading-snug">
+                  <Info className="w-3 h-3 text-teal-500 shrink-0 mt-0.5" />
+                  <span>{kp}</span>
+                </div>
+              ))}
+            </div>
+          )}
 
           {/* Shareholding Strip */}
           {shareholding && (
@@ -228,26 +271,25 @@ export const ResearchDeck: React.FC<ResearchDeckProps> = ({ symbol }) => {
           )}
 
           {/* Pros & Cons */}
-          <div className="space-y-1">
-            {pros.slice(0, 2).map((p, idx) => (
-              <div key={`p-${idx}`} className="flex items-start gap-1.5 text-[10px] text-emerald-700 dark:text-emerald-400 leading-snug">
-                <CheckCircle2 className="w-3 h-3 shrink-0 mt-0.5" />
-                <span>{p}</span>
-              </div>
-            ))}
-            {cons.slice(0, 2).map((c, idx) => (
-              <div key={`c-${idx}`} className="flex items-start gap-1.5 text-[10px] text-amber-700 dark:text-amber-400 leading-snug">
-                <AlertTriangle className="w-3 h-3 shrink-0 mt-0.5" />
-                <span>{c}</span>
-              </div>
-            ))}
-            {pros.length === 0 && cons.length === 0 && (
-              <div className="text-[10px] text-zinc-400">No Screener highlights listed.</div>
-            )}
-          </div>
+          {(pros.length > 0 || cons.length > 0) && (
+            <div className="space-y-1 pt-0.5">
+              {pros.slice(0, 2).map((p, idx) => (
+                <div key={`p-${idx}`} className="flex items-start gap-1.5 text-[10px] text-emerald-700 dark:text-emerald-400 leading-snug">
+                  <CheckCircle2 className="w-3 h-3 shrink-0 mt-0.5" />
+                  <span>{p}</span>
+                </div>
+              ))}
+              {cons.slice(0, 2).map((c, idx) => (
+                <div key={`c-${idx}`} className="flex items-start gap-1.5 text-[10px] text-amber-700 dark:text-amber-400 leading-snug">
+                  <AlertTriangle className="w-3 h-3 shrink-0 mt-0.5" />
+                  <span>{c}</span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
-        {/* Col 2: Results at a glance - 4 Mini Bar Charts (5 cols) */}
+        {/* Col 2: Results at a glance - 4 Interactive Mini Bar Charts (5 cols) */}
         <div className="lg:col-span-5 p-3">
           <div className="flex items-center justify-between mb-1.5">
             <span className="text-[11px] font-semibold text-zinc-700 dark:text-zinc-200">

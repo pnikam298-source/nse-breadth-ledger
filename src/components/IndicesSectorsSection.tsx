@@ -471,7 +471,10 @@ export const IndicesSectorsSection: React.FC<IndicesSectorsSectionProps> = ({
                                           type="button"
                                           onClick={(e) => {
                                             e.stopPropagation();
-                                            openStockChart(st.symbol);
+                                            openStockChart(st.symbol, {
+                                              title: `Index: ${item.name}`,
+                                              symbols: sortedStocks.map((s) => s.symbol),
+                                            });
                                           }}
                                           title="Open interactive chart"
                                           className="font-mono font-bold text-zinc-900 dark:text-zinc-100 hover:text-teal-600 dark:hover:text-teal-400 inline-flex items-center gap-1 cursor-pointer"

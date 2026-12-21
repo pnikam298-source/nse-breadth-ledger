@@ -177,7 +177,7 @@ export const ClustersView: React.FC<ClustersViewProps> = ({ data }) => {
                     <button
                       key={sym}
                       type="button"
-                      onClick={() => openStockChart(sym)}
+                      onClick={() => openStockChart(sym, { title: `Industry: ${c.industry}`, symbols: c.all.map(([s]) => s) })}
                       title={`View ${sym} chart`}
                       className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400 font-medium hover:underline text-xs cursor-pointer"
                     >
@@ -207,7 +207,7 @@ export const ClustersView: React.FC<ClustersViewProps> = ({ data }) => {
                         <button
                           key={sym}
                           type="button"
-                          onClick={() => openStockChart(sym)}
+                          onClick={() => openStockChart(sym, { title: `Industry: ${c.industry}`, symbols: c.all.map(([s]) => s) })}
                           title={`${sym}: ${lvlLabels[lvl]} · Open Chart`}
                           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono transition-transform hover:scale-105 cursor-pointer ${lvlClasses}`}
                         >

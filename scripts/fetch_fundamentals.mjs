@@ -58,6 +58,44 @@ function findRow(rows, prefix) {
   );
 }
 
+function stripTags(html) {
+  return cleanText(
+    String(html || '')
+      .replace(/<sup[^>]*>[\s\S]*?<\/sup>/gi, '')
+      .replace(/<br\s*\/?>/gi, ' · ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&nbsp;/g, ' ')
+  );
+}
+
+function extractAboutAndKeyPoints(html) {
+  let about = '';
+  const aboutMatch = html.match(/<div[^>]*class="[^"]*\babout\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
+  if (aboutMatch) {
+    about = stripTags(aboutMatch[1]).slice(0, 420);
+  }
+
+  const keyPoints = [];
+  const commMatch = html.match(/<div[^>]*class="[^"]*\bcommentary\b[^"]*"[^>]*>([\s\S]*?)<div class="show-more-button"/i)
+    || html.match(/<div[^>]*class="[^"]*\bcommentary\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
+  if (commMatch) {
+    const pMatches = commMatch[1].matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi);
+    for (const pm of pMatches) {
+      const txt = stripTags(pm[1]);
+      if (txt && txt.length > 12) {
+        keyPoints.push(txt.slice(0, 220));
+        if (keyPoints.length >= 4) break;
+      }
+    }
+  }
+  return { about, keyPoints };
+}
+
 function extractCompany(data) {
   const ratioMap = {};
   for (const r of data.topRatios || []) {
@@ -263,7 +301,7 @@ async function main() {
       : explicitSymbols.filter((s) => !existing.symbols[s] || existing.symbols[s].updatedAt !== todayStr);
   } else if (refreshCached) {
     const stale = Object.keys(existing.symbols).filter(
-      (s) => !existing.symbols[s]?.quarters?.opProfit || !existing.symbols[s]?.docs
+      (s) => !existing.symbols[s]?.quarters?.opProfit || !existing.symbols[s]?.docs || existing.symbols[s]?.about === undefined
     );
     toFetch = stale.slice(0, limit);
   } else {
@@ -334,6 +372,15 @@ async function main() {
         }
       }
       if (parsed.name) {
+        try {
+          const rawRes = await client.getCompanyRaw(sym, parsed.mode);
+          const { about, keyPoints } = extractAboutAndKeyPoints(rawRes.data?.html || '');
+          parsed.about = about;
+          parsed.keyPoints = keyPoints;
+        } catch {
+          parsed.about = '';
+          parsed.keyPoints = [];
+        }
         existing.symbols[sym] = parsed;
         okCount++;
         console.log(`[${okCount + failCount}/${toFetch.length}] ${sym}: ${parsed.name} (${parsed.quarters.periods.length}Q)`);
