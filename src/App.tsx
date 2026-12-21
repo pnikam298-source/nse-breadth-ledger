@@ -12,7 +12,7 @@ import { ClustersView } from '@/components/ClustersView';
 import { LogView } from '@/components/LogView';
 import { PositionSizerView } from '@/components/PositionSizerView';
 import { StockChartPanel } from '@/components/StockChartPanel';
-import { openStockChart } from '@/lib/chartEvents';
+import { openStockChart, type ChartListContext, type OpenChartDetail } from '@/lib/chartEvents';
 import { ExpandableTabs } from '@/components/ui/expandable-tabs';
 import {
   LayoutDashboard,
@@ -38,11 +38,20 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<number>(0);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [chartSymbol, setChartSymbol] = useState<string | null>(null);
+  const [chartContext, setChartContext] = useState<ChartListContext | undefined>(undefined);
 
   useEffect(() => {
     const handler = (e: Event) => {
-      const sym = (e as CustomEvent<string>).detail;
-      if (sym) setChartSymbol(sym);
+      const detail = (e as CustomEvent<OpenChartDetail | string>).detail;
+      if (typeof detail === 'string') {
+        setChartSymbol(detail);
+        setChartContext(undefined);
+      } else if (detail?.symbol) {
+        setChartSymbol(detail.symbol);
+        if (detail.context) {
+          setChartContext(detail.context);
+        }
+      }
     };
     window.addEventListener('open-stock-chart', handler);
     return () => window.removeEventListener('open-stock-chart', handler);
@@ -188,9 +197,19 @@ export default function App() {
         </div>
       )}
 
-      <div className={chartSymbol ? 'flex flex-col lg:flex-row lg:h-[calc(100vh-4rem)] lg:overflow-hidden' : ''}>
-        <div className={chartSymbol ? 'w-full lg:w-[30%] lg:h-full lg:overflow-y-auto' : 'w-full'}>
-          <main className={chartSymbol ? 'w-full px-3 sm:px-4 py-4 space-y-4' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6'}>
+      {chartSymbol ? (
+        <StockChartPanel
+          symbol={chartSymbol}
+          theme={theme}
+          data={data}
+          listTitle={chartContext?.title}
+          listSymbols={chartContext?.symbols}
+          onSelectSymbol={(sym) => setChartSymbol(sym)}
+          onClose={() => setChartSymbol(null)}
+        />
+      ) : (
+        <>
+          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         {/* Navigation Tabs Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-2">
           <ExpandableTabs
@@ -267,16 +286,8 @@ export default function App() {
           <footer className="mt-16 border-t border-zinc-200 dark:border-zinc-800/80 py-8 text-center text-xs text-zinc-400 font-mono">
             <p>NSE Breadth Ledger · Pure Bhavcopy EOD Pipeline · 100% Unadjusted &amp; Split-Adjusted Equities</p>
           </footer>
-        </div>
-
-        {/* Interactive OpenAlgo Charts Side Panel (70% width on desktop) */}
-        <StockChartPanel
-          symbol={chartSymbol}
-          theme={theme}
-          allSymbols={data?.near ? data.near.map((n) => n[0]) : []}
-          onClose={() => setChartSymbol(null)}
-        />
-      </div>
+        </>
+      )}
     </div>
   );
 }

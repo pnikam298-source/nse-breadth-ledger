@@ -271,7 +271,7 @@ export const HighsView: React.FC<HighsViewProps> = ({ data }) => {
                 <button
                   key={sym}
                   type="button"
-                  onClick={() => openStockChart(sym)}
+                  onClick={() => openStockChart(sym, { title: 'Fresh Highs', symbols: filteredStocks.map((f) => f[0]) })}
                   title={`${sym}: ${tag} (${ind}) · Open Chart`}
                   className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700/80 border border-zinc-200/80 dark:border-zinc-700/60 text-xs font-medium text-zinc-800 dark:text-zinc-200 transition-all hover:scale-105 shadow-xs cursor-pointer"
                 >

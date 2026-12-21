@@ -359,7 +359,7 @@ export const VolumeSurgeView: React.FC<VolumeSurgeViewProps> = ({ items = [] }) 
                     <td className="py-3 px-4 font-mono font-bold text-zinc-900 dark:text-white">
                       <button
                         type="button"
-                        onClick={() => openStockChart(item.symbol)}
+                        onClick={() => openStockChart(item.symbol, { title: 'Volume Surge', symbols: filtered.map((f) => f.symbol) })}
                         title="Open interactive chart"
                         className="inline-flex items-center gap-1 hover:text-teal-600 dark:hover:text-teal-400 cursor-pointer"
                       >
@@ -398,7 +398,7 @@ export const VolumeSurgeView: React.FC<VolumeSurgeViewProps> = ({ items = [] }) 
                       <div className="inline-flex items-center gap-2">
                         <button
                           type="button"
-                          onClick={() => openStockChart(item.symbol)}
+                          onClick={() => openStockChart(item.symbol, { title: 'Volume Surge', symbols: filtered.map((f) => f.symbol) })}
                           className="inline-flex items-center text-teal-500 hover:text-teal-400 cursor-pointer"
                           title="Open interactive chart"
                         >
@@ -435,7 +435,7 @@ export const VolumeSurgeView: React.FC<VolumeSurgeViewProps> = ({ items = [] }) 
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        onClick={() => openStockChart(item.symbol)}
+                        onClick={() => openStockChart(item.symbol, { title: 'Volume Surge', symbols: filtered.map((f) => f.symbol) })}
                         title="Open interactive chart"
                         className="font-mono font-bold text-base text-zinc-900 dark:text-white hover:text-teal-600 dark:hover:text-teal-400 inline-flex items-center gap-1 cursor-pointer"
                       >

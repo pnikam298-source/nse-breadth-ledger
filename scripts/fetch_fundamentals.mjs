@@ -72,10 +72,11 @@ function extractCompany(data) {
   }
 
   const allHeaders = (data.quarters?.headers || []).slice(1).map(cleanText).filter(Boolean);
-  const last6 = allHeaders.slice(-6);
+  const last10 = allHeaders.slice(-10);
   const qRows = data.quarters?.rows || [];
 
   const salesRow = findRow(qRows, 'sales');
+  const opProfitRow = findRow(qRows, 'operating profit');
   const opmRow = findRow(qRows, 'opm');
   const netProfitRow = findRow(qRows, 'net profit');
   const epsRow = findRow(qRows, 'eps');
@@ -83,6 +84,7 @@ function extractCompany(data) {
   const pickSeries = (row, hdrs) => hdrs.map((h) => (row ? cleanText(row[h]) : ''));
 
   const salesAll = pickSeries(salesRow, allHeaders);
+  const opProfitAll = pickSeries(opProfitRow, allHeaders);
   const profitAll = pickSeries(netProfitRow, allHeaders);
   const epsAll = pickSeries(epsRow, allHeaders);
 
@@ -104,22 +106,38 @@ function extractCompany(data) {
       }
     : undefined;
 
+  const rawDocs = (data.documents || [])
+    .map((d) => ({
+      title: cleanText(d.title).slice(0, 140),
+      url: d.url,
+    }))
+    .filter((d) => d.title && d.url && d.title.toLowerCase() !== 'all');
+
+  const priorityDocs = rawDocs.filter((d) => /concall|transcript|ppt|presentation|notes|annual report/i.test(d.title));
+  const otherDocs = rawDocs.filter((d) => !/concall|transcript|ppt|presentation|notes|annual report/i.test(d.title));
+  const docs = [...priorityDocs.slice(0, 5), ...otherDocs.slice(0, 4)].slice(0, 7);
+
   return {
     name: cleanText(data.name).replace(/\s+share price$/i, ''),
     mode: data.mode,
     updatedAt: new Date().toISOString().slice(0, 10),
     ratios: ratioMap,
     quarters: {
-      periods: last6,
-      sales: pickSeries(salesRow, last6),
-      opm: pickSeries(opmRow, last6),
-      netProfit: pickSeries(netProfitRow, last6),
-      eps: pickSeries(epsRow, last6),
+      periods: last10,
+      sales: pickSeries(salesRow, last10),
+      opProfit: pickSeries(opProfitRow, last10),
+      opm: pickSeries(opmRow, last10),
+      netProfit: pickSeries(netProfitRow, last10),
+      eps: pickSeries(epsRow, last10),
       salesYoY: calcYoY(salesAll, allHeaders),
+      opProfitYoY: calcYoY(opProfitAll, allHeaders),
       profitYoY: calcYoY(profitAll, allHeaders),
       epsYoY: calcYoY(epsAll, allHeaders),
     },
     shareholding,
+    pros: (data.analysis?.pros || []).map(cleanText).filter(Boolean).slice(0, 4),
+    cons: (data.analysis?.cons || []).map(cleanText).filter(Boolean).slice(0, 4),
+    docs,
   };
 }
 

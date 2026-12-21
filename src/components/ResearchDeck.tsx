@@ -1,0 +1,349 @@
+import React, { useEffect, useState } from 'react';
+import { ExternalLink, FileText, TrendingUp, CheckCircle2, AlertTriangle } from 'lucide-react';
+
+export interface StockDocLink {
+  title: string;
+  url: string;
+}
+
+export interface StockFundamental {
+  name: string;
+  mode: 'consolidated' | 'standalone';
+  updatedAt: string;
+  ratios: {
+    mktCap?: string;
+    pe?: string;
+    roce?: string;
+    roe?: string;
+    bookValue?: string;
+    divYield?: string;
+  };
+  quarters: {
+    periods: string[];
+    sales: string[];
+    opProfit?: string[];
+    opm: string[];
+    netProfit: string[];
+    eps: string[];
+    salesYoY?: number | null;
+    opProfitYoY?: number | null;
+    profitYoY?: number | null;
+    epsYoY?: number | null;
+  };
+  shareholding?: {
+    period: string;
+    promoters?: string;
+    fii?: string;
+    dii?: string;
+    public?: string;
+  };
+  pros?: string[];
+  cons?: string[];
+  docs?: StockDocLink[];
+}
+
+export interface FundamentalsPayload {
+  updatedAt: string;
+  symbols: Record<string, StockFundamental>;
+}
+
+let cachedPayload: FundamentalsPayload | null = null;
+let inflightPromise: Promise<FundamentalsPayload | null> | null = null;
+
+export async function loadFundamentals(): Promise<FundamentalsPayload | null> {
+  if (cachedPayload) return cachedPayload;
+  if (inflightPromise) return inflightPromise;
+  inflightPromise = fetch('./data/fundamentals.json')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (d && d.symbols) cachedPayload = d as FundamentalsPayload;
+      return cachedPayload;
+    })
+    .catch(() => null);
+  return inflightPromise;
+}
+
+function parseNum(val?: string): number {
+  if (!val) return 0;
+  const n = Number(val.replace(/,/g, '').replace(/%/g, '').trim());
+  return Number.isFinite(n) ? n : 0;
+}
+
+interface MiniBarChartProps {
+  title: string;
+  periods: string[];
+  values: string[];
+  yoy?: number | null;
+  prefix?: string;
+  suffix?: string;
+}
+
+const MiniBarChart: React.FC<MiniBarChartProps> = ({
+  title,
+  periods,
+  values,
+  yoy,
+  prefix = '',
+  suffix = '',
+}) => {
+  const nums = values.map(parseNum);
+  const maxAbs = Math.max(1, ...nums.map((n) => Math.abs(n)));
+  const latestIdx = values.length - 1;
+  const latestPeriod = periods[latestIdx] || '';
+  const latestVal = values[latestIdx] || '—';
+
+  return (
+    <div className="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200/70 dark:border-zinc-800/80 flex flex-col justify-between">
+      <div className="flex items-start justify-between gap-1 mb-1.5">
+        <div className="text-[10px] font-semibold text-zinc-600 dark:text-zinc-300 leading-tight">
+          {title}
+        </div>
+        <div className="text-right leading-tight">
+          <div className="text-[10px] font-mono font-bold text-zinc-900 dark:text-zinc-100">
+            {latestPeriod ? `${latestPeriod}: ` : ''}
+            {prefix}
+            {latestVal}
+            {suffix}
+          </div>
+          {yoy != null && (
+            <div
+              className={`text-[9px] font-mono font-bold ${
+                yoy >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'
+              }`}
+            >
+              {yoy >= 0 ? '+' : ''}
+              {yoy.toFixed(1)}% YoY
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Bars */}
+      <div className="h-11 flex items-end gap-1 pt-1">
+        {nums.map((n, i) => {
+          const pct = Math.max(8, Math.round((Math.abs(n) / maxAbs) * 100));
+          const prevYear = i >= 4 ? nums[i - 4] : null;
+          const isGrowing = n >= 0 && (prevYear === null || n >= prevYear);
+          const colorCls =
+            n < 0
+              ? 'bg-rose-500/85'
+              : isGrowing
+              ? 'bg-emerald-500/85'
+              : 'bg-amber-500/75';
+          return (
+            <div
+              key={i}
+              title={`${periods[i] || ''}: ${prefix}${values[i] || '—'}${suffix}`}
+              className="flex-1 h-full flex items-end"
+            >
+              <div
+                style={{ height: `${pct}%` }}
+                className={`w-full rounded-t-[2px] transition-all ${colorCls} ${
+                  i === latestIdx ? 'ring-1 ring-teal-400/70' : 'opacity-85'
+                }`}
+              />
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="flex justify-between text-[8px] font-mono text-zinc-400 mt-0.5">
+        <span>{periods[0] || ''}</span>
+        <span>{latestPeriod}</span>
+      </div>
+    </div>
+  );
+};
+
+interface ResearchDeckProps {
+  symbol: string;
+}
+
+export const ResearchDeck: React.FC<ResearchDeckProps> = ({ symbol }) => {
+  const [payload, setPayload] = useState<FundamentalsPayload | null>(cachedPayload);
+
+  useEffect(() => {
+    let alive = true;
+    loadFundamentals().then((res) => {
+      if (alive && res) setPayload(res);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const item = payload?.symbols?.[symbol.toUpperCase()];
+  const screenerUrl = `https://www.screener.in/company/${encodeURIComponent(symbol)}/consolidated/`;
+
+  if (!item) {
+    return (
+      <div className="px-4 py-3 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/90 flex items-center justify-between text-xs text-zinc-500 shrink-0">
+        <span>
+          Fundamentals &amp; quarterly charts for <strong className="font-mono text-zinc-700 dark:text-zinc-200">{symbol}</strong> will populate in the next daily refresh.
+        </span>
+        <a
+          href={screenerUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-teal-600 dark:text-teal-400 hover:underline font-semibold"
+        >
+          <span>Open on Screener.in</span>
+          <ExternalLink className="w-3.5 h-3.5" />
+        </a>
+      </div>
+    );
+  }
+
+  const { quarters, shareholding, pros = [], cons = [], docs = [], ratios } = item;
+
+  return (
+    <div className="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shrink-0 max-h-[255px] overflow-y-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-zinc-200 dark:divide-zinc-800">
+        {/* Col 1: About, Ratios & Pros/Cons (4 cols) */}
+        <div className="lg:col-span-4 p-3 space-y-2 text-[11px]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-semibold text-zinc-800 dark:text-zinc-100 flex items-center gap-1.5 truncate">
+              <TrendingUp className="w-3.5 h-3.5 text-teal-500 shrink-0" />
+              <span className="truncate">{item.name}</span>
+            </span>
+            <a
+              href={screenerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[10px] text-teal-600 dark:text-teal-400 hover:underline inline-flex items-center gap-0.5 shrink-0"
+            >
+              Screener <ExternalLink className="w-2.5 h-2.5" />
+            </a>
+          </div>
+
+          {/* Shareholding Strip */}
+          {shareholding && (
+            <div className="flex flex-wrap gap-x-2.5 gap-y-0.5 text-[10px] font-mono text-zinc-500 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-900/70 px-2 py-1 rounded">
+              <span className="font-sans font-semibold text-zinc-400">{shareholding.period}:</span>
+              {shareholding.promoters && <span>Prom <strong className="text-zinc-800 dark:text-zinc-200">{shareholding.promoters}</strong></span>}
+              {shareholding.fii && <span>FII <strong className="text-zinc-800 dark:text-zinc-200">{shareholding.fii}</strong></span>}
+              {shareholding.dii && <span>DII <strong className="text-zinc-800 dark:text-zinc-200">{shareholding.dii}</strong></span>}
+              {ratios.divYield && <span>Div <strong className="text-zinc-800 dark:text-zinc-200">{ratios.divYield}</strong></span>}
+            </div>
+          )}
+
+          {/* Pros & Cons */}
+          <div className="space-y-1">
+            {pros.slice(0, 2).map((p, idx) => (
+              <div key={`p-${idx}`} className="flex items-start gap-1.5 text-[10px] text-emerald-700 dark:text-emerald-400 leading-snug">
+                <CheckCircle2 className="w-3 h-3 shrink-0 mt-0.5" />
+                <span>{p}</span>
+              </div>
+            ))}
+            {cons.slice(0, 2).map((c, idx) => (
+              <div key={`c-${idx}`} className="flex items-start gap-1.5 text-[10px] text-amber-700 dark:text-amber-400 leading-snug">
+                <AlertTriangle className="w-3 h-3 shrink-0 mt-0.5" />
+                <span>{c}</span>
+              </div>
+            ))}
+            {pros.length === 0 && cons.length === 0 && (
+              <div className="text-[10px] text-zinc-400">No Screener highlights listed.</div>
+            )}
+          </div>
+        </div>
+
+        {/* Col 2: Results at a glance - 4 Mini Bar Charts (5 cols) */}
+        <div className="lg:col-span-5 p-3">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-[11px] font-semibold text-zinc-700 dark:text-zinc-200">
+              Results at a glance <span className="text-zinc-400 font-normal">· Quarterly ({quarters.periods.length}Q)</span>
+            </span>
+          </div>
+          {quarters.periods.length > 0 ? (
+            <div className="grid grid-cols-2 gap-2">
+              <MiniBarChart
+                title="Revenue"
+                periods={quarters.periods}
+                values={quarters.sales}
+                yoy={quarters.salesYoY}
+                prefix="₹"
+                suffix=" Cr"
+              />
+              <MiniBarChart
+                title="Operating Profit"
+                periods={quarters.periods}
+                values={quarters.opProfit || quarters.sales.map(() => '0')}
+                yoy={quarters.opProfitYoY}
+                prefix="₹"
+                suffix=" Cr"
+              />
+              <MiniBarChart
+                title="Net Profit"
+                periods={quarters.periods}
+                values={quarters.netProfit}
+                yoy={quarters.profitYoY}
+                prefix="₹"
+                suffix=" Cr"
+              />
+              <MiniBarChart
+                title="EPS"
+                periods={quarters.periods}
+                values={quarters.eps}
+                yoy={quarters.epsYoY}
+                prefix="₹"
+              />
+            </div>
+          ) : (
+            <div className="text-xs text-zinc-400 py-6 text-center">Quarterly data unavailable</div>
+          )}
+        </div>
+
+        {/* Col 3: Concalls & Filings (3 cols) */}
+        <div className="lg:col-span-3 p-3 space-y-1.5">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-semibold text-zinc-700 dark:text-zinc-200 flex items-center gap-1">
+              <FileText className="w-3.5 h-3.5 text-teal-500" />
+              Concalls &amp; Filings
+            </span>
+            <span className="text-[9px] font-mono text-zinc-400">{item.updatedAt}</span>
+          </div>
+
+          {docs.length > 0 ? (
+            <div className="space-y-1">
+              {docs.slice(0, 5).map((doc, idx) => {
+                const isConcall = /concall|transcript|ppt|presentation|notes/i.test(doc.title);
+                const isAR = /annual report/i.test(doc.title);
+                return (
+                  <a
+                    key={idx}
+                    href={doc.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-1.5 p-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors group"
+                  >
+                    <span
+                      className={`px-1 py-0.5 rounded text-[8px] font-mono font-bold uppercase shrink-0 mt-0.5 ${
+                        isConcall
+                          ? 'bg-teal-500/15 text-teal-600 dark:text-teal-400'
+                          : isAR
+                          ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400'
+                          : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'
+                      }`}
+                    >
+                      {isConcall ? 'Call' : isAR ? 'AR' : 'News'}
+                    </span>
+                    <span className="text-[10px] text-zinc-600 dark:text-zinc-300 group-hover:text-teal-500 line-clamp-2 leading-snug">
+                      {doc.title}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="text-[10px] text-zinc-400 py-3">
+              No recent concall/filing links cached.{' '}
+              <a href={screenerUrl} target="_blank" rel="noopener noreferrer" className="text-teal-500 hover:underline">
+                Check Screener.in
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};

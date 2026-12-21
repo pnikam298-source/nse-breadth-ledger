@@ -346,7 +346,7 @@ export const BasingLeadersView: React.FC<BasingLeadersViewProps> = ({ items = []
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           type="button"
-                          onClick={() => openStockChart(st.symbol)}
+                          onClick={() => openStockChart(st.symbol, { title: 'Basing Leaders', symbols: filtered.map((f) => f.symbol) })}
                           title="Open interactive chart"
                           className="font-mono font-bold text-zinc-900 dark:text-zinc-100 hover:text-teal-600 dark:hover:text-teal-400 inline-flex items-center gap-1 cursor-pointer"
                         >
