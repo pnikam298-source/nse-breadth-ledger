@@ -99,13 +99,16 @@ function extractAboutAndKeyPoints(html) {
 }
 
 async function fetchFullCommentary(commentaryPath) {
-  const cookies = process.env.SCREENER_COOKIES;
-  if (!cookies || !commentaryPath) return null;
+  const rawCookies = (process.env.SCREENER_COOKIES || '').trim();
+  if (!rawCookies || !commentaryPath) return null;
+  const cookieHeader = rawCookies.includes('=') ? rawCookies : `sessionid=${rawCookies}`;
   try {
     const res = await fetch(`https://www.screener.in${commentaryPath}`, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36',
-        Cookie: cookies,
+        Cookie: cookieHeader,
+        'X-Requested-With': 'XMLHttpRequest',
+        Referer: 'https://www.screener.in/',
       },
       signal: AbortSignal.timeout(10000),
     });
