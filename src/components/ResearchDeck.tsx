@@ -520,95 +520,12 @@ export const ResearchDeck: React.FC<ResearchDeckProps> = ({ symbol }) => {
                               {heading}
                             </div>
                           )}
-                          <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                          <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed whitespace-pre-line">
                             {body}
                           </p>
                         </div>
                       );
                     })}
-                  </div>
-                </section>
-              )}
-
-              {/* SHAREHOLDING */}
-              {shareholding && (
-                <section className="space-y-1.5">
-                  <h3 className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                    Shareholding ({shareholding.period})
-                  </h3>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono">
-                    {shareholding.promoters && (
-                      <div className="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800">
-                        <div className="text-[10px] text-zinc-400 font-sans">Promoters</div>
-                        <div className="font-bold text-zinc-900 dark:text-white">{shareholding.promoters}</div>
-                      </div>
-                    )}
-                    {shareholding.fii && (
-                      <div className="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800">
-                        <div className="text-[10px] text-zinc-400 font-sans">FIIs</div>
-                        <div className="font-bold text-zinc-900 dark:text-white">{shareholding.fii}</div>
-                      </div>
-                    )}
-                    {shareholding.dii && (
-                      <div className="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800">
-                        <div className="text-[10px] text-zinc-400 font-sans">DIIs</div>
-                        <div className="font-bold text-zinc-900 dark:text-white">{shareholding.dii}</div>
-                      </div>
-                    )}
-                    {shareholding.public && (
-                      <div className="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800">
-                        <div className="text-[10px] text-zinc-400 font-sans">Public</div>
-                        <div className="font-bold text-zinc-900 dark:text-white">{shareholding.public}</div>
-                      </div>
-                    )}
-                  </div>
-                </section>
-              )}
-
-              {/* PROS & CONS */}
-              {(pros.length > 0 || cons.length > 0) && (
-                <section className="space-y-2">
-                  <h3 className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                    Screener Highlights
-                  </h3>
-                  <div className="space-y-1.5">
-                    {pros.map((p, idx) => (
-                      <div key={`dp-${idx}`} className="flex items-start gap-2 text-emerald-700 dark:text-emerald-400 leading-relaxed">
-                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                        <span>{p}</span>
-                      </div>
-                    ))}
-                    {cons.map((c, idx) => (
-                      <div key={`dc-${idx}`} className="flex items-start gap-2 text-amber-700 dark:text-amber-400 leading-relaxed">
-                        <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                        <span>{c}</span>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {/* CONCALLS & FILINGS */}
-              {docs.length > 0 && (
-                <section className="space-y-2">
-                  <h3 className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                    Concalls, Annual Reports &amp; Filings
-                  </h3>
-                  <div className="space-y-1.5">
-                    {docs.map((doc, idx) => (
-                      <a
-                        key={idx}
-                        href={doc.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-2 p-2 rounded-lg bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200/60 dark:border-zinc-800 transition-colors"
-                      >
-                        <span className="text-zinc-700 dark:text-zinc-200 leading-snug">
-                          {doc.title}
-                        </span>
-                        <ExternalLink className="w-3.5 h-3.5 text-teal-500 shrink-0" />
-                      </a>
-                    ))}
                   </div>
                 </section>
               )}

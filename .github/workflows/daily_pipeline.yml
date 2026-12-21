@@ -89,6 +89,8 @@ jobs:
       - name: Refresh Same-Day Earnings & Rolling Fundamentals
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
+        env:
+          SCREENER_COOKIES: ${{ secrets.SCREENER_COOKIES }}
         run: |
           node scripts/fetch_fundamentals.mjs --limit 60
 
