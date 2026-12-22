@@ -1,4 +1,5 @@
 date,universe_size,advancers,decliners,unchanged,new_52w_highs,new_52w_lows,monthly_thrust,regime_score,regime_label
+2026-12-22,483,113,368,2,9,58,5,-0.2536,Severe Decline
 2026-12-21,483,122,361,0,18,32,4,-0.0973,Moderate Decline
 2026-12-18,483,274,208,1,24,21,3,-0.0078,Neutral / Selective
 2026-12-17,483,239,241,3,13,33,3,-0.119,Moderate Decline
@@ -8,4 +9,3 @@ date,universe_size,advancers,decliners,unchanged,new_52w_highs,new_52w_lows,mont
 2026-12-11,483,231,250,2,14,18,-1,-0.0626,Moderate Decline
 2026-12-10,483,141,341,1,16,7,2,0.0202,Neutral / Selective
 2026-12-09,483,225,255,3,26,4,8,0.0921,Moderate Advance
-2026-12-08,483,272,206,5,33,3,7,0.1361,Moderate Advance
