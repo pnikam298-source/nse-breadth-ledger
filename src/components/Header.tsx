@@ -8,6 +8,7 @@ interface HeaderProps {
   onToggleTheme: () => void;
   onRefresh: () => void;
   isRefreshing: boolean;
+  isLiveMcp?: boolean;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -16,6 +17,7 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleTheme,
   onRefresh,
   isRefreshing,
+  isLiveMcp = false,
 }) => {
   const asOfDate = data ? new Date(data.asOf) : new Date();
   const istDateStr = asOfDate.toLocaleDateString('en-GB', {
@@ -50,9 +52,16 @@ export const Header: React.FC<HeaderProps> = ({
                 <span className="font-bold text-lg tracking-tight bg-gradient-to-r from-zinc-900 to-zinc-600 dark:from-white dark:to-zinc-400 bg-clip-text text-transparent">
                   NSE Breadth Ledger
                 </span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse"></span>
-                  LIVE EOD
+                <span
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
+                    isLiveMcp
+                      ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+                      : 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20'
+                  }`}
+                  title={isLiveMcp ? 'Synced live from NSE cm-market MCP on browser load' : 'Official settled NSE Bhavcopy EOD'}
+                >
+                  <span className={`w-1.5 h-1.5 rounded-full animate-pulse ${isLiveMcp ? 'bg-emerald-500' : 'bg-teal-500'}`}></span>
+                  {isLiveMcp ? 'LIVE MCP' : 'LIVE EOD'}
                 </span>
               </div>
               <p className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">

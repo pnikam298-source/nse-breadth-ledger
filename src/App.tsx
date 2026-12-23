@@ -13,6 +13,7 @@ import { LogView } from '@/components/LogView';
 import { PositionSizerView } from '@/components/PositionSizerView';
 import { StockChartPanel } from '@/components/StockChartPanel';
 import { openStockChart, type ChartListContext, type OpenChartDetail } from '@/lib/chartEvents';
+import { syncLiveMcpIntoData } from '@/lib/nseLiveMcp';
 import { ExpandableTabs } from '@/components/ui/expandable-tabs';
 import {
   LayoutDashboard,
@@ -39,6 +40,7 @@ export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [chartSymbol, setChartSymbol] = useState<string | null>(null);
   const [chartContext, setChartContext] = useState<ChartListContext | undefined>(undefined);
+  const [isLiveMcp, setIsLiveMcp] = useState<boolean>(false);
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -84,50 +86,65 @@ export default function App() {
     setError(null);
     setSyncError(null);
     try {
-      // 1. Proactively ping smart local server to trigger update if today's Bhavcopy is pending
-      try {
-        const updateEndpoint = force ? '/api/check-update?force=true' : '/api/check-update';
-        const updateCheck = await fetch(updateEndpoint, { cache: 'no-store' });
-        if (updateCheck.ok) {
-          const uJson = await updateCheck.json();
-          if (uJson.is_updating || uJson.triggered) {
-            setSyncing(true);
-            let attempts = 0;
-            while (attempts < 60) {
-              await new Promise((r) => setTimeout(r, 2000));
-              attempts++;
-              const poll = await fetch('/api/check-update', { cache: 'no-store' });
-              if (poll.ok) {
-                const pj = await poll.json();
-                if (!pj.is_updating) {
-                  if (pj.error) {
-                    setSyncError(pj.error);
+      // 1. Proactively ping smart local server (skip on static GitHub Pages host)
+      const isStaticHost = window.location.hostname.endsWith('github.io');
+      if (!isStaticHost) {
+        try {
+          const updateEndpoint = force ? '/api/check-update?force=true' : '/api/check-update';
+          const updateCheck = await fetch(updateEndpoint, { cache: 'no-store' });
+          if (updateCheck.ok) {
+            const uJson = await updateCheck.json();
+            if (uJson.is_updating || uJson.triggered) {
+              setSyncing(true);
+              let attempts = 0;
+              while (attempts < 60) {
+                await new Promise((r) => setTimeout(r, 2000));
+                attempts++;
+                const poll = await fetch('/api/check-update', { cache: 'no-store' });
+                if (poll.ok) {
+                  const pj = await poll.json();
+                  if (!pj.is_updating) {
+                    if (pj.error) {
+                      setSyncError(pj.error);
+                    }
+                    break;
                   }
-                  break;
                 }
               }
+              setSyncing(false);
+            } else if (uJson.error && force) {
+              setSyncError(uJson.error);
             }
-            setSyncing(false);
-          } else if (uJson.error && force) {
-            setSyncError(uJson.error);
           }
+        } catch {
+          // Fallback for static hosting without local python daemon
         }
-      } catch {
-        // Fallback for static hosting without local python daemon
       }
 
       // 2. Fetch latest data payload
+      let loadedJson: RootData;
       const res = await fetch('./data/data.json?t=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) {
-        // Fallback to root data.json
         const fallbackRes = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
         if (!fallbackRes.ok) throw new Error(`HTTP ${fallbackRes.status}`);
-        const json = await fallbackRes.json();
-        setData(json);
+        loadedJson = await fallbackRes.json();
       } else {
-        const json = await res.json();
-        setData(json);
+        loadedJson = await res.json();
       }
+      setData(loadedJson);
+      setIsLiveMcp(false);
+
+      // 3. Automatically check NSE cm-market MCP for newer intraday / 3:40 PM session data
+      syncLiveMcpIntoData(loadedJson)
+        .then(({ merged, isLiveMcp: live }) => {
+          if (live) {
+            setData(merged);
+            setIsLiveMcp(true);
+          }
+        })
+        .catch(() => {
+          // Silent fallback to data.json if MCP is unreachable
+        });
     } catch (err: any) {
       console.error('Failed to load data:', err);
       setError(err?.message || 'Failed to load market data.');
@@ -179,6 +196,7 @@ export default function App() {
         onToggleTheme={toggleTheme}
         onRefresh={() => fetchData(true)}
         isRefreshing={loading || syncing}
+        isLiveMcp={isLiveMcp}
       />
 
       {syncing && (

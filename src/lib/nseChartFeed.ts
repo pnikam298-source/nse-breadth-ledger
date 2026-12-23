@@ -1,4 +1,5 @@
 import type { Bar, BarsRequest, DataFeed, SymbolMatch, SymbolSearchRequest } from 'openalgo-charts';
+import { getLiveBar } from '@/lib/nseLiveMcp';
 
 export type RawChartBar = [string, number, number, number, number, number];
 
@@ -119,6 +120,30 @@ export class NseChartDataFeed implements DataFeed {
     if (!raw.length) return [];
 
     const daily = toDailyBars(raw);
+    const live = getLiveBar(req.symbol);
+    if (live) {
+      const liveTime = parseDateToUtcSec(live.date) as Bar['time'];
+      const last = daily[daily.length - 1];
+      if (!last || (liveTime as number) > (last.time as number)) {
+        daily.push({
+          time: liveTime,
+          open: live.open,
+          high: live.high,
+          low: live.low,
+          close: live.close,
+          volume: live.volume,
+        });
+      } else if ((liveTime as number) === (last.time as number)) {
+        daily[daily.length - 1] = {
+          time: liveTime,
+          open: live.open,
+          high: live.high,
+          low: live.low,
+          close: live.close,
+          volume: live.volume,
+        };
+      }
+    }
     const iv = (req.interval || 'D').trim();
 
     let bars: Bar[];
