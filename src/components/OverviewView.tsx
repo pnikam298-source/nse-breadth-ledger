@@ -2,6 +2,7 @@ import React from 'react';
 import { RootData } from '@/types/data';
 import { IndicesSectorsSection } from '@/components/IndicesSectorsSection';
 import { StrongThemesSection } from '@/components/StrongThemesSection';
+import { Activity, Bell, Gauge } from 'lucide-react';
 
 interface OverviewViewProps {
   data: RootData;
@@ -127,6 +128,123 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ data }) => {
           </div>
         </div>
       </div>
+
+      {/* NSE Market Mood & Closing Bell Summary Card */}
+      {(data.closing_bell?.hook || data.market_mood) && (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* Closing Bell */}
+          {data.closing_bell?.hook && (
+            <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider inline-flex items-center gap-1.5">
+                  <Bell className="w-3.5 h-3.5 text-teal-500" />
+                  Closing Bell
+                </span>
+                <span className="font-mono text-[11px] text-zinc-400">
+                  {data.closing_bell.time || ''}
+                </span>
+              </div>
+              <div className="flex items-baseline justify-between">
+                <span className="font-bold text-sm text-zinc-900 dark:text-white">
+                  {data.closing_bell.hook.name}: {data.closing_bell.hook.last.toLocaleString('en-IN')}
+                </span>
+                <span
+                  className={`font-mono text-xs font-bold ${
+                    data.closing_bell.hook.percChange >= 0 ? 'text-teal-500' : 'text-clay-500'
+                  }`}
+                >
+                  {data.closing_bell.hook.percChange >= 0 ? '+' : ''}
+                  {data.closing_bell.hook.percChange.toFixed(2)}% ({data.closing_bell.hook.change >= 0 ? '+' : ''}
+                  {data.closing_bell.hook.change.toFixed(1)})
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5 text-[11px]">
+                {data.closing_bell.hook.closedNear && (
+                  <span className="px-2 py-0.5 rounded-md bg-teal-500/10 text-teal-600 dark:text-teal-400 font-medium">
+                    Closed near {data.closing_bell.hook.closedNear}
+                  </span>
+                )}
+                {data.closing_bell.hook.turn?.direction && (
+                  <span className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 font-mono">
+                    Turn: {data.closing_bell.hook.turn.direction}
+                  </span>
+                )}
+                {data.closing_bell.hook.dayRange != null && (
+                  <span className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-500 font-mono">
+                    Range: {data.closing_bell.hook.dayRange.toFixed(1)} pts
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* India VIX & Volatility Mood */}
+          {data.market_mood?.india_vix && (
+            <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider inline-flex items-center gap-1.5">
+                  <Gauge className="w-3.5 h-3.5 text-amber-500" />
+                  India VIX &amp; Mood
+                </span>
+                <span className="font-mono text-[11px] text-zinc-400">
+                  {data.market_mood.date || ''}
+                </span>
+              </div>
+              <div className="flex items-baseline justify-between">
+                <span className="font-bold text-lg font-mono text-zinc-900 dark:text-white">
+                  {data.market_mood.india_vix.level.toFixed(2)}
+                </span>
+                <span
+                  className={`font-mono text-xs font-bold ${
+                    data.market_mood.india_vix.change_1d_pct <= 0 ? 'text-teal-500' : 'text-clay-500'
+                  }`}
+                >
+                  1D: {data.market_mood.india_vix.change_1d_pct >= 0 ? '+' : ''}
+                  {data.market_mood.india_vix.change_1d_pct.toFixed(2)}%
+                </span>
+              </div>
+              {data.market_mood.india_vix.vs_1w_ago && (
+                <div className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
+                  1W VIX: {data.market_mood.india_vix.vs_1w_ago.change_pct >= 0 ? '+' : ''}
+                  {data.market_mood.india_vix.vs_1w_ago.change_pct.toFixed(2)}% ({data.market_mood.india_vix.vs_1w_ago.direction})
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Exchange-Wide NSE Breadth */}
+          {data.market_mood?.stock_breadth && (
+            <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider inline-flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-teal-500" />
+                  All-NSE Breadth
+                </span>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
+                  {data.market_mood.stock_breadth.reading}
+                </span>
+              </div>
+              <div className="flex items-center justify-between text-xs font-mono">
+                <span>
+                  <strong className="text-teal-500">{data.market_mood.stock_breadth.up}</strong> Up
+                  {' / '}
+                  <strong className="text-clay-500">{data.market_mood.stock_breadth.down}</strong> Down
+                </span>
+                <span className="font-bold text-zinc-700 dark:text-zinc-200">
+                  {data.market_mood.stock_breadth.up_pct.toFixed(1)}% Up
+                </span>
+              </div>
+              {data.market_mood.index_breadth && (
+                <div className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
+                  Indices ({data.market_mood.index_breadth.equity_indices}):{' '}
+                  <span className="text-teal-500 font-semibold">{data.market_mood.index_breadth.up} Up</span> /{' '}
+                  <span className="text-clay-500 font-semibold">{data.market_mood.index_breadth.down} Down</span>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Nifty Indices & Sectoral Multi-Timeframe Performance */}
       <IndicesSectorsSection indices={data.indices} sectorStocks={data.sector_stocks} />

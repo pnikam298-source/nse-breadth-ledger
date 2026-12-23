@@ -124,6 +124,11 @@ def build_data_json():
         raise FileNotFoundError(f"{ohlc_path} not found")
 
     df = pd.read_parquet(ohlc_path)
+    hist_5y_path = PROCESSED_DIR / "historical_ohlc_2021_2024.parquet"
+    if hist_5y_path.exists():
+        hist_df = pd.read_parquet(hist_5y_path)
+        df = pd.concat([hist_df, df], ignore_index=True)
+        df = df.drop_duplicates(subset=["symbol", "date", "series"], keep="last")
     # Include both EQ and BE (Trade-for-Trade surveillance) series
     eq = df[df["series"].isin(["EQ", "BE"])].copy()
     eq = eq.sort_values(["symbol", "date", "series"]).drop_duplicates(subset=["symbol", "date"], keep="first")
@@ -834,6 +839,49 @@ def build_data_json():
 
     # 10. Build final payload matching exact JSON spec
     utc_now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    # Fetch live Market Mood & Closing Bell from NSE MCP (non-fatal if offline/tests)
+    market_mood = None
+    closing_bell = None
+    try:
+        import requests as _req
+
+        def _mcp_tool(url: str, tool_name: str):
+            resp = _req.post(
+                url,
+                json={"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": tool_name, "arguments": {}}},
+                headers={"Content-Type": "application/json", "Accept": "application/json, text/event-stream"},
+                timeout=8,
+            )
+            if resp.status_code != 200:
+                return None
+            raw_txt = resp.text
+            for line in raw_txt.splitlines():
+                if line.startswith("data:"):
+                    raw_txt = line[5:].strip()
+                    break
+            res = json.loads(raw_txt).get("result", {})
+            txt = "\n".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
+            return json.loads(txt) if txt.startswith("{") else None
+
+        mm = _mcp_tool("https://mcp.nseindia.in/bhavcopy/cm/mcp", "get_market_mood")
+        if mm and "india_vix" in mm:
+            market_mood = {
+                "date": mm.get("date"),
+                "index_breadth": mm.get("index_breadth"),
+                "stock_breadth": mm.get("stock_breadth"),
+                "india_vix": mm.get("india_vix"),
+            }
+        cb = _mcp_tool("https://mcp.nseindia.in/cmmkt/mcp", "cm_get_closing_bell")
+        if cb and "hook" in cb:
+            closing_bell = {
+                "date": cb.get("date"),
+                "time": cb.get("spokenTime") or cb.get("time"),
+                "hook": cb.get("hook"),
+                "scoreboard": (cb.get("scoreboard") or [])[:4],
+            }
+    except Exception:
+        pass
+
     final_payload = {
         "asOf": utc_now_iso,
         "final": True,
@@ -859,7 +907,9 @@ def build_data_json():
         "indices": indices_list,
         "sector_stocks": sector_stocks_map,
         "basing_leaders": basing_leaders_list,
-        "strong_themes": strong_themes_list
+        "strong_themes": strong_themes_list,
+        "market_mood": market_mood,
+        "closing_bell": closing_bell,
     }
 
     out_file = PUBLIC_DATA_DIR / "data.json"

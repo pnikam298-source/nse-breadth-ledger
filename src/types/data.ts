@@ -178,6 +178,57 @@ export interface StrongThemeItem {
   stocks?: StrongThemeStock[];
 }
 
+export interface MarketMoodData {
+  date?: string;
+  index_breadth?: {
+    up: number;
+    down: number;
+    unchanged?: number;
+    up_pct: number;
+    reading: string;
+    equity_indices: number;
+  };
+  stock_breadth?: {
+    up: number;
+    down: number;
+    unchanged?: number;
+    up_pct: number;
+    reading: string;
+    stocks: number;
+  };
+  india_vix?: {
+    level: number;
+    change_1d_pct: number;
+    vs_1w_ago?: {
+      change_pct: number;
+      direction: string;
+    };
+  };
+}
+
+export interface ClosingBellData {
+  date?: string;
+  time?: string;
+  hook?: {
+    name: string;
+    last: number;
+    change: number;
+    percChange: number;
+    dayRange?: number;
+    closedNear?: string;
+    turn?: {
+      direction: string;
+      turnPoints?: number;
+    };
+  };
+  scoreboard?: Array<{
+    name: string;
+    last: number;
+    change: number;
+    percChange: number;
+  }>;
+}
+
 export interface RootData {
   asOf: string;
   final: boolean;
@@ -200,4 +251,6 @@ export interface RootData {
   sector_stocks?: Record<string, StockPerfItem[]>;
   basing_leaders?: BasingLeaderItem[];
   strong_themes?: StrongThemeItem[];
+  market_mood?: MarketMoodData | null;
+  closing_bell?: ClosingBellData | null;
 }
