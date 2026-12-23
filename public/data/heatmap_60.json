@@ -1,18 +1,5 @@
 [
   {
-    "date": "2026-09-24",
-    "regime_score": -0.0679,
-    "regime_label": "Moderate Decline",
-    "color": "#f97316",
-    "new_52w_highs": 7,
-    "new_52w_lows": 17,
-    "new_1m_highs": 18,
-    "new_1m_lows": 79,
-    "monthly_thrust": -2,
-    "advancers": 69,
-    "decliners": 412
-  },
-  {
     "date": "2026-09-25",
     "regime_score": -0.0845,
     "regime_label": "Moderate Decline",
@@ -778,5 +765,18 @@
     "monthly_thrust": 5,
     "advancers": 113,
     "decliners": 368
+  },
+  {
+    "date": "2026-12-23",
+    "regime_score": -0.0611,
+    "regime_label": "Moderate Decline",
+    "color": "#f97316",
+    "new_52w_highs": 12,
+    "new_52w_lows": 19,
+    "new_1m_highs": 20,
+    "new_1m_lows": 72,
+    "monthly_thrust": 6,
+    "advancers": 286,
+    "decliners": 193
   }
 ]
