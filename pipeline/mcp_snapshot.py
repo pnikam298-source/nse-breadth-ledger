@@ -152,22 +152,43 @@ def run_mcp_snapshot(force: bool = False) -> bool:
 
     if PARQUET_INDICES.exists() and flat_indices:
         idx_df = pd.read_parquet(PARQUET_INDICES)
+        idx_df = idx_df[idx_df["date"] != session_date]
+
+        # Map uppercase cm-market index names back to canonical Title-Case names in indices_history.parquet
+        upper_to_canonical = {
+            str(n).strip().upper(): str(n).strip()
+            for n in idx_df["index_name"].dropna().unique()
+        }
+        upper_to_canonical.setdefault("NIFTY HEALTHCARE", "Nifty Healthcare Index")
+
+        # Carry forward latest P/E and P/B per index
+        latest_pe_pb = (
+            idx_df.sort_values("date")
+            .drop_duplicates(subset=["index_name"], keep="last")
+            .set_index("index_name")[["pe", "pb"]]
+            .to_dict("index")
+        )
+
         idx_rows = []
-        for name, item in flat_indices.items():
+        for raw_name, item in flat_indices.items():
+            canonical = upper_to_canonical.get(raw_name.strip().upper())
+            if not canonical:
+                continue
+            prev_vals = latest_pe_pb.get(canonical, {})
             idx_rows.append(
                 {
                     "date": session_date,
-                    "index_name": name,
+                    "index_name": canonical,
                     "close": float(item.get("last") or 0),
                     "chg_1d": round(float(item.get("percChange") or 0), 2),
-                    "pe": None,
-                    "pb": None,
+                    "pe": prev_vals.get("pe"),
+                    "pb": prev_vals.get("pb"),
                 }
             )
-        idx_df = idx_df[idx_df["date"] != session_date]
-        idx_df = pd.concat([idx_df, pd.DataFrame(idx_rows)], ignore_index=True)
+        if idx_rows:
+            idx_df = pd.concat([idx_df, pd.DataFrame(idx_rows)], ignore_index=True)
         idx_df.to_parquet(PARQUET_INDICES, index=False)
-        logger.info(f"Updated {PARQUET_INDICES.name} with {len(idx_rows)} indices for {session_date}.")
+        logger.info(f"Updated {PARQUET_INDICES.name} with {len(idx_rows)} canonical indices for {session_date}.")
 
     if PARQUET_NIFTY50.exists() and "NIFTY 50" in flat_indices:
         n50_df = pd.read_parquet(PARQUET_NIFTY50)
