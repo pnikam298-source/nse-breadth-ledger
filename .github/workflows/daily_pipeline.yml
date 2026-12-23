@@ -2,13 +2,19 @@ name: NSE Breadth Ledger Daily Pipeline & GitHub Pages Deploy
 
 on:
   schedule:
-    # 13:30 UTC is 19:00 IST (7:00 PM IST), Monday through Friday
+    # 10:10 UTC is 15:40 IST (3:40 PM IST), Monday through Friday (MCP Snapshot)
+    - cron: '10 10 * * 1-5'
+    # 13:30 UTC is 19:00 IST (7:00 PM IST), Monday through Friday (Official Bhavcopy)
     - cron: '30 13 * * 1-5'
   push:
     branches:
       - main
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'Pipeline mode: eod (official Bhavcopy) or mcp_snapshot (3:40 PM live MCP)'
+        required: false
+        default: 'eod'
       num_sessions:
         description: 'Number of sessions (for backfill/run)'
         required: false
@@ -48,9 +54,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      # Ingest and process daily Bhavcopy if triggered by schedule or manual trigger
+      # 3:40 PM / Mid-Day MCP Snapshot (if triggered at 10:10 UTC or workflow_dispatch mode=mcp_snapshot)
+      - name: Run 3:40 PM cm-market MCP Snapshot
+        if: (github.event_name == 'schedule' && github.event.schedule == '10 10 * * 1-5') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'mcp_snapshot')
+        run: |
+          python3 -m pipeline.mcp_snapshot
+
+      # Ingest and process daily Bhavcopy for official EOD run
       - name: Ingest and Process Daily Data with Retry
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: (github.event_name == 'schedule' && github.event.schedule != '10 10 * * 1-5') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode != 'mcp_snapshot')
         run: |
           echo "Starting daily pipeline polling loop from 6:30 PM IST..."
           MAX_ATTEMPTS=9
@@ -91,7 +103,7 @@ jobs:
           npm install
 
       - name: Refresh Same-Day Earnings & Rolling Fundamentals
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: (github.event_name == 'schedule' && github.event.schedule != '10 10 * * 1-5') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode != 'mcp_snapshot')
         continue-on-error: true
         env:
           SCREENER_COOKIES: ${{ secrets.SCREENER_COOKIES }}
