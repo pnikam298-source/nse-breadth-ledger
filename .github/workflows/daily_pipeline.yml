@@ -60,6 +60,13 @@ jobs:
         run: |
           python3 -m pipeline.mcp_snapshot
 
+      # Rolling 5-year chart history backfill (80 pending symbols per evening until all 1,019 are covered)
+      - name: Rolling 5-Year Chart History Backfill
+        if: (github.event_name == 'schedule' && github.event.schedule != '10 10 * * 1-5') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode != 'mcp_snapshot')
+        continue-on-error: true
+        run: |
+          python3 -m pipeline.backfill_charts_mcp --limit 80
+
       # Ingest and process daily Bhavcopy for official EOD run
       - name: Ingest and Process Daily Data with Retry
         if: (github.event_name == 'schedule' && github.event.schedule != '10 10 * * 1-5') || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode != 'mcp_snapshot')

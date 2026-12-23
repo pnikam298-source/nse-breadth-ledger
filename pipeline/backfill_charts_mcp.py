@@ -115,7 +115,7 @@ def fetch_symbol_history(sym: str) -> list:
     return rows
 
 
-def run_backfill():
+def run_backfill(limit: int = 0):
     sub_ind_file = METADATA_DIR / "sub_industries.json"
     with open(sub_ind_file) as f:
         symbols = sorted(json.load(f).keys())
@@ -128,6 +128,11 @@ def run_backfill():
         already_done = set(counts[counts >= 200].index)
 
     pending = [s for s in symbols if s not in already_done]
+    if limit and limit > 0:
+        pending = pending[:limit]
+    if not pending:
+        logger.info("All symbols already have 5-year history cached!")
+        return
     logger.info(
         f"Starting 5-year MCP backfill ({START_BOUND}..{END_BOUND}) for {len(pending)} pending symbols "
         f"(already cached: {len(already_done)})..."
@@ -163,4 +168,9 @@ def run_backfill():
 
 
 if __name__ == "__main__":
-    run_backfill()
+    import argparse
+
+    parser = argparse.ArgumentParser(description="5-Year Chart History MCP Backfill")
+    parser.add_argument("--limit", type=int, default=0, help="Max pending symbols to backfill in this run (0 = all)")
+    args = parser.parse_args()
+    run_backfill(limit=args.limit)
