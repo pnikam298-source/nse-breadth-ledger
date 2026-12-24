@@ -3351,5 +3351,12 @@
     "size_bytes": 16513,
     "stored_at": "1797945365.178021",
     "type": "index_closes"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/indices/2026/ind_close_all_24122026.csv": {
+    "date": "2026-12-24",
+    "sha256": "26a366881e19dfb673d1e43b276275f3c8bed3255174b590315f8f965816d09e",
+    "size_bytes": 16588,
+    "stored_at": "1798117084.847066",
+    "type": "index_closes"
   }
 }
