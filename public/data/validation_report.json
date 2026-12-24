@@ -1,11 +1,11 @@
 {
-  "as_of_date": "2026-12-23",
+  "as_of_date": "2026-12-24",
   "overall_status": "PASSED",
   "passed": true,
   "gates": {
     "gate_1_trading_date": {
       "passed": true,
-      "message": "Date 2026-12-23 is a valid trading weekday"
+      "message": "Date 2026-12-24 is a valid trading weekday"
     },
     "gate_2_coverage": {
       "passed": true,
@@ -31,20 +31,56 @@
     },
     "gate_5_history_continuity": {
       "passed": true,
-      "message": "History continuity verified across 445 trading sessions with no missing dates",
+      "message": "History continuity verified across 446 trading sessions with no missing dates",
       "details": {
-        "sessions": 445
+        "sessions": 446
       }
     },
     "gate_6_breadth_accounting": {
       "passed": true,
-      "message": "Accounting exact: 286 Adv + 193 Dec + 4 Unch = 483 Universe Size"
+      "message": "Accounting exact: 119 Adv + 364 Dec + 0 Unch = 483 Universe Size"
     },
     "gate_7_secondary_spot_check": {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "tolerance_pct": 1.5,
       "passed": true,
-      "symbols_checked": [],
+      "symbols_checked": [
+        {
+          "symbol": "RELIANCE",
+          "bhav_close": 1228.8,
+          "secondary_close": 1228.8,
+          "deviation_pct": 0.0,
+          "passed": true
+        },
+        {
+          "symbol": "TCS",
+          "bhav_close": 2474.9,
+          "secondary_close": 2474.9,
+          "deviation_pct": 0.0,
+          "passed": true
+        },
+        {
+          "symbol": "HDFCBANK",
+          "bhav_close": 859.8,
+          "secondary_close": 859.8,
+          "deviation_pct": 0.0,
+          "passed": true
+        },
+        {
+          "symbol": "INFY",
+          "bhav_close": 1083.5,
+          "secondary_close": 1083.5,
+          "deviation_pct": 0.0,
+          "passed": true
+        },
+        {
+          "symbol": "ICICIBANK",
+          "bhav_close": 1630.0,
+          "secondary_close": 1630.0,
+          "deviation_pct": 0.0,
+          "passed": true
+        }
+      ],
       "max_deviation_pct": 0.0,
       "errors": []
     },
