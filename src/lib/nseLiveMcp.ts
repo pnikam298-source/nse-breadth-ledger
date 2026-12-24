@@ -1,6 +1,6 @@
 import type { RootData } from '@/types/data';
 
-const CM_MCP_URL = 'https://mcp.nseindia.in/cmmkt/mcp';
+const CM_MCP_URL = 'https://cool-snow-6652.pnikam298.workers.dev';
 
 export interface McpEquityStock {
   symbol: string;
@@ -121,7 +121,9 @@ export async function syncLiveMcpIntoData(baseData: RootData): Promise<LiveMcpRe
   }
 
   // If data.json already has this date (or newer), keep official settled EOD data
-  if (baseData.lastStored && parsedTs.dateStr <= baseData.lastStored) {
+  const storedNorm = (baseData.lastStored || '').replace(/-/g, '');
+  const mcpNorm = parsedTs.dateStr.replace(/-/g, '');
+  if (storedNorm && mcpNorm <= storedNorm) {
     return { merged: baseData, isLiveMcp: false, mcpDate: baseData.lastStored };
   }
 

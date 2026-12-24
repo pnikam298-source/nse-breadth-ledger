@@ -13,6 +13,7 @@ import { LogView } from '@/components/LogView';
 import { PositionSizerView } from '@/components/PositionSizerView';
 import { StockChartPanel } from '@/components/StockChartPanel';
 import { openStockChart, type ChartListContext, type OpenChartDetail } from '@/lib/chartEvents';
+import { syncLiveMcpIntoData } from '@/lib/nseLiveMcp';
 import { ExpandableTabs } from '@/components/ui/expandable-tabs';
 import {
   LayoutDashboard,
@@ -39,6 +40,7 @@ export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [chartSymbol, setChartSymbol] = useState<string | null>(null);
   const [chartContext, setChartContext] = useState<ChartListContext | undefined>(undefined);
+  const [isLiveMcp, setIsLiveMcp] = useState<boolean>(false);
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -130,6 +132,19 @@ export default function App() {
         loadedJson = await res.json();
       }
       setData(loadedJson);
+      setIsLiveMcp(false);
+
+      // Automatically sync live NSE cm-market MCP via Cloudflare relay on every page load / refresh
+      syncLiveMcpIntoData(loadedJson)
+        .then(({ merged, isLiveMcp: live }) => {
+          if (live) {
+            setData(merged);
+            setIsLiveMcp(true);
+          }
+        })
+        .catch(() => {
+          // Silent fallback to data.json
+        });
     } catch (err: any) {
       console.error('Failed to load data:', err);
       setError(err?.message || 'Failed to load market data.');
@@ -181,6 +196,7 @@ export default function App() {
         onToggleTheme={toggleTheme}
         onRefresh={() => fetchData(true)}
         isRefreshing={loading || syncing}
+        isLiveMcp={isLiveMcp}
       />
 
       {syncing && (
