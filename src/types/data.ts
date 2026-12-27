@@ -229,6 +229,26 @@ export interface ClosingBellData {
   }>;
 }
 
+export interface RecentIpoItem {
+  symbol: string;
+  name: string;
+  listing_date: string;
+  series: string;
+  close: number;
+  chg_1d: number | null;
+  chg_1w: number | null;
+  chg_1m: number | null;
+  chg_3m: number | null;
+  chg_1y: number | null;
+  from_listing_pct: number | null;
+  from_52w_high: number | null;
+  rs: number | null;
+  above_50_dma: boolean | null;
+  pct_ema50: number | null;
+  vol_30d: number;
+  industry: string;
+}
+
 export interface RootData {
   asOf: string;
   final: boolean;
@@ -251,6 +271,7 @@ export interface RootData {
   sector_stocks?: Record<string, StockPerfItem[]>;
   basing_leaders?: BasingLeaderItem[];
   strong_themes?: StrongThemeItem[];
+  recent_ipos?: RecentIpoItem[];
   market_mood?: MarketMoodData | null;
   closing_bell?: ClosingBellData | null;
 }

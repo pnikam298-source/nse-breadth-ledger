@@ -313,6 +313,21 @@ export async function syncLiveMcpIntoData(baseData: RootData): Promise<LiveMcpRe
     };
   });
 
+  // Update Recent IPOs live prices, 1D % & vs 52W High
+  const updatedRecentIpos = (baseData.recent_ipos || []).map((ipo) => {
+    const q = stockMap.get(ipo.symbol.toUpperCase());
+    if (!q) return ipo;
+    const hi52 = q.fiftyTwoWeekHigh && q.fiftyTwoWeekHigh > 0 ? q.fiftyTwoWeekHigh : null;
+    return {
+      ...ipo,
+      close: q.lastTradedPrice,
+      chg_1d: Number(q.perChange.toFixed(2)),
+      from_52w_high: hi52
+        ? Number((((q.lastTradedPrice - hi52) / hi52) * 100).toFixed(2))
+        : ipo.from_52w_high,
+    };
+  });
+
   // Update Sector Rotation Nifty index 1D %
   const updatedRotation = (baseData.rotation || []).map((sec) => {
     if (!sec.nifty_index?.name) return sec;
@@ -480,6 +495,7 @@ export async function syncLiveMcpIntoData(baseData: RootData): Promise<LiveMcpRe
     volume_surge: updatedVolumeSurge,
     basing_leaders: updatedBasingLeaders,
     strong_themes: updatedStrongThemes,
+    recent_ipos: updatedRecentIpos,
     indices: updatedIndices,
     sector_stocks: updatedSectorStocks,
     market_mood: updatedMarketMood,

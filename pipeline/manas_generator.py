@@ -117,6 +117,61 @@ def compute_official_indices_payload(latest_date: str) -> Dict[str, Any]:
         }
     }
 
+def _load_recent_ipos(latest_date: str, years: int = 3) -> List[Dict[str, str]]:
+    """
+    Loads NSE-listed equities with DATE OF LISTING within the last `years` years.
+    Uses NSE's official EQUITY_L.csv and caches to data/metadata/nse_ipo_list.json.
+    """
+    import csv
+    import io
+    import urllib.request
+    from datetime import timedelta
+
+    cache_path = METADATA_DIR / "nse_ipo_list.json"
+    cutoff_dt = (datetime.strptime(latest_date, "%Y-%m-%d") - timedelta(days=years * 365)).strftime("%Y-%m-%d")
+    all_entries: List[Dict[str, str]] = []
+
+    try:
+        import requests
+        resp = requests.get(
+            "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=15,
+        )
+        resp.raise_for_status()
+        text = resp.text
+        reader = csv.DictReader(io.StringIO(text))
+        for row in reader:
+            r = {k.strip(): (v or "").strip() for k, v in row.items() if k}
+            sym = r.get("SYMBOL", "")
+            series = r.get("SERIES", "")
+            dt_raw = r.get("DATE OF LISTING", "")
+            name = r.get("NAME OF COMPANY", sym)
+            if not sym or series not in ("EQ", "BE", "SM", "ST"):
+                continue
+            try:
+                dt_iso = datetime.strptime(dt_raw, "%d-%b-%Y").strftime("%Y-%m-%d")
+            except Exception:
+                continue
+            all_entries.append({
+                "symbol": sym,
+                "name": name,
+                "series": series,
+                "listing_date": dt_iso,
+            })
+        if all_entries:
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            with open(cache_path, "w") as f:
+                json.dump(all_entries, f)
+    except Exception as e:
+        print(f"Warning: EQUITY_L.csv fetch failed ({e}); checking cache {cache_path}")
+        if cache_path.exists():
+            with open(cache_path) as f:
+                all_entries = json.load(f)
+
+    return [e for e in all_entries if e.get("listing_date", "") >= cutoff_dt]
+
+
 def build_data_json():
     print("Loading OHLC and sub-industry mappings...")
     ohlc_path = PROCESSED_DIR / "daily_ohlc.parquet"
@@ -882,6 +937,97 @@ def build_data_json():
     except Exception:
         pass
 
+    # 9b. Build Recent IPOs (Companies listed over the last 3 years)
+    ipo_meta = _load_recent_ipos(latest_date, years=3)
+    recent_ipos_list: List[Dict[str, Any]] = []
+    if ipo_meta:
+        ipo_syms = {e["symbol"] for e in ipo_meta}
+        ipo_ohlc_df = df[df["symbol"].isin(ipo_syms) & df["series"].isin(["EQ", "BE", "SM", "ST"])].copy()
+        ipo_ohlc_df = ipo_ohlc_df.sort_values(["symbol", "date", "series"]).drop_duplicates(
+            subset=["symbol", "date"], keep="first"
+        )
+        ipo_groups = {sym: g.reset_index(drop=True) for sym, g in ipo_ohlc_df.groupby("symbol")}
+
+        for meta in ipo_meta:
+            sym = meta["symbol"]
+            g = ipo_groups.get(sym)
+            if g is None or g.empty:
+                continue
+
+            # Ensure chart data exists for this IPO symbol too
+            if sym not in symbol_series:
+                g_chart = g.copy()
+                for raw_c, adj_c in [("open", "adj_open"), ("high", "adj_high"), ("low", "adj_low"), ("close", "adj_close")]:
+                    if adj_c not in g_chart.columns and raw_c in g_chart.columns:
+                        g_chart[adj_c] = g_chart[raw_c]
+                symbol_series[sym] = g_chart
+
+            closes = g["close"].astype(float).to_numpy()
+            highs = g["high"].astype(float).to_numpy()
+            vols = g["volume"].astype(float).to_numpy()
+            close_p = round(float(closes[-1]), 2)
+            first_close = float(closes[0]) if closes[0] > 0 else close_p
+            from_listing = round(((close_p - first_close) / first_close) * 100.0, 2) if first_close > 0 else None
+
+            if sym in latest_df.index:
+                r = latest_df.loc[sym]
+                prev_p = float(r["prev_close"]) if r["prev_close"] > 0 else close_p
+                chg_1d = round(((close_p - prev_p) / prev_p) * 100.0, 2) if prev_p > 0 else 0.0
+                chg_1w = round(float(r["gain_5"]), 2) if pd.notna(r.get("gain_5")) else None
+                chg_1m = round(float(r["gain_20"]), 2) if pd.notna(r.get("gain_20")) else None
+                chg_3m = round(float(r["gain_60"]), 2) if pd.notna(r.get("gain_60")) else None
+                chg_1y = round(float(r["gain_250"]), 2) if pd.notna(r.get("gain_250")) else None
+                from_52w = round(float(r["pct_from_52w"]), 2) if pd.notna(r.get("pct_from_52w")) else None
+                above_50 = bool(r["above_50"]) if pd.notna(r.get("above_50")) else None
+                pct_ema50 = round(float(r["pct_ema50"]), 1) if pd.notna(r.get("pct_ema50")) else None
+                vol_30d = int(round(float(r["vol_30d"]))) if pd.notna(r.get("vol_30d")) else 0
+                rs_val = rs_dict.get(sym, None)
+            else:
+                def _ret(lb: int) -> Any:
+                    if len(closes) > lb and closes[-1 - lb] > 0:
+                        return round(((close_p - closes[-1 - lb]) / closes[-1 - lb]) * 100.0, 2)
+                    return None
+                prev_p = float(g["prev_close"].iloc[-1]) if pd.notna(g["prev_close"].iloc[-1]) and float(g["prev_close"].iloc[-1]) > 0 else (closes[-2] if len(closes) >= 2 else close_p)
+                chg_1d = round(((close_p - prev_p) / prev_p) * 100.0, 2) if prev_p > 0 else 0.0
+                chg_1w = _ret(5)
+                chg_1m = _ret(20)
+                chg_3m = _ret(60)
+                chg_1y = _ret(250)
+                hi_52w = float(np.max(highs[-252:])) if len(highs) > 0 else close_p
+                from_52w = round(((close_p - hi_52w) / hi_52w) * 100.0, 2) if hi_52w > 0 else None
+                if len(closes) >= 50:
+                    ema50_val = float(pd.Series(closes).ewm(span=50, adjust=False).mean().iloc[-1])
+                    above_50 = close_p > ema50_val
+                    pct_ema50 = round(((close_p - ema50_val) / ema50_val) * 100.0, 1) if ema50_val > 0 else None
+                else:
+                    above_50 = None
+                    pct_ema50 = None
+                vol_30d = int(round(float(np.mean(vols[-30:])))) if len(vols) > 0 else 0
+                rs_val = rs_dict.get(sym, None)
+
+            recent_ipos_list.append({
+                "symbol": sym,
+                "name": meta["name"],
+                "listing_date": meta["listing_date"],
+                "series": meta["series"],
+                "close": close_p,
+                "chg_1d": chg_1d,
+                "chg_1w": chg_1w,
+                "chg_1m": chg_1m,
+                "chg_3m": chg_3m,
+                "chg_1y": chg_1y,
+                "from_listing_pct": from_listing,
+                "from_52w_high": from_52w,
+                "rs": rs_val,
+                "above_50_dma": above_50,
+                "pct_ema50": pct_ema50,
+                "vol_30d": vol_30d,
+                "industry": sub_ind_map.get(sym, "Recent IPO"),
+            })
+
+        recent_ipos_list.sort(key=lambda x: (x["listing_date"], x["rs"] if x["rs"] is not None else -1), reverse=True)
+    print(f"Built {len(recent_ipos_list)} Recent IPOs (last 3 years)")
+
     final_payload = {
         "asOf": utc_now_iso,
         "final": True,
@@ -908,6 +1054,7 @@ def build_data_json():
         "sector_stocks": sector_stocks_map,
         "basing_leaders": basing_leaders_list,
         "strong_themes": strong_themes_list,
+        "recent_ipos": recent_ipos_list,
         "market_mood": market_mood,
         "closing_bell": closing_bell,
     }
