@@ -4,6 +4,7 @@ import { getLiveBar } from '@/lib/nseLiveMcp';
 export type RawChartBar = [string, number, number, number, number, number];
 
 const chunkCache = new Map<string, Record<string, RawChartBar[]>>();
+const inflightChunks = new Map<string, Promise<Record<string, RawChartBar[]>>>();
 
 function parseDateToUtcSec(dateStr: string): number {
   const [y, m, d] = dateStr.split('-').map(Number);
@@ -17,11 +18,21 @@ async function fetchSymbolRawBars(symbol: string): Promise<RawChartBar[]> {
 
   let chunk = chunkCache.get(bucket);
   if (!chunk) {
-    const res = await fetch(`./data/charts/${bucket}.json`);
-    if (!res.ok) {
-      throw new Error(`Failed to load chart data (${res.status})`);
+    let pending = inflightChunks.get(bucket);
+    if (!pending) {
+      pending = fetch(`./data/charts/${bucket}.json`)
+        .then(async (res) => {
+          if (!res.ok) {
+            throw new Error(`Failed to load chart data (${res.status})`);
+          }
+          return (await res.json()) as Record<string, RawChartBar[]>;
+        })
+        .finally(() => {
+          inflightChunks.delete(bucket);
+        });
+      inflightChunks.set(bucket, pending);
     }
-    chunk = (await res.json()) as Record<string, RawChartBar[]>;
+    chunk = await pending;
     chunkCache.set(bucket, chunk);
   }
   return chunk[clean] ?? [];
@@ -117,9 +128,7 @@ export class NseChartDataFeed implements DataFeed {
 
   async getBars(req: BarsRequest): Promise<Bar[]> {
     const raw = await fetchSymbolRawBars(req.symbol);
-    if (!raw.length) return [];
-
-    const daily = toDailyBars(raw);
+    const daily = raw.length ? toDailyBars(raw) : [];
     const live = getLiveBar(req.symbol);
     if (live) {
       const liveTime = parseDateToUtcSec(live.date) as Bar['time'];
@@ -144,6 +153,7 @@ export class NseChartDataFeed implements DataFeed {
         };
       }
     }
+    if (!daily.length) return [];
     const iv = (req.interval || 'D').trim();
 
     let bars: Bar[];

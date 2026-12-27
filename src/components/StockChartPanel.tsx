@@ -205,6 +205,7 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
       theme: theme === 'dark' ? 'dark' : 'light',
       timezone: 'Asia/Kolkata',
       persist: 'nse-breadth-ledger-chart',
+      storage: typeof window !== 'undefined' ? window.localStorage : undefined,
       drawingScope: 'instrument',
       fullscreen: true,
       branding: false,
