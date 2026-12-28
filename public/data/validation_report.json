@@ -44,43 +44,7 @@
       "date": "2026-12-28",
       "tolerance_pct": 1.5,
       "passed": true,
-      "symbols_checked": [
-        {
-          "symbol": "RELIANCE",
-          "bhav_close": 1230.4,
-          "secondary_close": 1230.4,
-          "deviation_pct": 0.0,
-          "passed": true
-        },
-        {
-          "symbol": "TCS",
-          "bhav_close": 2492.4,
-          "secondary_close": 2492.4,
-          "deviation_pct": 0.0,
-          "passed": true
-        },
-        {
-          "symbol": "HDFCBANK",
-          "bhav_close": 857.55,
-          "secondary_close": 857.55,
-          "deviation_pct": 0.0,
-          "passed": true
-        },
-        {
-          "symbol": "INFY",
-          "bhav_close": 1093.3,
-          "secondary_close": 1093.3,
-          "deviation_pct": 0.0,
-          "passed": true
-        },
-        {
-          "symbol": "ICICIBANK",
-          "bhav_close": 1646.0,
-          "secondary_close": 1646.0,
-          "deviation_pct": 0.0,
-          "passed": true
-        }
-      ],
+      "symbols_checked": [],
       "max_deviation_pct": 0.0,
       "errors": []
     },
