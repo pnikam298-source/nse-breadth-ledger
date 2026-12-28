@@ -211,9 +211,38 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
       mobile: 'auto',
     });
 
+    const LAYOUT_STORAGE_KEY = 'nse-bl-chart-layout-v1';
+    try {
+      const rawSaved = localStorage.getItem(LAYOUT_STORAGE_KEY);
+      if (rawSaved) {
+        const parsed = JSON.parse(rawSaved);
+        if (parsed && typeof parsed === 'object') {
+          widget.restoreState({
+            ...parsed,
+            symbol,
+            exchange: 'NSE',
+            theme: theme === 'dark' ? 'dark' : 'light',
+          });
+        }
+      }
+    } catch {
+      // Ignore malformed saved layout
+    }
+
+    const saveLayout = () => {
+      try {
+        localStorage.setItem(LAYOUT_STORAGE_KEY, JSON.stringify(widget.getState()));
+      } catch {
+        // Ignore storage quota errors
+      }
+    };
+    const offLayout = widget.on('layout', saveLayout);
+
     widgetRef.current = widget;
 
     return () => {
+      saveLayout();
+      offLayout();
       widget.destroy();
       widgetRef.current = null;
       el.innerHTML = '';
