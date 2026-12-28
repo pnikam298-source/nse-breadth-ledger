@@ -12,6 +12,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { openStockChart } from '@/lib/chartEvents';
+import { AddToWatchlistButton } from '@/components/AddToWatchlistButton';
 
 interface RecentIposViewProps {
   items?: RecentIpoItem[];
@@ -547,16 +548,18 @@ export const RecentIposView: React.FC<RecentIposViewProps> = ({ items = [] }) =>
                       {item.industry}
                     </td>
                     <td className="py-2.5 px-3 text-right">
-                      <a
-                        href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(item.symbol)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center justify-center p-1.5 rounded-lg text-zinc-400 hover:text-teal-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-                        title="Open in TradingView"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
+                      <div className="inline-flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
+                        <AddToWatchlistButton symbol={item.symbol} compact />
+                        <a
+                          href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(item.symbol)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center p-1.5 rounded-lg text-zinc-400 hover:text-teal-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                          title="Open in TradingView"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
                     </td>
                   </tr>
                 ))

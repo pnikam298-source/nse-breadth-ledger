@@ -14,6 +14,8 @@ import {
 import { RootData } from '@/types/data';
 import { NseChartDataFeed } from '@/lib/nseChartFeed';
 import { ResearchDeck, loadFundamentals, type FundamentalsPayload } from '@/components/ResearchDeck';
+import { AddToWatchlistButton } from '@/components/AddToWatchlistButton';
+import { useWatchlists } from '@/lib/watchlists';
 
 interface SectionOption {
   id: string;
@@ -49,6 +51,7 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
   const [showResearch, setShowResearch] = useState(true);
   const [fundData, setFundData] = useState<FundamentalsPayload | null>(null);
   const [selectedSectionId, setSelectedSectionId] = useState<string>('__context');
+  const watchlists = useWatchlists();
 
   // Reset to clicked context whenever caller passes a new listTitle/listSymbols
   useEffect(() => {
@@ -120,6 +123,17 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
       opts.push({ id: 'near_52w', label: `Within 5% of 52W High (${near52.length})`, symbols: near52 });
     }
 
+    // Custom Watchlists
+    watchlists.forEach((wl) => {
+      if (wl.symbols.length > 0) {
+        opts.push({
+          id: `watchlist:${wl.id}`,
+          label: `Watchlist: ${wl.name} (${wl.symbols.length})`,
+          symbols: wl.symbols,
+        });
+      }
+    });
+
     // Strong Themes
     (data?.strong_themes || []).forEach((t) => {
       const syms = t.stocks?.length ? t.stocks.map((s) => s.symbol) : t.leaders || [];
@@ -153,7 +167,7 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
     });
 
     return { rsMap: rMap, nearMap: nMap, allUniverseSymbols: allSyms, sections: opts };
-  }, [data, listTitle, listSymbols]);
+  }, [data, listTitle, listSymbols, watchlists]);
 
   const activeSection = useMemo(() => {
     return sections.find((s) => s.id === selectedSectionId) || sections[0];
@@ -378,10 +392,9 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
             const rs = rsMap.get(sym);
             const dist = nearMap.get(sym)?.dist52;
             return (
-              <button
+              <div
                 key={sym}
-                ref={isActive ? activeRowRef : null}
-                type="button"
+                ref={isActive ? (activeRowRef as React.RefObject<HTMLDivElement>) : null}
                 onClick={() => onSelectSymbol(sym)}
                 className={`w-full px-3 py-2 flex items-center justify-between text-xs transition-colors cursor-pointer text-left ${
                   isActive
@@ -399,7 +412,7 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
                   {sym}
                 </span>
 
-                <div className="flex items-center gap-3 shrink-0 font-mono text-[11px]">
+                <div className="flex items-center gap-2 shrink-0 font-mono text-[11px]">
                   <span
                     className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
                       rs != null && rs >= 80
@@ -410,7 +423,7 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
                     {rs ?? '—'}
                   </span>
                   <span
-                    className={`w-12 text-right tabular-nums ${
+                    className={`w-11 text-right tabular-nums ${
                       dist != null && dist >= -5
                         ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
                         : 'text-zinc-500'
@@ -418,8 +431,9 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
                   >
                     {dist != null ? `${dist.toFixed(1)}%` : '—'}
                   </span>
+                  <AddToWatchlistButton symbol={sym} compact />
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>
@@ -451,6 +465,7 @@ export const StockChartPanel: React.FC<StockChartPanelProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
+            <AddToWatchlistButton symbol={symbol} compact={false} />
             {filteredRailSymbols.length > 1 && (
               <div className="inline-flex items-center gap-0.5 mr-1 text-[11px] font-mono text-zinc-500">
                 <span className="hidden sm:inline mr-1">

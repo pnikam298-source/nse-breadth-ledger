@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { RootData, ClusterItem } from '@/types/data';
 import { Layers, Download, Copy, Check, ChevronDown, ChevronUp, BarChart2 } from 'lucide-react';
 import { openStockChart } from '@/lib/chartEvents';
+import { AddToWatchlistButton } from '@/components/AddToWatchlistButton';
 
 interface ClustersViewProps {
   data: RootData;
@@ -204,16 +205,16 @@ export const ClustersView: React.FC<ClustersViewProps> = ({ data }) => {
                       const lvlLabels = ['No fresh high', '1M high', '3M high', '6M high'];
 
                       return (
-                        <button
+                        <div
                           key={sym}
-                          type="button"
                           onClick={() => openStockChart(sym, { title: `Industry: ${c.industry}`, symbols: c.all.map(([s]) => s) })}
                           title={`${sym}: ${lvlLabels[lvl]} · Open Chart`}
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono transition-transform hover:scale-105 cursor-pointer ${lvlClasses}`}
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${lvlClasses}`}
                         >
-                          {sym}
+                          <span>{sym}</span>
                           <span className="text-[10px] opacity-75">{lvlLabels[lvl]}</span>
-                        </button>
+                          <AddToWatchlistButton symbol={sym} compact />
+                        </div>
                       );
                     })}
                   </div>

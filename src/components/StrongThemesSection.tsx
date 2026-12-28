@@ -3,6 +3,7 @@ import { StrongThemeItem, StrongThemeStock } from '@/types/data';
 import { ArrowUpDown, Flame, Search, Star, ExternalLink, ChevronRight, ChevronDown, Copy, Check, BarChart2 } from 'lucide-react';
 import { formatSessionDate } from '@/lib/utils';
 import { openStockChart } from '@/lib/chartEvents';
+import { AddToWatchlistButton } from '@/components/AddToWatchlistButton';
 
 interface StrongThemesSectionProps {
   themes?: StrongThemeItem[];
@@ -503,6 +504,7 @@ export const StrongThemesSection: React.FC<StrongThemesSectionProps> = ({
                                           {st.symbol}
                                           <BarChart2 className="w-3 h-3 text-teal-500/80" />
                                         </button>
+                                        <AddToWatchlistButton symbol={st.symbol} compact />
                                         <a
                                           href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(st.symbol)}`}
                                           target="_blank"

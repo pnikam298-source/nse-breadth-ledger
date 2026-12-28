@@ -12,6 +12,7 @@ import { ClustersView } from '@/components/ClustersView';
 import { LogView } from '@/components/LogView';
 import { PositionSizerView } from '@/components/PositionSizerView';
 import { RecentIposView } from '@/components/RecentIposView';
+import { WatchlistView } from '@/components/WatchlistView';
 import { StockChartPanel } from '@/components/StockChartPanel';
 import { openStockChart, type ChartListContext, type OpenChartDetail } from '@/lib/chartEvents';
 import { syncLiveMcpIntoData } from '@/lib/nseLiveMcp';
@@ -29,6 +30,7 @@ import {
   Calculator,
   BarChart2,
   Sparkles,
+  Bookmark,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -171,6 +173,7 @@ export default function App() {
     { title: 'Momentum', icon: Zap },
     { title: 'Clusters', icon: Layers },
     { title: 'Recent IPOs', icon: Sparkles },
+    { title: 'Watchlist', icon: Bookmark },
     { type: 'separator' as const },
     { title: 'Session Log', icon: FileText },
     { title: 'Position Sizer', icon: Calculator },
@@ -297,8 +300,9 @@ export default function App() {
               {activeTab === 6 && <MomentumView data={data} />}
               {activeTab === 7 && <ClustersView data={data} />}
               {activeTab === 8 && <RecentIposView items={data.recent_ipos} />}
-              {activeTab === 10 && <LogView data={data} />}
-              {activeTab === 11 && <PositionSizerView />}
+              {activeTab === 9 && <WatchlistView data={data} />}
+              {activeTab === 11 && <LogView data={data} />}
+              {activeTab === 12 && <PositionSizerView />}
             </motion.div>
           </AnimatePresence>
         ) : null}

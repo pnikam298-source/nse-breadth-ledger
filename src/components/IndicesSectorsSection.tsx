@@ -13,6 +13,7 @@ import {
   BarChart2,
 } from 'lucide-react';
 import { openStockChart } from '@/lib/chartEvents';
+import { AddToWatchlistButton } from '@/components/AddToWatchlistButton';
 
 interface IndicesSectorsSectionProps {
   indices?: IndexPerformanceItem[];
@@ -482,6 +483,7 @@ export const IndicesSectorsSection: React.FC<IndicesSectorsSectionProps> = ({
                                           {st.symbol}
                                           <BarChart2 className="w-3 h-3 text-teal-500/80" />
                                         </button>
+                                        <AddToWatchlistButton symbol={st.symbol} compact />
                                         <a
                                           href={`https://in.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(st.symbol)}`}
                                           target="_blank"

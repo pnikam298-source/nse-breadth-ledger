@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { VolumeSurgeItem } from '@/types/data';
 import { Zap, Flame, ExternalLink, Download, Copy, Check, Filter, TrendingUp, BarChart2, ShieldCheck } from 'lucide-react';
 import { openStockChart } from '@/lib/chartEvents';
+import { AddToWatchlistButton } from '@/components/AddToWatchlistButton';
 
 interface VolumeSurgeViewProps {
   items?: VolumeSurgeItem[];
@@ -404,6 +405,7 @@ export const VolumeSurgeView: React.FC<VolumeSurgeViewProps> = ({ items = [] }) 
                         >
                           <BarChart2 className="w-3.5 h-3.5" />
                         </button>
+                        <AddToWatchlistButton symbol={item.symbol} compact />
                         <a
                           href={`https://in.tradingview.com/chart/?symbol=NSE:${item.symbol}`}
                           target="_blank"
@@ -442,6 +444,7 @@ export const VolumeSurgeView: React.FC<VolumeSurgeViewProps> = ({ items = [] }) 
                         {item.symbol}
                         <BarChart2 className="w-3.5 h-3.5 text-teal-500/80" />
                       </button>
+                      <AddToWatchlistButton symbol={item.symbol} compact />
                       <a
                         href={`https://in.tradingview.com/chart/?symbol=NSE:${item.symbol}`}
                         target="_blank"
