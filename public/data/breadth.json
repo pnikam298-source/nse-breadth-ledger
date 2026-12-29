@@ -1,48 +1,48 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "universe_size": 483,
   "total_universe_capacity": 483,
   "quarantined_count": 4,
-  "advancers": 241,
-  "decliners": 240,
-  "unchanged": 2,
+  "advancers": 178,
+  "decliners": 299,
+  "unchanged": 6,
   "highs_lows": {
     "window_1m": {
-      "highs": 9,
-      "lows": 119,
+      "highs": 16,
+      "lows": 86,
       "sessions": 21
     },
     "window_3m": {
-      "highs": 3,
-      "lows": 53,
+      "highs": 11,
+      "lows": 40,
       "sessions": 63
     },
     "window_6m": {
-      "highs": 3,
-      "lows": 50,
+      "highs": 9,
+      "lows": 39,
       "sessions": 126
     },
     "window_52w": {
-      "highs": 3,
-      "lows": 30,
+      "highs": 8,
+      "lows": 21,
       "sessions": 252
     }
   },
   "monthly_thrust": {
-    "value": 0,
-    "stocks_up_25pct": 4,
-    "stocks_down_25pct": 4,
+    "value": -1,
+    "stocks_up_25pct": 1,
+    "stocks_down_25pct": 2,
     "window_sessions": 20,
     "threshold_pct": 25
   },
   "moving_averages": {
-    "pct_above_20dma": 25.9,
-    "pct_above_50dma": 43.3,
-    "pct_above_200dma": 41.2
+    "pct_above_20dma": 25.7,
+    "pct_above_50dma": 40.8,
+    "pct_above_200dma": 40.4
   },
   "regime": {
-    "score": -0.1615,
-    "label": "Severe Decline",
-    "color": "#c2410c"
+    "score": -0.0942,
+    "label": "Moderate Decline",
+    "color": "#f97316"
   }
 }

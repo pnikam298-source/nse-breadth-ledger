@@ -1,20 +1,20 @@
 industry,total_stocks,count_3m_high,share_3m_high,count_1m_high,share_1m_high,avg_gain_20d,median_gain_20d
-Construction,13,1,7.7,1,7.7,-2.83,-4.17
-Chemicals,26,1,3.8,1,3.8,0.19,-0.08
-Financial Services,96,1,1.0,2,2.1,-4.31,-4.4
-Metals & Mining,18,0,0.0,1,5.6,-4.77,-4.03
-Automobile and Auto Components,40,0,0.0,2,5.0,0.54,0.69
-Consumer Services,23,0,0.0,1,4.3,1.97,0.33
-Capital Goods,68,0,0.0,1,1.5,-1.07,-1.72
-Healthcare,44,0,0.0,0,0.0,6.04,4.63
-Fast Moving Consumer Goods,28,0,0.0,0,0.0,-3.92,-3.64
-Information Technology,23,0,0.0,0,0.0,-4.41,-4.01
-Oil Gas & Consumable Fuels,17,0,0.0,0,0.0,-0.87,-1.05
-Power,17,0,0.0,0,0.0,-4.22,-2.79
-Consumer Durables,16,0,0.0,0,0.0,-4.61,-5.74
-Services,13,0,0.0,0,0.0,-2.54,-2.35
-Construction Materials,11,0,0.0,0,0.0,-9.84,-10.5
-Realty,11,0,0.0,0,0.0,-5.29,-5.26
-Telecommunication,9,0,0.0,0,0.0,-5.29,-5.88
-Textiles,5,0,0.0,0,0.0,-2.75,-4.36
-Media Entertainment & Publication,4,0,0.0,0,0.0,-7.41,-9.41
+Automobile and Auto Components,40,4,10.0,5,12.5,-1.12,-0.91
+Construction,13,1,7.7,1,7.7,-3.34,-3.09
+Oil Gas & Consumable Fuels,17,1,5.9,1,5.9,-1.83,-2.24
+Metals & Mining,18,1,5.6,1,5.6,-5.67,-6.28
+Healthcare,44,2,4.5,2,4.5,5.09,3.99
+Fast Moving Consumer Goods,28,1,3.6,1,3.6,-4.84,-4.39
+Financial Services,96,1,1.0,2,2.1,-5.06,-5.36
+Services,13,0,0.0,1,7.7,-3.37,-2.58
+Power,17,0,0.0,1,5.9,-4.85,-4.71
+Capital Goods,68,0,0.0,1,1.5,-3.05,-3.95
+Chemicals,26,0,0.0,0,0.0,-0.75,-0.9
+Consumer Services,23,0,0.0,0,0.0,-0.76,-2.54
+Information Technology,23,0,0.0,0,0.0,-3.34,-4.98
+Consumer Durables,16,0,0.0,0,0.0,-4.45,-7.15
+Construction Materials,11,0,0.0,0,0.0,-11.78,-9.62
+Realty,11,0,0.0,0,0.0,-8.48,-9.38
+Telecommunication,9,0,0.0,0,0.0,-6.28,-5.95
+Textiles,5,0,0.0,0,0.0,-2.95,-5.06
+Media Entertainment & Publication,4,0,0.0,0,0.0,-6.67,-9.12
