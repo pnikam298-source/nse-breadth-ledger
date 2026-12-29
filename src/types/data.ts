@@ -114,11 +114,14 @@ export interface IndexPerformanceItem {
   chg_1d: number;
   chg_1w: number | null;
   chg_1m: number | null;
+  chg_3m?: number | null;
+  chg_6m?: number | null;
   chg_1y: number | null;
   chg_5y: number | null;
   from_52w_high: number;
   pe: number | null;
   pb: number | null;
+  rotation?: 'Leading' | 'Emerging' | 'Cooling' | 'Lagging';
 }
 
 export interface StockPerfItem {

@@ -219,6 +219,8 @@ def build_indices_payload(latest_date: str) -> List[Dict[str, Any]]:
 
     d_1w = find_anchor(7)
     d_1m = find_anchor(30)
+    d_3m = find_anchor(90)
+    d_6m = find_anchor(180)
     d_1y = find_anchor(365)
     d_5y = find_anchor(5 * 365)
 
@@ -232,7 +234,7 @@ def build_indices_payload(latest_date: str) -> List[Dict[str, Any]]:
     )
 
     # Pivot close prices by anchor dates for O(1) lookup
-    anchor_dates = [d for d in [d_1w, d_1m, d_1y, d_5y] if d is not None]
+    anchor_dates = [d for d in [d_1w, d_1m, d_3m, d_6m, d_1y, d_5y] if d is not None]
     anchor_df = df[df["date"].isin(anchor_dates)]
     close_map: Dict[str, Dict[str, float]] = {}
     for _, r in anchor_df.iterrows():
@@ -248,6 +250,12 @@ def build_indices_payload(latest_date: str) -> List[Dict[str, Any]]:
             return round(((curr - prev) / prev) * 100.0, 2)
         return None
 
+    # Benchmark Nifty 50 1M / 3M returns for RRG Rotation classification
+    n50_row = latest_rows[latest_rows["index_name"].str.strip().str.upper() == "NIFTY 50"]
+    n50_close = float(n50_row["close"].iloc[0]) if not n50_row.empty else None
+    n50_1m = pct_ret(n50_close, d_1m, str(n50_row["index_name"].iloc[0])) if n50_close else None
+    n50_3m = pct_ret(n50_close, d_3m, str(n50_row["index_name"].iloc[0])) if n50_close else None
+
     results: List[Dict[str, Any]] = []
     for _, r in latest_rows.iterrows():
         name = str(r["index_name"])
@@ -259,6 +267,21 @@ def build_indices_payload(latest_date: str) -> List[Dict[str, Any]]:
         close_val = round(float(r["close"]), 2)
         h52 = highs_52w.get(name, close_val)
         from_high = round(((close_val - h52) / h52) * 100.0, 2) if h52 > 0 else 0.0
+        c1m = pct_ret(close_val, d_1m, name)
+        c3m = pct_ret(close_val, d_3m, name)
+        c6m = pct_ret(close_val, d_6m, name)
+
+        # 4-quadrant Rotation vs Nifty 50 (fallback to absolute 3M/1M)
+        rel_3m = (c3m - n50_3m) if (c3m is not None and n50_3m is not None) else (c3m if c3m is not None else 0.0)
+        rel_1m = (c1m - n50_1m) if (c1m is not None and n50_1m is not None) else (c1m if c1m is not None else 0.0)
+        if rel_3m >= 0 and rel_1m >= 0:
+            rot = "Leading"
+        elif rel_3m < 0 and rel_1m >= 0:
+            rot = "Emerging"
+        elif rel_3m >= 0 and rel_1m < 0:
+            rot = "Cooling"
+        else:
+            rot = "Lagging"
 
         results.append({
             "name": name,
@@ -266,12 +289,15 @@ def build_indices_payload(latest_date: str) -> List[Dict[str, Any]]:
             "close": close_val,
             "chg_1d": round(float(r["chg_1d"]), 2),
             "chg_1w": pct_ret(close_val, d_1w, name),
-            "chg_1m": pct_ret(close_val, d_1m, name),
+            "chg_1m": c1m,
+            "chg_3m": c3m,
+            "chg_6m": c6m,
             "chg_1y": pct_ret(close_val, d_1y, name),
             "chg_5y": pct_ret(close_val, d_5y, name),
             "from_52w_high": from_high,
             "pe": round(float(r["pe"]), 2) if pd.notna(r["pe"]) else None,
             "pb": round(float(r["pb"]), 2) if pd.notna(r["pb"]) else None,
+            "rotation": rot,
         })
 
     results.sort(key=lambda x: x["chg_1d"], reverse=True)
