@@ -3261,6 +3261,13 @@
     "stored_at": "1798550196.4123454",
     "type": "bhavcopy"
   },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/bhavcopy/2026/12/BhavCopy_NSE_CM_20261230.csv": {
+    "date": "2026-12-30",
+    "sha256": "2c25e3a48a71a2ccea0c26fa5e86e3228f256b55285571ca38f29fa9617f2b69",
+    "size_bytes": 654221,
+    "stored_at": "1798636612.6115918",
+    "type": "bhavcopy"
+  },
   "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/indices/2026/ind_close_all_01122026.csv": {
     "date": "2026-12-01",
     "sha256": "60a8966ead0aeb0d333c178ba51d5bbef14d60240346bfe4a4d05a755de86561",
@@ -3392,6 +3399,13 @@
     "sha256": "c700ee8ef86fbe3c6eb2ddb709f752c4b99aa5f533160b57f8275c25336c3451",
     "size_bytes": 16457,
     "stored_at": "1798550196.7148547",
+    "type": "index_closes"
+  },
+  "/home/runner/work/nse-breadth-ledger/nse-breadth-ledger/data/raw/indices/2026/ind_close_all_30122026.csv": {
+    "date": "2026-12-30",
+    "sha256": "9dbd6d309dce436dc3bfd84f113dc6b01293d6d96e99394f5f1b15e242e1724e",
+    "size_bytes": 16692,
+    "stored_at": "1798636613.2068522",
     "type": "index_closes"
   }
 }
