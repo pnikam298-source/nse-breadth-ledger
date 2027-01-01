@@ -1,48 +1,48 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "universe_size": 484,
   "total_universe_capacity": 484,
   "quarantined_count": 4,
-  "advancers": 343,
-  "decliners": 137,
+  "advancers": 240,
+  "decliners": 240,
   "unchanged": 4,
   "highs_lows": {
     "window_1m": {
-      "highs": 13,
-      "lows": 105,
+      "highs": 23,
+      "lows": 28,
       "sessions": 21
     },
     "window_3m": {
-      "highs": 9,
-      "lows": 43,
+      "highs": 16,
+      "lows": 12,
       "sessions": 63
     },
     "window_6m": {
-      "highs": 8,
-      "lows": 40,
+      "highs": 14,
+      "lows": 12,
       "sessions": 126
     },
     "window_52w": {
-      "highs": 8,
-      "lows": 31,
+      "highs": 13,
+      "lows": 9,
       "sessions": 252
     }
   },
   "monthly_thrust": {
-    "value": -5,
-    "stocks_up_25pct": 0,
-    "stocks_down_25pct": 5,
+    "value": -3,
+    "stocks_up_25pct": 1,
+    "stocks_down_25pct": 4,
     "window_sessions": 20,
     "threshold_pct": 25
   },
   "moving_averages": {
-    "pct_above_20dma": 28.5,
+    "pct_above_20dma": 30.2,
     "pct_above_50dma": 39.7,
-    "pct_above_200dma": 41.1
+    "pct_above_200dma": 40.3
   },
   "regime": {
-    "score": -0.1281,
-    "label": "Moderate Decline",
-    "color": "#f97316"
+    "score": 0.0077,
+    "label": "Neutral / Selective",
+    "color": "#64748b"
   }
 }
